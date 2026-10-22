@@ -19,7 +19,8 @@ import {
 import { OpenSheetMusicDisplay } from "opensheetmusicdisplay";
 import { useSessionStore } from "../stores/sessionStore";
 import { t, useLocale } from "../utils/i18n";
-import { TodaysPicks } from "./TodaysPicks";
+import { IssueMarkerLayer } from "./IssueMarkerLayer";
+import { ScoreEmptyState } from "./ScoreEmptyState";
 
 interface ScoreViewerProps {
   paper?: boolean;
@@ -1115,91 +1116,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
             )}
           </div>
         )}
-        {!musicXmlContent && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              height: "100%",
-              minHeight: 240,
-              gap: 12,
-              userSelect: "none",
-            }}
-          >
-            <div
-              className="fx-breathe"
-              style={{
-                fontSize: 88,
-                lineHeight: 1,
-                color: "var(--fg-tertiary)",
-              }}
-            >
-              𝄞
-            </div>
-            <div
-              style={{
-                fontFamily: "Georgia, 'Songti TC', serif",
-                fontSize: 17,
-                color: "var(--fg-muted)",
-                letterSpacing: "0.03em",
-              }}
-            >
-              Score Arranger
-            </div>
-            <div style={{ fontSize: 13, color: "var(--fg-tertiary)" }}>
-              {t("scoreViewer.empty")}
-            </div>
-            {/* 功能按鈕 — 直接走捷徑, 不必先找 toolbar.
-                CustomEvent 解耦: Toolbar 自己 useEffect listen,
-                避免 ScoreViewer 跟它們耦合。 */}
-            <div style={{ display: "flex", gap: 10, marginTop: 6 }}>
-              <button
-                type="button"
-                onClick={() => {
-                  window.dispatchEvent(
-                    new CustomEvent("sa:request-open-score"),
-                  );
-                }}
-                style={{
-                  padding: "7px 16px",
-                  fontSize: 13,
-                  borderRadius: 6,
-                  border: "1px solid var(--border)",
-                  background: "var(--accent)",
-                  color: "var(--accent-fg)",
-                  cursor: "pointer",
-                  fontWeight: 500,
-                }}
-              >
-                {t("scoreViewer.empty.openScore")}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  window.dispatchEvent(
-                    new CustomEvent("sa:request-open-preset-library"),
-                  );
-                }}
-                style={{
-                  padding: "7px 16px",
-                  fontSize: 13,
-                  borderRadius: 6,
-                  border: "1px solid var(--border)",
-                  background: "var(--button-bg)",
-                  color: "var(--button-fg)",
-                  cursor: "pointer",
-                }}
-              >
-                {t("scoreViewer.empty.trySample")}
-              </button>
-            </div>
-            {/* 0.1.47 C3: 今日推薦 — 只在 source panel 顯示 (label 判別),
-                避免兩個 panel 同時出現 redundant 推薦. */}
-            {label === "Source" && <TodaysPicks />}
-          </div>
-        )}
+        {!musicXmlContent && <ScoreEmptyState label={label} />}
         {error && (
           <div style={{ padding: 16, color: "var(--error-fg)" }}>
             {error}
@@ -1390,141 +1307,13 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
               />
             );
           })}
-          {/* 0.1.90: 行內 issue 標記 + 玻璃 Quick Fix 氣泡 —
-              重用 overlayBoxes 座標 (隨譜面捲動), 點 ⚠ 開氣泡就地修。 */}
-          {(issueMarkers ?? []).map((mk) => {
-            const box = overlayBoxes.find((b) => b.measure === mk.measure);
-            if (!box) return null;
-            const pinColor =
-              mk.severity === "error"
-                ? "var(--error-fg)"
-                : mk.severity === "warning"
-                  ? "var(--warning-fg)"
-                  : "var(--info-fg)";
-            const open = openIssueMeasure === mk.measure;
-            return (
-              <div key={`issue-${mk.measure}`}>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenIssueMeasure(open ? null : mk.measure)
-                  }
-                  title={mk.label}
-                  style={{
-                    position: "absolute",
-                    left: box.left + box.width - 11,
-                    top: box.top - 11,
-                    width: 22,
-                    height: 22,
-                    borderRadius: "50%",
-                    border: "none",
-                    background: pinColor,
-                    color: "#1a1510",
-                    fontSize: 12,
-                    lineHeight: "22px",
-                    textAlign: "center",
-                    cursor: "pointer",
-                    pointerEvents: "auto",
-                    boxShadow: "var(--elev-1)",
-                    zIndex: 6,
-                  }}
-                >
-                  {mk.severity === "info" ? "i" : "!"}
-                </button>
-                {open && (
-                  <div
-                    className="sa-glass"
-                    style={{
-                      position: "absolute",
-                      // 錨在 ⚠ pin 旁 (pin 在小節右上 box.top-11): 氣泡右緣對齊 pin、
-                      // 開在 pin 正下方。不再用 box.top+box.height (高小節如鋼琴/吉他
-                      // 大譜表會把氣泡推到面板外被裁掉)。left 夾住不溢出左邊。
-                      left: Math.max(4, box.left + box.width - 230),
-                      top: box.top + 14,
-                      width: 244,
-                      borderRadius: "var(--r-m)",
-                      padding: 13,
-                      pointerEvents: "auto",
-                      zIndex: 7,
-                      animation: "popin .2s var(--ease-spring)",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 7,
-                        marginBottom: 9,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 9,
-                          height: 9,
-                          borderRadius: "50%",
-                          background: pinColor,
-                          flexShrink: 0,
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontWeight: 600,
-                          fontSize: 13,
-                          color: "var(--fg-primary)",
-                          flex: 1,
-                        }}
-                      >
-                        {mk.label}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setOpenIssueMeasure(null)}
-                        style={{
-                          border: "none",
-                          background: "transparent",
-                          color: "var(--fg-muted)",
-                          cursor: "pointer",
-                          fontSize: 14,
-                          lineHeight: 1,
-                        }}
-                      >
-                        ✕
-                      </button>
-                    </div>
-                    {mk.fixes.length > 0 && (
-                      <div
-                        style={{ display: "flex", flexWrap: "wrap", gap: 6 }}
-                      >
-                        {mk.fixes.map((fix, fi) => (
-                          <button
-                            type="button"
-                            key={`${mk.measure}-fix-${fi}`}
-                            onClick={() => {
-                              onApplyFix?.(fix);
-                              setOpenIssueMeasure(null);
-                            }}
-                            className="sa-lift"
-                            style={{
-                              fontSize: 12,
-                              padding: "5px 11px",
-                              borderRadius: "var(--r-s)",
-                              border: "1px solid var(--glass-border)",
-                              background: "var(--bg-hover)",
-                              color: "var(--accent)",
-                              fontWeight: 600,
-                              cursor: "pointer",
-                            }}
-                          >
-                            {fix.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          <IssueMarkerLayer
+            issueMarkers={issueMarkers}
+            overlayBoxes={overlayBoxes}
+            openIssueMeasure={openIssueMeasure}
+            setOpenIssueMeasure={setOpenIssueMeasure}
+            onApplyFix={onApplyFix}
+          />
           </div>
         </div>
         {dragGhost && (
