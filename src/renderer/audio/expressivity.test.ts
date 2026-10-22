@@ -35,7 +35,9 @@ describe("shapePhrasing", () => {
     const snapshot = JSON.parse(JSON.stringify(notes));
     const shaped = shapePhrasing(notes);
     expect(notes).toEqual(snapshot);
-    shaped.forEach((n, i) => expect(n.time).toBe(notes[i].time));
+    shaped.forEach((n, i) => {
+      expect(n.time).toBe(notes[i].time);
+    });
   });
 
   it("弧線: 起句與句尾低於高點, 句尾低於起句", () => {

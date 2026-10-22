@@ -22,16 +22,14 @@ import {
   setUseSamples,
   usePlaybackPrefs,
 } from "../stores/playbackPrefsStore";
-import {
-  MelodyRoutingPanel,
-  type MelodyRoutingEntry,
-} from "./MelodyRoutingPanel";
+import { MelodyRoutingPanel } from "./MelodyRoutingPanel";
 import { RepertoireDialog } from "./RepertoireDialog";
 import { ZoomControls } from "./ZoomControls";
-import {
-  type ArrangementVariant,
-  useSessionStore,
-} from "../stores/sessionStore";
+import { useSessionStore } from "../stores/sessionStore";
+import { useArrangeActions } from "../hooks/useArrangeActions";
+import { useProjectFile } from "../hooks/useProjectFile";
+import { useScoreHistory } from "../hooks/useScoreHistory";
+import { useScoreImport } from "../hooks/useScoreImport";
 import {
   getLocale,
   type Locale,
@@ -39,20 +37,6 @@ import {
   setLocale,
   t as tr,
 } from "../utils/i18n";
-import {
-  getStrategyPreference,
-  recordUndoIfRecent,
-} from "../utils/preferences";
-import {
-  loadPracticeSession,
-  type PracticeSessionSettings,
-} from "../utils/practiceSession";
-import { updatePracticeSettings } from "../stores/practiceSettingsStore";
-import {
-  getRehearsalNotes,
-  importRehearsalNotes,
-  type RehearsalNote,
-} from "../stores/rehearsalNotesStore";
 
 // 編制 → i18n key (label 於 render 時用 tr() 查, locale 切換才會更新)
 const ENSEMBLE_LABEL_KEYS: Record<string, string> = {
@@ -87,22 +71,12 @@ function Sep() {
 export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
   const {
     sourcePath,
-    setSourcePath,
-    setSourceMusicXML,
-    setTargetMusicXML,
-    setAnalysis,
     arrangement,
-    setArrangement,
-    setArrangementIssues,
     refining,
-    setRefining,
     metronomeOpen,
     setMetronomeOpen,
-    setLoading,
-    setError,
     setStyleAddendum,
     isLoading,
-    setMode,
     theme,
     toggleTheme,
     guidanceMode,
@@ -110,10 +84,6 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
     resetSeenCoachmarks,
     canUndo,
     canRedo,
-    setHistoryFlags,
-    snapshotToTab,
-    tabs,
-    activeTabId,
     newTab,
     panelLayout,
     togglePanelLayout,
@@ -207,8 +177,6 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
     };
   }, [sourcePath]);
   // 引導模式 — 4 個主要動作按鈕的 anchor ref, 給 Coachmark 用
-  // 漸進式改編的世代計數 — 使用者重新改編時 ++, 用來丟棄過期的背景精修結果
-  const arrangeGenRef = useRef(0);
   const arrangeBtnRef = useRef<HTMLButtonElement>(null);
   const nlEditBtnRef = useRef<HTMLButtonElement>(null);
   const boostBtnRef = useRef<HTMLButtonElement>(null);
@@ -293,465 +261,16 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canUndo, canRedo, sourcePath]);
 
-  const doUndo = async () => {
-    setLoading(true, tr("toolbar.loading.undo"));
-    recordUndoIfRecent();
-    try {
-      const res = await window.scoreArranger.engine.undo();
-      if (res.ok && res.data) {
-        if (res.data.target_musicxml) {
-          setTargetMusicXML(res.data.target_musicxml);
-        }
-        setArrangementIssues(res.data.issues);
-        setHistoryFlags(res.data.can_undo, res.data.can_redo);
-        setError(null);
-      } else {
-        setError(res.error ?? tr("toolbar.error.undo"));
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { doUndo, doRedo } = useScoreHistory();
 
-  const doRedo = async () => {
-    setLoading(true, tr("toolbar.loading.redo"));
-    try {
-      const res = await window.scoreArranger.engine.redo();
-      if (res.ok && res.data) {
-        if (res.data.target_musicxml) {
-          setTargetMusicXML(res.data.target_musicxml);
-        }
-        setArrangementIssues(res.data.issues);
-        setHistoryFlags(res.data.can_undo, res.data.can_redo);
-        setError(null);
-      } else {
-        setError(res.error ?? tr("toolbar.error.redo"));
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { handleSaveProject, handleOpenProject } = useProjectFile();
 
-  const handleSaveProject = async () => {
-    if (!sourcePath) {
-      setError(tr("toolbar.error.nothingToSave"));
-      return;
-    }
-    const path = await window.scoreArranger.saveProjectDialog();
-    if (!path) return;
-    setLoading(true, tr("toolbar.loading.saveProject"));
-    try {
-      // Track①: 把這首曲的練習設定 (loop/速度/節拍器) 一起存進 .sarr,
-      // 讓專案自帶練習設定, 不再只活在本機 localStorage。
-      // 存檔讀「完整」設定要走 localStorage 權威值 (store 快取只保證
-      // 經 store 寫入的 loop/速度欄位; countIn/節拍器音色由 App 級 C3 hook
-      // 直寫, 不一定在快取裡)。
-      const practice = loadPracticeSession(sourcePath) ?? undefined;
-      // slice 4a: 把這首曲的排練筆記也收進 .sarr (換機器開專案也保留)。
-      const rehearsalNotes = getRehearsalNotes(sourcePath);
-      // slice 4b: 把 active tab 的 A/B 版本一併收進 .sarr。
-      const sess = useSessionStore.getState();
-      const variants =
-        sess.tabs.find((t) => t.id === sess.activeTabId)?.variants ?? [];
-      const res = await window.scoreArranger.engine.saveProject(
-        path,
-        sourcePath,
-        practice as Record<string, unknown> | undefined,
-        rehearsalNotes.length ? rehearsalNotes : undefined,
-        variants.length ? variants : undefined,
-      );
-      if (!res.ok) {
-        setError(res.error ?? tr("toolbar.error.saveFailed"));
-      } else {
-        setError(null);
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { handleImport, finishImportFromScorePath } = useScoreImport({ amtEngine, setOmrPdfPath });
 
-  const handleOpenProject = async () => {
-    const path = await window.scoreArranger.openProjectDialog();
-    if (!path) return;
-    setLoading(true, tr("toolbar.loading.loadProject"));
-    try {
-      const res = await window.scoreArranger.engine.loadProject(path);
-      if (res.ok && res.data) {
-        setError(null);
-        // Track①: 專案帶的練習設定先寫回 localStorage, 待 setSourcePath
-        // 觸發 PlaybackControls 的還原 effect (依 sourcePath) 時就讀得到。
-        if (res.data.practice && res.data.source_path) {
-          updatePracticeSettings(
-            res.data.source_path,
-            res.data.practice as PracticeSessionSettings,
-          );
-        }
-        // slice 4a: 專案帶的排練筆記寫回 store (依 mark 合併, 不刪既有)。
-        if (res.data.rehearsal_notes && res.data.source_path) {
-          importRehearsalNotes(
-            res.data.source_path,
-            res.data.rehearsal_notes as RehearsalNote[],
-          );
-        }
-        // slice 4b: 專案帶的 A/B 版本掛回 active tab。
-        if (res.data.variants?.length) {
-          useSessionStore
-            .getState()
-            .setActiveTabVariants(res.data.variants as ArrangementVariant[]);
-        }
-        setSourcePath(res.data.source_path);
-        if (res.data.source_path) {
-          const xmlRes = await window.scoreArranger.engine.toMusicXML(
-            res.data.source_path,
-          );
-          if (xmlRes.ok && xmlRes.data) {
-            setSourceMusicXML(xmlRes.data);
-          }
-        }
-        setTargetMusicXML(res.data.target_musicxml);
-        setArrangementIssues(res.data.issues);
-        setArrangement({
-          arrangement_id: res.data.arrangement.arrangement_id,
-          name: res.data.arrangement.name,
-          source_id: res.data.arrangement.source_id,
-          players: res.data.arrangement.players,
-          assignments: res.data.arrangement.assignments,
-          target_musicxml: res.data.target_musicxml,
-        });
-        setHistoryFlags(false, false);
-        setMode("arrange");
-      } else {
-        setError(res.error ?? tr("toolbar.error.loadProjectFailed"));
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  /**
-   * 已拿到最終 MusicXML 路徑 — setSourcePath + 抓 scoreInfo + 載 MusicXML.
-   * 從一般匯入與 PDF 校對流程共用。
-   */
-  const finishImportFromScorePath = async (scorePath: string) => {
-    try {
-      setSourcePath(scorePath);
-      setLoading(true, tr("toolbar.loading.scoreSize"));
-      // 大譜偵測: >800 measures 自動切前 200 小節預覽 (改編仍走完整譜).
-      let maxMeasures: number | undefined;
-      let totalMeasures = 0;
-      try {
-        const info = await window.scoreArranger.engine.scoreInfo(scorePath);
-        if (info.ok && info.data) {
-          totalMeasures = info.data.measure_count;
-          if (info.data.measure_count > 800) {
-            maxMeasures = 200;
-            setLoading(
-              true,
-              tr("toolbar.loading.largeScore", {
-                count: info.data.measure_count,
-                preview: maxMeasures,
-              }),
-            );
-          } else {
-            setLoading(true, tr("toolbar.loading.loadingScore"));
-          }
-        }
-      } catch {
-        setLoading(true, tr("toolbar.loading.loadingScore"));
-      }
-      const xmlRes = await window.scoreArranger.engine.toMusicXML(
-        scorePath, maxMeasures, 1,
-      );
-      if (xmlRes.ok && xmlRes.data) {
-        setSourceMusicXML(xmlRes.data);
-        if (maxMeasures && totalMeasures > maxMeasures) {
-          useSessionStore.getState().setSourceSlice({
-            startMeasure: 1,
-            pageSize: maxMeasures,
-            totalMeasures,
-          });
-        } else {
-          useSessionStore.getState().setSourceSlice(null);
-        }
-        snapshotToTab();
-      } else {
-        setError(xmlRes.error ?? tr("toolbar.error.loadScoreFailed"));
-      }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  /** 實際執行匯入 — path 已確定 (PDF 已先過預防針提醒)。 */
-  const runImport = async (path: string) => {
-    try {
-      setError(null);
-      setMode("setup");
-      if (!activeTabId && tabs.length === 0) {
-        newTab();
-      }
-
-      let scorePath: string = path;
-      const lower = path.toLowerCase();
-      if (lower.endsWith(".pdf")) {
-        setOmrPdfPath(path);
-        setLoading(false);
-        return;
-      } else if (/\.(wav|mp3|m4a|flac|ogg|aac)$/.test(lower)) {
-        // 音訊: 跑 basic-pitch AMT
-        setLoading(true, tr("toolbar.loading.amtCheck"));
-        const amtRes = await window.scoreArranger.engine.amtStatus(amtEngine);
-        if (!amtRes.ok || !amtRes.data?.available) {
-          setLoading(false);
-          const hints = amtRes.data?.install_hints ?? {};
-          const missing = amtRes.data?.missing ?? ["basic-pitch"];
-          setError(
-            tr("toolbar.error.amtMissing", {
-              missing: missing.join(", "),
-              hints: Object.values(hints).join("\n"),
-            }),
-          );
-          return;
-        }
-        setLoading(true, tr("toolbar.loading.amtRunning"));
-        const amtConv = await window.scoreArranger.engine.audioToMusicXML(path, amtEngine);
-        if (!amtConv.ok || !amtConv.data) {
-          setError(amtConv.error ?? tr("toolbar.error.amtFailed"));
-          return;
-        }
-        scorePath = amtConv.data.musicxml_path;
-      }
-
-      // 把後續流程委交給 helper (OMR 路徑也走同一個函式, 確認後才呼叫)
-      await finishImportFromScorePath(scorePath);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setLoading(false);
-    }
-  };
-
-  const importPath = async (path: string) => {
-    await runImport(path);
-  };
-
-  const handleImport = async () => {
-    const path = await window.scoreArranger.openScoreDialog();
-    if (!path) return;
-    await importPath(path);
-  };
-
-  // 空狀態功能按鈕 — ScoreViewer 用 CustomEvent 呼叫, 避免雙向耦合
-  useEffect(() => {
-    const handler = () => { void handleImport(); };
-    window.addEventListener("sa:request-open-score", handler);
-    return () => {
-      window.removeEventListener("sa:request-open-score", handler);
-    };
-  }, [handleImport]);
-
-  // B5: 拖放匯入 — App.tsx 取得拖放檔案路徑後派此事件 (PDF 仍走預防針)
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const path = (e as CustomEvent<{ path: string }>).detail?.path;
-      if (path) void importPath(path);
-    };
-    window.addEventListener("sa:import-path", handler);
-    return () => window.removeEventListener("sa:import-path", handler);
-  }, [importPath]);
-
-  // 0.1.47 C3: 「今日推薦」卡片點擊 → 直接載入 corpus, 不開 RepertoireDialog
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ corpus_path: string }>).detail;
-      if (!detail?.corpus_path) return;
-      void (async () => {
-        const virtualPath = `corpus:${detail.corpus_path}`;
-        if (!activeTabId && tabs.length === 0) newTab();
-        setLoading(true, tr("preset.loading", { name: detail.corpus_path }));
-        setError(null);
-        setAnalysis(null);
-        setArrangement(null);
-        setTargetMusicXML(null);
-        try {
-          const res = await window.scoreArranger.engine.toMusicXML(virtualPath);
-          if (res.ok && res.data) {
-            setSourcePath(virtualPath);
-            setSourceMusicXML(res.data);
-            setMode("setup");
-            snapshotToTab();
-          } else {
-            setError(res.error ?? tr("preset.error.loadFailed"));
-          }
-        } catch (err) {
-          setError(err instanceof Error ? err.message : String(err));
-        } finally {
-          setLoading(false);
-        }
-      })();
-    };
-    window.addEventListener("sa:request-load-corpus", handler);
-    return () => {
-      window.removeEventListener("sa:request-load-corpus", handler);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTabId, tabs.length]);
-
-  const handleAnalyze = async () => {
-    if (!sourcePath) return;
-    setLoading(true, tr("toolbar.loading.analyzing"));
-    setError(null);
-    try {
-      const res = await window.scoreArranger.engine.analyze(sourcePath);
-      if (res.ok && res.data) {
-        setAnalysis(res.data);
-        setMode("analyze");
-      } else {
-        setError(res.error ?? tr("toolbar.error.analyzeFailed"));
-      }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // 漸進式改編: 兩階段
-  //   Stage 1 (draft) — 一律 repair=false, 快速產生草稿並立即渲染, 解除阻塞遮罩
-  //   Stage 2 (refine) — 若開啟修復, 背景跑 repair_loop, 完成後就地更新譜面
-  // 世代計數 + 分頁 id 防競態: 使用者重新改編或切換分頁時, 過期的精修結果直接丟棄
-  // M-UI: 用目前 arrangement 的聲部 + 主旋律路線重新改編。
-  // PlayerInfo 沒帶 staves → 鍵盤類推 2 staff, 其餘 1 (重改編常見情境足夠)。
-  const handleArrangeWithRouting = async (routing: MelodyRoutingEntry[]) => {
-    if (!sourcePath || !arrangement) return;
-    const KEYBOARDS = new Set([
-      "piano", "harpsichord", "organ", "celesta", "accordion",
-    ]);
-    const players = arrangement.players.map((p) => ({
-      player_id: p.player_id,
-      display_name: p.display_name,
-      instrument_id: p.primary_instrument,
-      staves: KEYBOARDS.has(p.primary_instrument) ? 2 : 1,
-      skill_level: skillLevel,
-    }));
-    const gen = ++arrangeGenRef.current;
-    setRefining(false);
-    setLoading(true, tr("toolbar.loading.arranging"));
-    setError(null);
-    try {
-      const res = await window.scoreArranger.engine.arrangeCustom(
-        sourcePath, players, false, skillLevel, stylePreset,
-        routing.length ? routing : undefined,
-      );
-      if (gen !== arrangeGenRef.current) return;
-      if (!res.ok || !res.data) {
-        setError(res.error ?? tr("toolbar.error.arrangeFailed"));
-        return;
-      }
-      setArrangement(res.data);
-      setTargetMusicXML(res.data.target_musicxml ?? null);
-      setArrangementIssues(res.data.issues ?? []);
-      setHistoryFlags(false, false);
-      setMode("arrange");
-      snapshotToTab();
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleArrange = async () => {
-    if (!sourcePath) return;
-    const gen = ++arrangeGenRef.current;
-    const originTabId = activeTabId;
-    setRefining(false);
-    setLoading(true, tr("toolbar.loading.arranging"));
-    setError(null);
-    try {
-      const draft = targetEnsemble === "__custom__" && customPlayers
-        ? await window.scoreArranger.engine.arrangeCustom(
-          sourcePath,
-          customPlayers,
-          false,
-          skillLevel,
-          stylePreset,
-        )
-        : await window.scoreArranger.engine.arrange(
-          sourcePath,
-          targetEnsemble,
-          false,
-          skillLevel,
-          stylePreset,
-          getStrategyPreference(),
-        );
-      if (gen !== arrangeGenRef.current) return; // 已被新一次改編取代
-      if (!draft.ok || !draft.data) {
-        setError(draft.error ?? tr("toolbar.error.arrangeFailed"));
-        return;
-      }
-      const draftData = draft.data;
-      setArrangement(draftData);
-      setTargetMusicXML(draftData.target_musicxml ?? null);
-      setArrangementIssues(draftData.issues ?? []);
-      setHistoryFlags(false, false);
-      setMode("arrange");
-      snapshotToTab();
-
-      if (!enableRepair) return; // 草稿即最終結果
-
-      // Stage 2: 背景精修 — 不阻塞 UI, 草稿已可操作
-      setLoading(false);
-      setRefining(true);
-      try {
-        const ref = await window.scoreArranger.engine.refine(
-          skillLevel,
-          getStrategyPreference(),
-        );
-        if (gen !== arrangeGenRef.current) return; // 過期
-        if (useSessionStore.getState().activeTabId !== originTabId) return;
-        // 0.1.65 P0-refine: 編輯安全 — 若使用者在精修中已改動 arrangement
-        // (套用建議 / NL 改譜 / 編輯小節 / 換 variant, 都會 setArrangement 換物件),
-        // 此次 refine 的輸出是「改動前」的, 已過時 → 丟棄, 保留使用者的編輯。
-        // (引擎 serial 處理, 編輯會排在 refine 後執行, 不會 race; 這裡只是讓
-        //  過時的 refine 結果不要蓋掉前端已更新的狀態。)
-        if (useSessionStore.getState().arrangement !== draftData) return;
-        if (ref.ok && ref.data) {
-          setArrangement({ ...draftData, ...ref.data });
-          setTargetMusicXML(
-            ref.data.target_musicxml ?? draftData.target_musicxml ?? null,
-          );
-          setArrangementIssues(ref.data.issues ?? draftData.issues ?? []);
-          snapshotToTab();
-        }
-        // refine 失敗不覆寫草稿 — 草稿仍是有效改編
-      } finally {
-        if (gen === arrangeGenRef.current) setRefining(false);
-      }
-    } catch (e) {
-      if (gen === arrangeGenRef.current) {
-        setError(e instanceof Error ? e.message : String(e));
-      }
-    } finally {
-      if (gen === arrangeGenRef.current) setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    const arrange = () => {
-      if (sourcePath && !isLoading && !refining) void handleArrange();
-    };
-    const analyze = () => {
-      if (sourcePath && !isLoading) void handleAnalyze();
-    };
-    window.addEventListener("sa:request-arrange", arrange);
-    window.addEventListener("sa:request-analyze", analyze);
-    return () => {
-      window.removeEventListener("sa:request-arrange", arrange);
-      window.removeEventListener("sa:request-analyze", analyze);
-    };
-  }, [sourcePath, isLoading, refining, handleArrange, handleAnalyze]);
+  const { handleAnalyze, handleArrange, handleArrangeWithRouting } =
+    useArrangeActions({
+      skillLevel, stylePreset, targetEnsemble, customPlayers, enableRepair,
+    });
 
   // === styles ===
   const btnBase: React.CSSProperties = {

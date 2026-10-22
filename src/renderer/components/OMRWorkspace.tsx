@@ -253,7 +253,7 @@ export function OMRWorkspace({ pdfPath, onConfirm, onCancel }: {
           setDocument(updated); setViewId(updated.pages[number - 1].candidates.at(-1)?.id ?? ""); setOutputIndex(0);
           setNotice("已保存人工修正版。請按「選用此結果」後再匯入。");
         })}>加入本頁修正版</button>
-        <label className="omr-exclude">{page?.excluded_reason ? `本頁已排除：${page.excluded_reason}` : <input aria-label="排除本頁的原因" placeholder="封面或文字頁？請填排除原因" value={reason} onChange={(e) => setReason(e.target.value)} />}</label>
+        <div className="omr-exclude">{page?.excluded_reason ? `本頁已排除：${page.excluded_reason}` : <input aria-label="排除本頁的原因" placeholder="封面或文字頁？請填排除原因" value={reason} onChange={(e) => setReason(e.target.value)} />}</div>
         <button disabled={locked || !documentId || (!page?.excluded_reason && !reason.trim())} onClick={() => void select(page?.excluded_reason ? page.selected_id : null, page?.excluded_reason ? undefined : reason.trim())}>{page?.excluded_reason ? "恢復此頁" : "排除此頁"}</button>
         <button aria-expanded={!!assembly} disabled={locked || !documentId || selectedCount !== document?.page_count} onClick={() => void action(async () => { if (assembly) setAssembly(null); else if (documentId) setAssembly(await request("assembly", { document_id: documentId })); })}>{assembly ? "收合聲部對應" : "檢查跨頁聲部對應"}</button>
       </div>
