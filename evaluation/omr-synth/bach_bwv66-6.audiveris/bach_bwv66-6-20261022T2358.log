@@ -1,0 +1,58 @@
+2026-10-22 23:58:29,093 INFO [bach_bwv66-6]                 Book.java:560  | 1 sheet in /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv66-6.pdf
+2026-10-22 23:58:29,223 INFO []                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:58:29,224 INFO []                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv66-6.audiveris/bach_bwv66-6.omr
+2026-10-22 23:58:29,225 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1]
+2026-10-22 23:58:29,227 INFO [bach_bwv66-6]       StepMonitoring.java:98   | LOAD
+2026-10-22 23:58:29,490 INFO [bach_bwv66-6]            SheetStub.java:1278 | Loaded image #1 2478x3507 from /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv66-6.pdf
+2026-10-22 23:58:29,493 INFO [bach_bwv66-6]       StepMonitoring.java:98   | BINARY
+2026-10-22 23:58:29,810 INFO [bach_bwv66-6]       StepMonitoring.java:98   | SCALE
+2026-10-22 23:58:29,827 INFO [bach_bwv66-6]         ScaleBuilder.java:254  | Beam  guessed height: 12 -- 0.25 of [9..20] range
+2026-10-22 23:58:29,827 INFO [bach_bwv66-6]         ScaleBuilder.java:271  | Beam measured height: 12 -- 0.27 of [9..20] range at 167% of needed quorum
+2026-10-22 23:58:29,828 INFO [bach_bwv66-6]         ScaleBuilder.java:401  | Normalized black jitter: 0.00 %
+2026-10-22 23:58:29,828 INFO [bach_bwv66-6]            ScaleStep.java:65   | Scale{ interline(21,21,22) line(2,2,2) beam(12)}
+2026-10-22 23:58:29,829 INFO [bach_bwv66-6]       StepMonitoring.java:98   | GRID
+2026-10-22 23:58:30,076 INFO [bach_bwv66-6]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-10-22 23:58:30,113 INFO [bach_bwv66-6]    ClustersRetriever.java:326  | Retrieved raw line clusters: 8 of sizes [5] with interline(21,21,22)
+2026-10-22 23:58:30,221 INFO [bach_bwv66-6]            PeakGraph.java:310  | Systems: #1[1, 2, 3, 4] #2[5, 6, 7, 8]
+2026-10-22 23:58:30,295 INFO [bach_bwv66-6]        BarsRetriever.java:1305 | System#1
+2026-10-22 23:58:30,295 INFO [bach_bwv66-6]        BarsRetriever.java:1308 |    PartGroup{bracket number:1 barline:true staves:1-4}
+2026-10-22 23:58:30,295 INFO [bach_bwv66-6]        BarsRetriever.java:1305 | System#2
+2026-10-22 23:58:30,295 INFO [bach_bwv66-6]        BarsRetriever.java:1308 |    PartGroup{bracket number:1 barline:true staves:5-8}
+2026-10-22 23:58:30,494 INFO [bach_bwv66-6]        SystemManager.java:134  | Indentation detected for system #1
+2026-10-22 23:58:30,495 INFO [bach_bwv66-6]        SystemManager.java:800  | 4 parts along 2 systems
+2026-10-22 23:58:30,495 INFO [bach_bwv66-6]                 Book.java:543  | Created scores: [{Score 1}]
+2026-10-22 23:58:30,496 INFO [bach_bwv66-6]       StepMonitoring.java:98   | HEADERS
+2026-10-22 23:58:31,291 INFO [bach_bwv66-6]       StepMonitoring.java:98   | STEM_SEEDS
+2026-10-22 23:58:31,318 INFO [bach_bwv66-6]        StemSeedsStep.java:86   | stem(2 max:3)
+2026-10-22 23:58:31,356 INFO [bach_bwv66-6]       StepMonitoring.java:98   | BEAMS
+2026-10-22 23:58:33,601 INFO [bach_bwv66-6]       StepMonitoring.java:98   | LEDGERS
+2026-10-22 23:58:33,696 INFO [bach_bwv66-6]       StepMonitoring.java:98   | HEADS
+2026-10-22 23:58:36,508 INFO [bach_bwv66-6]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_BLACK[L:-0.3,R:-0.5]}
+2026-10-22 23:58:36,509 INFO [bach_bwv66-6]       StepMonitoring.java:98   | STEMS
+2026-10-22 23:58:36,940 INFO [bach_bwv66-6]       StepMonitoring.java:98   | REDUCTION
+2026-10-22 23:58:37,024 INFO [bach_bwv66-6]        ReductionStep.java:105  | Stems free length median value: 74 pixels, 3.5 interlines
+2026-10-22 23:58:37,028 INFO [bach_bwv66-6]       StepMonitoring.java:98   | CUE_BEAMS
+2026-10-22 23:58:37,028 INFO [bach_bwv66-6]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-10-22 23:58:37,028 INFO [bach_bwv66-6]       StepMonitoring.java:98   | TEXTS
+2026-10-22 23:58:37,510 INFO [bach_bwv66-6]       StepMonitoring.java:98   | MEASURES
+2026-10-22 23:58:37,515 INFO [bach_bwv66-6]                 Page.java:307  | 10 raw measures: [5 in system#1, 5 in system#2]
+2026-10-22 23:58:37,515 INFO [bach_bwv66-6]       StepMonitoring.java:98   | CHORDS
+2026-10-22 23:58:37,537 INFO [bach_bwv66-6]       StepMonitoring.java:98   | CURVES
+2026-10-22 23:58:38,053 INFO [bach_bwv66-6]         SlursBuilder.java:240  | Slurs: 3
+2026-10-22 23:58:38,065 INFO [bach_bwv66-6]      SegmentsBuilder.java:155  | Segments: 10
+2026-10-22 23:58:38,072 INFO [bach_bwv66-6]       StepMonitoring.java:98   | SYMBOLS
+2026-10-22 23:58:38,242 INFO [bach_bwv66-6]       StepMonitoring.java:98   | LINKS
+2026-10-22 23:58:38,274 INFO [bach_bwv66-6]       StepMonitoring.java:98   | RHYTHMS
+2026-10-22 23:58:38,350 INFO [bach_bwv66-6]       StepMonitoring.java:98   | PAGE
+2026-10-22 23:58:38,358 INFO [bach_bwv66-6]                 Book.java:2584 | Book{bach_bwv66-6} storing
+2026-10-22 23:58:38,393 INFO [bach_bwv66-6]                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:58:38,469 INFO [bach_bwv66-6]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-10-22 23:58:39,283 INFO [bach_bwv66-6]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-10-22 23:58:39,283 INFO [bach_bwv66-6]                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv66-6.audiveris/bach_bwv66-6.omr
+2026-10-22 23:58:39,287 INFO [bach_bwv66-6]            SheetStub.java:1655 | Sheet disposed
+2026-10-22 23:58:39,338 INFO [bach_bwv66-6]                 Book.java:2050 | End of Stub#1
+2026-10-22 23:58:39,338 INFO [bach_bwv66-6]                 Book.java:2057 | End of Book{bach_bwv66-6}
+2026-10-22 23:58:40,200 INFO [bach_bwv66-6]            SheetStub.java:1000 | Loaded /sheet#1/sheet#1.xml
+2026-10-22 23:58:40,457 INFO [bach_bwv66-6]      PartwiseBuilder.java:2707 | Exporting sheet(s): [#1]
+2026-10-22 23:58:40,518 INFO [bach_bwv66-6]        ScoreExporter.java:164  | Score bach_bwv66-6 exported to /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv66-6.audiveris/bach_bwv66-6.mxl
+2026-10-22 23:58:40,574 INFO [bach_bwv66-6]                Score.java:181  | Closing {Score 1}

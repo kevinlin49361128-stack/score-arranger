@@ -1,0 +1,67 @@
+2026-10-22 23:58:15,251 INFO [bach_chorale_024]                 Book.java:560  | 1 sheet in /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_chorale_024.pdf
+2026-10-22 23:58:15,349 INFO []                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:58:15,350 INFO []                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_chorale_024.audiveris/bach_chorale_024.omr
+2026-10-22 23:58:15,352 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1]
+2026-10-22 23:58:15,352 INFO [bach_chorale_024]       StepMonitoring.java:98   | LOAD
+2026-10-22 23:58:15,547 INFO [bach_chorale_024]            SheetStub.java:1278 | Loaded image #1 2478x3507 from /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_chorale_024.pdf
+2026-10-22 23:58:15,550 INFO [bach_chorale_024]       StepMonitoring.java:98   | BINARY
+2026-10-22 23:58:15,765 INFO [bach_chorale_024]       StepMonitoring.java:98   | SCALE
+2026-10-22 23:58:15,779 INFO [bach_chorale_024]         ScaleBuilder.java:254  | Beam  guessed height: 12 -- 0.25 of [9..20] range
+2026-10-22 23:58:15,780 INFO [bach_chorale_024]         ScaleBuilder.java:271  | Beam measured height: 12 -- 0.27 of [9..20] range at 195% of needed quorum
+2026-10-22 23:58:15,780 INFO [bach_chorale_024]         ScaleBuilder.java:401  | Normalized black jitter: 0.00 %
+2026-10-22 23:58:15,780 INFO [bach_chorale_024]            ScaleStep.java:65   | Scale{ interline(21,21,22) line(2,2,2) beam(12)}
+2026-10-22 23:58:15,780 INFO [bach_chorale_024]       StepMonitoring.java:98   | GRID
+2026-10-22 23:58:16,005 INFO [bach_chorale_024]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-10-22 23:58:16,021 INFO [bach_chorale_024]    ClustersRetriever.java:326  | Retrieved raw line clusters: 12 of sizes [5] with interline(21,21,22)
+2026-10-22 23:58:16,109 INFO [bach_chorale_024]            PeakGraph.java:310  | Systems: #1[1, 2, 3, 4] #2[5, 6, 7, 8] #3[9, 10, 11, 12]
+2026-10-22 23:58:16,266 INFO [bach_chorale_024]        SystemManager.java:134  | Indentation detected for system #1
+2026-10-22 23:58:16,267 INFO [bach_chorale_024]        SystemManager.java:800  | 4 parts along 3 systems
+2026-10-22 23:58:16,268 INFO [bach_chorale_024]                 Book.java:543  | Created scores: [{Score 1}]
+2026-10-22 23:58:16,268 INFO [bach_chorale_024]       StepMonitoring.java:98   | HEADERS
+2026-10-22 23:58:16,780 INFO [bach_chorale_024]       StepMonitoring.java:98   | STEM_SEEDS
+2026-10-22 23:58:16,814 INFO [bach_chorale_024]        StemSeedsStep.java:86   | stem(2 max:3)
+2026-10-22 23:58:16,843 INFO [bach_chorale_024]       StepMonitoring.java:98   | BEAMS
+2026-10-22 23:58:18,892 INFO [bach_chorale_024]       StepMonitoring.java:98   | LEDGERS
+2026-10-22 23:58:18,959 INFO [bach_chorale_024]       StepMonitoring.java:98   | HEADS
+2026-10-22 23:58:21,756 INFO [bach_chorale_024]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_BLACK[L:-0.3,R:-0.5]}
+2026-10-22 23:58:21,756 INFO [bach_chorale_024]       StepMonitoring.java:98   | STEMS
+2026-10-22 23:58:22,076 INFO [bach_chorale_024]       StepMonitoring.java:98   | REDUCTION
+2026-10-22 23:58:22,129 INFO [bach_chorale_024]        ReductionStep.java:105  | Stems free length median value: 74 pixels, 3.5 interlines
+2026-10-22 23:58:22,133 INFO [bach_chorale_024]       StepMonitoring.java:98   | CUE_BEAMS
+2026-10-22 23:58:22,133 INFO [bach_chorale_024]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-10-22 23:58:22,134 INFO [bach_chorale_024]       StepMonitoring.java:98   | TEXTS
+2026-10-22 23:58:22,576 INFO [bach_chorale_024]       StepMonitoring.java:98   | MEASURES
+2026-10-22 23:58:22,583 INFO [bach_chorale_024]                 Page.java:307  | 15 raw measures: [5 in system#1, 6 in system#2, 4 in system#3]
+2026-10-22 23:58:22,584 INFO [bach_chorale_024]       StepMonitoring.java:98   | CHORDS
+2026-10-22 23:58:22,596 INFO [bach_chorale_024]       StepMonitoring.java:98   | CURVES
+2026-10-22 23:58:23,061 INFO [bach_chorale_024]         SlursBuilder.java:240  | Slurs: 5
+2026-10-22 23:58:23,071 INFO [bach_chorale_024]      SegmentsBuilder.java:155  | Segments: 9
+2026-10-22 23:58:23,078 INFO [bach_chorale_024]       StepMonitoring.java:98   | SYMBOLS
+2026-10-22 23:58:23,408 INFO [bach_chorale_024]       StepMonitoring.java:98   | LINKS
+2026-10-22 23:58:23,411 INFO [bach_chorale_024]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#4502{(0.265) staff:1 QUINDICESIMA ALTA} at java.awt.Point[x=1254,y=84]
+2026-10-22 23:58:23,436 INFO [bach_chorale_024]       StepMonitoring.java:98   | RHYTHMS
+2026-10-22 23:58:23,476 INFO [bach_chorale_024]       StepMonitoring.java:98   | PAGE
+2026-10-22 23:58:23,487 INFO [bach_chorale_024]                 Book.java:2584 | Book{bach_chorale_024} storing
+2026-10-22 23:58:23,519 INFO [bach_chorale_024]                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:58:23,576 INFO [bach_chorale_024]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-10-22 23:58:24,173 INFO [bach_chorale_024]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-10-22 23:58:24,173 INFO [bach_chorale_024]                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_chorale_024.audiveris/bach_chorale_024.omr
+2026-10-22 23:58:24,174 INFO [bach_chorale_024]            SheetStub.java:1655 | Sheet disposed
+2026-10-22 23:58:24,196 INFO [bach_chorale_024]                 Book.java:2050 | End of Stub#1
+2026-10-22 23:58:24,196 INFO [bach_chorale_024]                 Book.java:2057 | End of Book{bach_chorale_024}
+2026-10-22 23:58:24,491 INFO [bach_chorale_024]            SheetStub.java:1000 | Loaded /sheet#1/sheet#1.xml
+2026-10-22 23:58:24,742 INFO [bach_chorale_024]      PartwiseBuilder.java:2707 | Exporting sheet(s): [#1]
+2026-10-22 23:58:24,743 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Voice staves[1] configs:[5]} dummyPart id: 1
+2026-10-22 23:58:24,752 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Voice staves[1] configs:[5]} dummyPart id: 2
+2026-10-22 23:58:24,758 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Voice staves[1] configs:[5]} dummyPart id: 3
+2026-10-22 23:58:24,759 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Voice staves[1] configs:[5]} dummyPart id: 4
+2026-10-22 23:58:24,762 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#2 Part#1{name:V staves[5] configs:[5]} dummyPart id: 5
+2026-10-22 23:58:24,763 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#3 Part#1{name:V staves[9] configs:[5]} dummyPart id: 5
+2026-10-22 23:58:24,765 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#2 Part#1{name:V staves[5] configs:[5]} dummyPart id: 6
+2026-10-22 23:58:24,766 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#3 Part#1{name:V staves[9] configs:[5]} dummyPart id: 6
+2026-10-22 23:58:24,767 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#2 Part#1{name:V staves[5] configs:[5]} dummyPart id: 7
+2026-10-22 23:58:24,768 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#3 Part#1{name:V staves[9] configs:[5]} dummyPart id: 7
+2026-10-22 23:58:24,771 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#2 Part#1{name:V staves[5] configs:[5]} dummyPart id: 8
+2026-10-22 23:58:24,772 INFO [bach_chorale_024]                 Part.java:351  | Sheet#1 System#3 Part#1{name:V staves[9] configs:[5]} dummyPart id: 8
+2026-10-22 23:58:24,824 INFO [bach_chorale_024]        ScoreExporter.java:164  | Score bach_chorale_024 exported to /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_chorale_024.audiveris/bach_chorale_024.mxl
+2026-10-22 23:58:24,850 INFO [bach_chorale_024]                Score.java:181  | Closing {Score 1}

@@ -95,3 +95,7 @@ Audiveris 仍為預設；沒有升格 SMT／LEGATO、自動融合模型、安裝
 - 打包設定排除 `dist/installers/**`，避免下次把前一輪的 DMG／ZIP 再包進 App；沒有刪除既有安裝檔。
 
 尚未做真琴／實體麥克風／專業演奏、Transkun 實錄、真實 LLM、20 頁 OMR 準確率、完整 OSMD 逐音定位或本輪安裝版驗收。
+
+## 合成 OMR 評估（2026-10-22 補）
+
+`engine/scripts/omr_synth_eval.py`：公有領域 MusicXML → Verovio → Chrome PDF → Audiveris 5.11 → `benchmark.py`。答案是渲染來源本身，所以只代表**乾淨印刷的樂觀上限**，manifest 標 `synthetic: true`；舊掃描、管弦樂總譜仍需人工核對（上方 20 頁槽位）。輸出在 `evaluation/omr-synth/`。

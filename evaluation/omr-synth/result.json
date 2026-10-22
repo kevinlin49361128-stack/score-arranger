@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "results": [
+    {
+      "id": "bach_bwv269",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 229,
+      "candidate_events": 228,
+      "exact_matches": 1,
+      "missing_or_changed": 228,
+      "extra_or_changed": 227,
+      "exact_event_f1": 0.00437636761487965,
+      "offset_free_f1": 0.5820568927789934,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 20.2
+    },
+    {
+      "id": "bach_bwv277",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 239,
+      "candidate_events": 239,
+      "exact_matches": 88,
+      "missing_or_changed": 151,
+      "extra_or_changed": 151,
+      "exact_event_f1": 0.3682008368200837,
+      "offset_free_f1": 1.0,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 19.9
+    },
+    {
+      "id": "bach_chorale_024",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 215,
+      "candidate_events": 215,
+      "exact_matches": 141,
+      "missing_or_changed": 74,
+      "extra_or_changed": 74,
+      "exact_event_f1": 0.6558139534883721,
+      "offset_free_f1": 0.6837209302325581,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 25.1
+    },
+    {
+      "id": "bach_bwv66-6",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 165,
+      "candidate_events": 165,
+      "exact_matches": 165,
+      "missing_or_changed": 0,
+      "extra_or_changed": 0,
+      "exact_event_f1": 1.0,
+      "offset_free_f1": 1.0,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 12.8
+    }
+  ]
+}

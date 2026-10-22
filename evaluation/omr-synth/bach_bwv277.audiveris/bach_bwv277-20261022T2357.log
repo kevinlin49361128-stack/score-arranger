@@ -1,0 +1,57 @@
+2026-10-22 23:57:54,068 INFO [bach_bwv277]                 Book.java:560  | 1 sheet in /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv277.pdf
+2026-10-22 23:57:54,177 INFO []                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:57:54,178 INFO []                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv277.audiveris/bach_bwv277.omr
+2026-10-22 23:57:54,180 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1]
+2026-10-22 23:57:54,181 INFO [bach_bwv277]       StepMonitoring.java:98   | LOAD
+2026-10-22 23:57:54,718 INFO [bach_bwv277]            SheetStub.java:1278 | Loaded image #1 2478x3507 from /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv277.pdf
+2026-10-22 23:57:54,721 INFO [bach_bwv277]       StepMonitoring.java:98   | BINARY
+2026-10-22 23:57:55,028 INFO [bach_bwv277]       StepMonitoring.java:98   | SCALE
+2026-10-22 23:57:55,048 INFO [bach_bwv277]         ScaleBuilder.java:254  | Beam  guessed height: 12 -- 0.25 of [9..20] range
+2026-10-22 23:57:55,049 INFO [bach_bwv277]         ScaleBuilder.java:271  | Beam measured height: 12 -- 0.27 of [9..20] range at 176% of needed quorum
+2026-10-22 23:57:55,049 INFO [bach_bwv277]         ScaleBuilder.java:401  | Normalized black jitter: 0.00 %
+2026-10-22 23:57:55,049 INFO [bach_bwv277]            ScaleStep.java:65   | Scale{ interline(21,21,22) line(2,2,2) beam(12)}
+2026-10-22 23:57:55,050 INFO [bach_bwv277]       StepMonitoring.java:98   | GRID
+2026-10-22 23:57:55,325 INFO [bach_bwv277]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-10-22 23:57:55,354 INFO [bach_bwv277]    ClustersRetriever.java:326  | Retrieved raw line clusters: 12 of sizes [5] with interline(21,21,22)
+2026-10-22 23:57:55,453 INFO [bach_bwv277]            PeakGraph.java:310  | Systems: #1[1, 2, 3, 4] #2[5, 6, 7, 8] #3[9, 10, 11, 12]
+2026-10-22 23:57:55,657 INFO [bach_bwv277]        SystemManager.java:800  | 4 parts along 3 systems
+2026-10-22 23:57:55,658 INFO [bach_bwv277]                 Book.java:543  | Created scores: [{Score 1}]
+2026-10-22 23:57:55,658 INFO [bach_bwv277]       StepMonitoring.java:98   | HEADERS
+2026-10-22 23:57:56,576 INFO [bach_bwv277]       StepMonitoring.java:98   | STEM_SEEDS
+2026-10-22 23:57:56,615 INFO [bach_bwv277]        StemSeedsStep.java:86   | stem(2 max:3)
+2026-10-22 23:57:56,644 INFO [bach_bwv277]       StepMonitoring.java:98   | BEAMS
+2026-10-22 23:58:00,712 INFO [bach_bwv277]       StepMonitoring.java:98   | LEDGERS
+2026-10-22 23:58:00,989 INFO [bach_bwv277]       StepMonitoring.java:98   | HEADS
+2026-10-22 23:58:07,051 INFO [bach_bwv277]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_BLACK[L:-0.3,R:-0.5]}
+2026-10-22 23:58:07,053 INFO [bach_bwv277]       StepMonitoring.java:98   | STEMS
+2026-10-22 23:58:08,323 INFO [bach_bwv277]       StepMonitoring.java:98   | REDUCTION
+2026-10-22 23:58:08,444 INFO [bach_bwv277]        ReductionStep.java:105  | Stems free length median value: 74 pixels, 3.5 interlines
+2026-10-22 23:58:08,448 INFO [bach_bwv277]       StepMonitoring.java:98   | CUE_BEAMS
+2026-10-22 23:58:08,450 INFO [bach_bwv277]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-10-22 23:58:08,450 INFO [bach_bwv277]       StepMonitoring.java:98   | TEXTS
+2026-10-22 23:58:08,904 INFO [bach_bwv277]       StepMonitoring.java:98   | MEASURES
+2026-10-22 23:58:08,912 INFO [bach_bwv277]                 Page.java:307  | 15 raw measures: [5 in system#1, 6 in system#2, 4 in system#3]
+2026-10-22 23:58:08,913 INFO [bach_bwv277]       StepMonitoring.java:98   | CHORDS
+2026-10-22 23:58:08,925 INFO [bach_bwv277]       StepMonitoring.java:98   | CURVES
+2026-10-22 23:58:09,592 INFO [bach_bwv277]         SlursBuilder.java:240  | Slurs: 5
+2026-10-22 23:58:09,605 INFO [bach_bwv277]      SegmentsBuilder.java:155  | Segments: 11
+2026-10-22 23:58:09,611 INFO [bach_bwv277]       StepMonitoring.java:98   | SYMBOLS
+2026-10-22 23:58:10,222 INFO [bach_bwv277]       StepMonitoring.java:98   | LINKS
+2026-10-22 23:58:10,247 INFO [bach_bwv277]             KeyInter.java:1198 | No effective key before AlterInter#4726{(0.790) staff:5 NATURAL pitch:-1.0}
+2026-10-22 23:58:10,248 INFO [bach_bwv277]             KeyInter.java:1198 | No effective key before AlterInter#4729{(0.799) staff:8 NATURAL pitch:-2.0}
+2026-10-22 23:58:10,257 INFO [bach_bwv277]             KeyInter.java:1198 | No effective key before AlterInter#4755{(0.792) staff:11 NATURAL pitch:2.0}
+2026-10-22 23:58:10,257 INFO [bach_bwv277]             KeyInter.java:1198 | No effective key before AlterInter#4786{(0.799) staff:11 NATURAL pitch:-1.0}
+2026-10-22 23:58:10,264 INFO [bach_bwv277]       StepMonitoring.java:98   | RHYTHMS
+2026-10-22 23:58:10,312 INFO [bach_bwv277]       StepMonitoring.java:98   | PAGE
+2026-10-22 23:58:10,317 INFO [bach_bwv277]                 Book.java:2584 | Book{bach_bwv277} storing
+2026-10-22 23:58:10,344 INFO [bach_bwv277]                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:58:10,412 INFO [bach_bwv277]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-10-22 23:58:10,894 INFO [bach_bwv277]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-10-22 23:58:10,894 INFO [bach_bwv277]                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv277.audiveris/bach_bwv277.omr
+2026-10-22 23:58:10,896 INFO [bach_bwv277]            SheetStub.java:1655 | Sheet disposed
+2026-10-22 23:58:10,920 INFO [bach_bwv277]                 Book.java:2050 | End of Stub#1
+2026-10-22 23:58:10,920 INFO [bach_bwv277]                 Book.java:2057 | End of Book{bach_bwv277}
+2026-10-22 23:58:11,152 INFO [bach_bwv277]            SheetStub.java:1000 | Loaded /sheet#1/sheet#1.xml
+2026-10-22 23:58:11,358 INFO [bach_bwv277]      PartwiseBuilder.java:2707 | Exporting sheet(s): [#1]
+2026-10-22 23:58:11,414 INFO [bach_bwv277]        ScoreExporter.java:164  | Score bach_bwv277 exported to /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv277.audiveris/bach_bwv277.mxl
+2026-10-22 23:58:11,446 INFO [bach_bwv277]                Score.java:181  | Closing {Score 1}

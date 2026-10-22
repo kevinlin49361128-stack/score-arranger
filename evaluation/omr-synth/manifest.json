@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "pages": [
+    {
+      "id": "bach_bwv269",
+      "category": "clean-print-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv269.pdf",
+      "ground_truth": "bach_bwv269.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv269.audiveris/bach_bwv269.mxl",
+          "elapsed_seconds": 20.2
+        }
+      ]
+    },
+    {
+      "id": "bach_bwv277",
+      "category": "clean-print-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv277.pdf",
+      "ground_truth": "bach_bwv277.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv277.audiveris/bach_bwv277.mxl",
+          "elapsed_seconds": 19.9
+        }
+      ]
+    },
+    {
+      "id": "bach_chorale_024",
+      "category": "clean-print-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_chorale_024.pdf",
+      "ground_truth": "bach_chorale_024.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_chorale_024.audiveris/bach_chorale_024.mxl",
+          "elapsed_seconds": 25.1
+        }
+      ]
+    },
+    {
+      "id": "bach_bwv66-6",
+      "category": "clean-print-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv66-6.pdf",
+      "ground_truth": "bach_bwv66-6.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv66-6.audiveris/bach_bwv66-6.mxl",
+          "elapsed_seconds": 12.8
+        }
+      ]
+    }
+  ]
+}

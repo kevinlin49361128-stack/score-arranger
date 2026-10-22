@@ -1,0 +1,75 @@
+2026-10-22 23:57:34,816 INFO [bach_bwv269]                 Book.java:560  | 1 sheet in /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv269.pdf
+2026-10-22 23:57:34,928 INFO []                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:57:34,928 INFO []                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv269.audiveris/bach_bwv269.omr
+2026-10-22 23:57:34,929 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1]
+2026-10-22 23:57:34,930 INFO [bach_bwv269]       StepMonitoring.java:98   | LOAD
+2026-10-22 23:57:35,193 INFO [bach_bwv269]            SheetStub.java:1278 | Loaded image #1 2478x3507 from /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv269.pdf
+2026-10-22 23:57:35,204 INFO [bach_bwv269]       StepMonitoring.java:98   | BINARY
+2026-10-22 23:57:35,429 INFO [bach_bwv269]       StepMonitoring.java:98   | SCALE
+2026-10-22 23:57:35,446 INFO [bach_bwv269]         ScaleBuilder.java:254  | Beam  guessed height: 12 -- 0.25 of [9..20] range
+2026-10-22 23:57:35,446 INFO [bach_bwv269]         ScaleBuilder.java:271  | Beam measured height: 12 -- 0.27 of [9..20] range at 94% of needed quorum
+2026-10-22 23:57:35,447 INFO [bach_bwv269]         ScaleBuilder.java:401  | Normalized black jitter: 0.00 %
+2026-10-22 23:57:35,447 INFO [bach_bwv269]            ScaleStep.java:65   | Scale{ interline(21,21,22) line(2,2,2) beam(12)}
+2026-10-22 23:57:35,447 INFO [bach_bwv269]       StepMonitoring.java:98   | GRID
+2026-10-22 23:57:35,654 INFO [bach_bwv269]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-10-22 23:57:35,675 INFO [bach_bwv269]    ClustersRetriever.java:326  | Retrieved raw line clusters: 12 of sizes [5] with interline(21,21,22)
+2026-10-22 23:57:35,786 INFO [bach_bwv269]            PeakGraph.java:310  | Systems: #1[1, 2, 3, 4] #2[5, 6, 7, 8] #3[9, 10, 11, 12]
+2026-10-22 23:57:35,829 INFO [bach_bwv269]        BarsRetriever.java:1305 | System#1
+2026-10-22 23:57:35,829 INFO [bach_bwv269]        BarsRetriever.java:1308 |    PartGroup{bracket number:1 barline:true staves:1-4}
+2026-10-22 23:57:35,829 INFO [bach_bwv269]        BarsRetriever.java:1305 | System#2
+2026-10-22 23:57:35,829 INFO [bach_bwv269]        BarsRetriever.java:1308 |    PartGroup{bracket number:1 barline:true staves:5-8}
+2026-10-22 23:57:35,829 INFO [bach_bwv269]        BarsRetriever.java:1305 | System#3
+2026-10-22 23:57:35,829 INFO [bach_bwv269]        BarsRetriever.java:1308 |    PartGroup{bracket number:1 barline:true staves:9-12}
+2026-10-22 23:57:35,959 INFO [bach_bwv269]        SystemManager.java:134  | Indentation detected for system #1
+2026-10-22 23:57:35,960 INFO [bach_bwv269]        SystemManager.java:800  | 4 parts along 3 systems
+2026-10-22 23:57:35,960 INFO [bach_bwv269]                 Book.java:543  | Created scores: [{Score 1}]
+2026-10-22 23:57:35,961 INFO [bach_bwv269]       StepMonitoring.java:98   | HEADERS
+2026-10-22 23:57:36,970 INFO [bach_bwv269]       StepMonitoring.java:98   | STEM_SEEDS
+2026-10-22 23:57:37,026 INFO [bach_bwv269]        StemSeedsStep.java:86   | stem(3 max:4)
+2026-10-22 23:57:37,080 INFO [bach_bwv269]       StepMonitoring.java:98   | BEAMS
+2026-10-22 23:57:39,257 INFO [bach_bwv269]       StepMonitoring.java:98   | LEDGERS
+2026-10-22 23:57:39,612 INFO [bach_bwv269]       StepMonitoring.java:98   | HEADS
+2026-10-22 23:57:42,662 INFO [bach_bwv269]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:0.0,R:0.4] NOTEHEAD_BLACK[L:0.5,R:0.3]}
+2026-10-22 23:57:42,662 INFO [bach_bwv269]       StepMonitoring.java:98   | STEMS
+2026-10-22 23:57:43,114 INFO [bach_bwv269]       StepMonitoring.java:98   | REDUCTION
+2026-10-22 23:57:43,417 INFO [bach_bwv269]        ReductionStep.java:105  | Stems free length median value: 75 pixels, 3.6 interlines
+2026-10-22 23:57:43,419 INFO [bach_bwv269]       StepMonitoring.java:98   | CUE_BEAMS
+2026-10-22 23:57:43,419 INFO [bach_bwv269]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-10-22 23:57:43,419 INFO [bach_bwv269]       StepMonitoring.java:98   | TEXTS
+2026-10-22 23:57:44,122 INFO [bach_bwv269]       StepMonitoring.java:98   | MEASURES
+2026-10-22 23:57:44,133 INFO [bach_bwv269]                 Page.java:307  | 24 raw measures: [7 in system#1, 9 in system#2, 8 in system#3]
+2026-10-22 23:57:44,134 INFO [bach_bwv269]       StepMonitoring.java:98   | CHORDS
+2026-10-22 23:57:44,148 INFO [bach_bwv269]       StepMonitoring.java:98   | CURVES
+2026-10-22 23:57:44,999 INFO [bach_bwv269]         SlursBuilder.java:240  | Slurs: 4
+2026-10-22 23:57:45,009 INFO [bach_bwv269]      SegmentsBuilder.java:155  | Segments: 13
+2026-10-22 23:57:45,017 INFO [bach_bwv269]       StepMonitoring.java:98   | SYMBOLS
+2026-10-22 23:57:46,079 INFO [bach_bwv269]       StepMonitoring.java:98   | LINKS
+2026-10-22 23:57:46,246 INFO [bach_bwv269]       StepMonitoring.java:98   | RHYTHMS
+2026-10-22 23:57:46,306 INFO [bach_bwv269]                Voice.java:257  | Measure{#18P2} Voice{#1 excess:1/8} too long
+2026-10-22 23:57:46,307 INFO [bach_bwv269]          StackRhythm.java:224  | S3 MeasureStack#18 no correct rhythm
+2026-10-22 23:57:46,315 INFO [bach_bwv269]       StepMonitoring.java:98   | PAGE
+2026-10-22 23:57:46,321 INFO [bach_bwv269]                Voice.java:257  | Measure{#18P2} Voice{#1 excess:1/8} too long
+2026-10-22 23:57:46,322 INFO [bach_bwv269]                 Book.java:2584 | Book{bach_bwv269} storing
+2026-10-22 23:57:46,352 INFO [bach_bwv269]                 Book.java:2565 | Stored /book.xml
+2026-10-22 23:57:46,421 INFO [bach_bwv269]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-10-22 23:57:46,997 INFO [bach_bwv269]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-10-22 23:57:46,997 INFO [bach_bwv269]                 Book.java:2525 | Book stored as /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv269.audiveris/bach_bwv269.omr
+2026-10-22 23:57:46,998 INFO [bach_bwv269]            SheetStub.java:1655 | Sheet disposed
+2026-10-22 23:57:47,021 INFO [bach_bwv269]                 Book.java:2050 | End of Stub#1
+2026-10-22 23:57:47,021 INFO [bach_bwv269]                 Book.java:2057 | End of Book{bach_bwv269}
+2026-10-22 23:57:47,307 INFO [bach_bwv269]            SheetStub.java:1000 | Loaded /sheet#1/sheet#1.xml
+2026-10-22 23:57:47,514 INFO [bach_bwv269]      PartwiseBuilder.java:2707 | Exporting sheet(s): [#1]
+2026-10-22 23:57:47,515 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Soprano staves[1] configs:[5]} dummyPart id: 1
+2026-10-22 23:57:47,523 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Soprano staves[1] configs:[5]} dummyPart id: 2
+2026-10-22 23:57:47,528 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Soprano staves[1] configs:[5]} dummyPart id: 3
+2026-10-22 23:57:47,530 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#1 Part#5{name:Soprano staves[1] configs:[5]} dummyPart id: 4
+2026-10-22 23:57:47,532 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#3 Part#1{name:S. staves[9] configs:[5]} dummyPart id: 4
+2026-10-22 23:57:47,533 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#2 Part#1{name:S. staves[5] configs:[5]} dummyPart id: 5
+2026-10-22 23:57:47,534 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#3 Part#1{name:S. staves[9] configs:[5]} dummyPart id: 5
+2026-10-22 23:57:47,536 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#2 Part#1{name:S. staves[5] configs:[5]} dummyPart id: 6
+2026-10-22 23:57:47,537 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#3 Part#1{name:S. staves[9] configs:[5]} dummyPart id: 6
+2026-10-22 23:57:47,538 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#2 Part#1{name:S. staves[5] configs:[5]} dummyPart id: 7
+2026-10-22 23:57:47,538 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#3 Part#1{name:S. staves[9] configs:[5]} dummyPart id: 7
+2026-10-22 23:57:47,539 INFO [bach_bwv269]                 Part.java:351  | Sheet#1 System#2 Part#1{name:S. staves[5] configs:[5]} dummyPart id: 8
+2026-10-22 23:57:47,586 INFO [bach_bwv269]        ScoreExporter.java:164  | Score bach_bwv269 exported to /Users/kevinlin/樂譜改編/evaluation/omr-synth/bach_bwv269.audiveris/bach_bwv269.mxl
+2026-10-22 23:57:47,617 INFO [bach_bwv269]                Score.java:181  | Closing {Score 1}
