@@ -1,7 +1,7 @@
 """AMT (Automatic Music Transcription) — 音訊 → MusicXML.
 
-目前支援 Spotify basic-pitch (Apache 2.0). 對 solo 鋼琴 / 單聲部音訊有 70-85%
-note-level accuracy. 多樂器 / 管弦樂不在 scope.
+支援 Spotify basic-pitch (Apache 2.0) 與可選的隔離 Transkun 鋼琴實驗。
+尚無本專案實錄準確率基準；不承諾混合管弦樂轉譜。
 """
 
 from .basic_pitch import (

@@ -4,7 +4,7 @@ Spotify basic-pitch AMT 整合 — 音訊 → MIDI → MusicXML.
 basic-pitch (https://github.com/spotify/basic-pitch) 是 Spotify 開源的 monophonic
 + polyphonic pitch detection 模型. Apache 2.0, model ~17MB (ONNX runtime).
 
-對「solo 鋼琴錄音 → 改編」這個 use case 有 70-85% 準確度. 對管弦樂不適用.
+適合單樂器候選轉譜，未有本專案準確率 benchmark；不保證混合管弦樂辨識。
 
 安裝: pip install basic-pitch
    (TF / Coral runtime 為 optional, ONNX runtime 是 default)

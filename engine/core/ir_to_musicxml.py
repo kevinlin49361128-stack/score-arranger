@@ -1191,7 +1191,7 @@ def _append_barlines(m_el: ET.Element, measure: Measure) -> None:
         }[right]
         ET.SubElement(bl, "bar-style").text = style
         if right == "repeat_end":
-            ET.SubElement(bl, "repeat", direction="backward")
+            ET.SubElement(bl, "repeat", direction="backward", times=str(measure.repeat_times))
 
 
 # ============================================================================

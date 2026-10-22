@@ -15,6 +15,7 @@ import pytest
 from core.omr.audiveris import (
     AudiverisError,
     AudiverisStatus,
+    _detect_audiveris_version,
     _find_audiveris,
     detect_audiveris,
     pdf_to_musicxml,
@@ -22,6 +23,23 @@ from core.omr.audiveris import (
 
 
 class TestDetect:
+    @pytest.mark.parametrize("stdout,stderr,expected", [
+        ("Audiveris\n- Version:      5.11.0\n- Java VM: OpenJDK 25.0.3", "", "5.11.0"),
+        ("", "Audiveris 5.10.2\n", "5.10.2"),
+        ("Audiveris 5.11.0-beta\n", "", "5.11.0-beta"),
+        ("Audiveris\n- Java VM: OpenJDK 25.0.3\n", "", "unknown"),
+    ])
+    def test_version_output(self, stdout: str, stderr: str, expected: str) -> None:
+        result = MagicMock(returncode=0, stdout=stdout, stderr=stderr)
+        with patch("core.omr.audiveris.subprocess.run", return_value=result) as run:
+            assert _detect_audiveris_version("/fake/audiveris") == expected
+        assert run.call_args.args[0] == ["/fake/audiveris", "-version"]
+
+    def test_version_failure_is_not_a_version(self) -> None:
+        result = MagicMock(returncode=1, stdout="", stderr="Audiveris 5.11.0 failed")
+        with patch("core.omr.audiveris.subprocess.run", return_value=result):
+            assert _detect_audiveris_version("/fake/audiveris") is None
+
     def test_detect_returns_status_struct(self):
         s = detect_audiveris()
         assert isinstance(s, AudiverisStatus)

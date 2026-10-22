@@ -1,9 +1,8 @@
 """
 Audiveris OMR 整合 — PDF → MusicXML
 
-Audiveris (https://github.com/Audiveris/audiveris) 是目前最成熟的開源 OMR.
-GPLv3 授權, 我們透過 child process 呼叫 CLI, 避免授權污染主程式 (Score Arranger
-本體不 link / bundle Audiveris 二進位).
+Audiveris (https://github.com/Audiveris/audiveris) 是開源 OMR，採 AGPL-3.0 授權。
+本模組透過 child process 呼叫使用者安裝的 CLI。
 
 CLI 用法 (Audiveris 5.x):
     audiveris -batch -export -output <out_dir> -- <input.pdf>
@@ -109,18 +108,22 @@ def _detect_java() -> Optional[str]:
 
 
 def _detect_audiveris_version(path: str) -> Optional[str]:
-    """執行 audiveris --version 取得版本字串 (失敗回 None)."""
+    """執行 audiveris -version 取得版本字串 (失敗回 None)."""
     try:
         result = subprocess.run(
-            [path, "-help"],
+            [path, "-version"],
             capture_output=True, text=True, timeout=15,
         )
+        if result.returncode != 0:
+            return None
         out = (result.stdout + result.stderr).strip()
-        # 通常第一行類似 "Audiveris 5.3.1" 或 java header
+        version = re.search(r"(?im)^\s*-?\s*Version:\s*(\S+)", out)
+        if version:
+            return version.group(1)
         for line in out.splitlines():
-            low = line.lower()
-            if "audiveris" in low and any(c.isdigit() for c in line):
-                return line.strip()
+            version = re.search(r"(?i)\bAudiveris\s+v?(\d+(?:\.\d+)+(?:[-+][\w.-]+)?)", line)
+            if version:
+                return version.group(1)
         return "unknown"
     except Exception:
         return None
@@ -190,11 +193,11 @@ def _find_export(search_dir: Path) -> Optional[Path]:
     Audiveris 會對檔名套用 alias (例: IMSLP83072-… → IMSLP83072.mxl),
     故不靠固定檔名, 直接遞迴搜尋。
     """
-    for ext in ("*.mxl", "*.xml"):
-        for f in sorted(search_dir.rglob(ext)):
-            if f.is_file() and f.stat().st_size > 256:
-                return f
-    return None
+    found = [f for ext in ("*.mxl", "*.musicxml", "*.xml") for f in sorted(search_dir.rglob(ext))
+             if f.is_file() and f.stat().st_size > 256]
+    if len(found) > 1:
+        raise AudiverisError("產生多份樂譜輸出，請使用 PDF 校對工作區逐份選取；不會只匯入第一份。")
+    return found[0] if found else None
 
 
 def _audiveris_heap_mb() -> int:

@@ -151,7 +151,7 @@ def clear_parse_cache() -> None:
 # 依內容 sha256 當 key — 與路徑/mtime 無關, 複製/搬移後仍命中。
 # 不相容 (IR 改版 / Python 升級) → 載入失敗時當 miss + 刪除, 不致命。
 # 安全: 只載入本程式自己寫的快取檔; cache dir 為使用者私有, 與既有信任模型一致。
-_PARSE_CACHE_VERSION = 1  # IR 結構變動 → +1 使舊快取自然失效
+_PARSE_CACHE_VERSION = 3  # MIDI pitches are sounding; invalidate previously transposed IR.
 _PARSE_CACHE_BYTES_CAP = 200 * 1024 * 1024  # 200MB, 超過依 mtime LRU 淘汰
 _DISK_CACHE_DIR: Optional[Path] = None  # 測試可覆寫
 
@@ -321,8 +321,9 @@ def _to_sounding_safe(
 
     重點 — music21 從 MusicXML 讀進來時 atSoundingPitch='unknown',
     `toSoundingPitch` 對 unknown 視為 no-op (避免重複轉). MusicXML 規範
-    本身儲存的是 written pitch (移調樂器譜表), 所以我們在呼叫 toSoundingPitch
-    前先把 score 與每個 part 標記為 atSoundingPitch=False (= as-written).
+    本身儲存的是 written pitch (移調樂器譜表)，所以只把尚未確認為實音的
+    MusicXML part 標記為 atSoundingPitch=False，再呼叫 toSoundingPitch。
+    MIDI 音符及已確認為實音的 score 直接保留，不依 GM 移調樂器重複轉調。
 
     失敗時退回原 score — 非移調 part 不影響, 移調 part 拿到的會是 written
     pitch (與舊行為相同的 bug, 至少不更糟).
@@ -331,9 +332,18 @@ def _to_sounding_safe(
         # 用 deepcopy 避免動到 caller 的 score (load_m21 cache).
         import copy
         sc = copy.deepcopy(m21_score)
+        # MIDI note numbers already describe sounding pitch even when music21
+        # reports "unknown" and attaches a transposing GM instrument.
+        source_format = getattr(sc.metadata, "fileFormat", None)
+        if source_format == "midi" or sc.atSoundingPitch is True:
+            sc.atSoundingPitch = True
+            for part in sc.parts:
+                part.atSoundingPitch = True
+            return sc
         sc.atSoundingPitch = False
         for p in sc.parts:
-            p.atSoundingPitch = False
+            if p.atSoundingPitch is not True:
+                p.atSoundingPitch = False
         return cast(m21_stream.Score, sc.toSoundingPitch(inPlace=False))
     except Exception:
         return m21_score
@@ -404,6 +414,10 @@ class _Parser:
             if title:
                 score.metadata["title"] = title
             score.metadata.setdefault("source_format", "musicxml")
+
+        from music21 import repeat as m21_repeat
+        if list(m21_score.recurse().getElementsByClass(spanner.RepeatBracket)) or list(m21_score.recurse().getElementsByClass(m21_repeat.RepeatExpression)):
+            score.metadata["complex_repeats"] = "true"
 
         # 預先建立 slur 對應表
         self._collect_slurs(m21_score)
@@ -578,9 +592,17 @@ class _Parser:
 
         # 條線
         if m21_measure.leftBarline is not None:
-            measure.barline_left = self._convert_barline(m21_measure.leftBarline.type)
+            from music21 import bar
+            measure.barline_left = ("repeat_start" if isinstance(m21_measure.leftBarline, bar.Repeat)
+                                    and m21_measure.leftBarline.direction == "start"
+                                    else self._convert_barline(m21_measure.leftBarline.type))
         if m21_measure.rightBarline is not None:
-            measure.barline_right = self._convert_barline(m21_measure.rightBarline.type)
+            from music21 import bar
+            if isinstance(m21_measure.rightBarline, bar.Repeat) and m21_measure.rightBarline.direction == "end":
+                measure.barline_right = "repeat_end"
+                measure.repeat_times = m21_measure.rightBarline.times or 2
+            else:
+                measure.barline_right = self._convert_barline(m21_measure.rightBarline.type)
 
         # Voices
         m21_voices = list(m21_measure.voices)

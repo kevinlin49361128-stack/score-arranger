@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import copy
 import threading
 import uuid
 from dataclasses import dataclass, field
@@ -27,15 +28,29 @@ class OmrJob:
     chunks_total: int = 0
     result_path: Optional[str] = None
     error: Optional[str] = None
+    result: Optional[dict[str, Any]] = None
+    document_id: Optional[str] = None
+    current_page: Optional[int] = None
+    message: str = "等待辨識"
+    phase: str = "queued"
     cancel_event: threading.Event = field(default_factory=threading.Event)
 
 
 _jobs: "dict[str, OmrJob]" = {}
 _lock = threading.Lock()
+_runner_lock = threading.Lock()
 _JOB_KEEP = 8  # 已結束作業留最近幾個, registry 不無限長大
 
 
-def start_job(run: Callable[[OmrJob], str]) -> str:
+def update_job(job: OmrJob, **changes: Any) -> None:
+    with _lock:
+        for key, value in changes.items():
+            if key not in {"chunks_done", "chunks_total", "document_id", "current_page", "message", "phase"}:
+                raise ValueError(f"不支援的作業欄位：{key}")
+            setattr(job, key, value)
+
+
+def start_job(run: Callable[[OmrJob], str | dict[str, Any]]) -> str:
     """起一個背景 OMR 作業。
 
     run(job) 執行實際 OMR: 可讀 job.cancel_event 判斷取消、更新
@@ -47,21 +62,41 @@ def start_job(run: Callable[[OmrJob], str]) -> str:
         _gc_locked()
 
     def _worker() -> None:
+        acquired = False
         try:
-            path = run(job)
+            while not acquired:
+                if job.cancel_event.is_set():
+                    raise OmrCancelled()
+                acquired = _runner_lock.acquire(timeout=0.1)
+            update_job(job, phase="processing", message="準備頁面")
+            result = run(job)
             with _lock:
                 if job.cancel_event.is_set():
                     job.state = "cancelled"
+                    job.phase = "cancelled"
+                    job.message = "已取消；完成的頁面已保留"
                 else:
-                    job.result_path = path
+                    if isinstance(result, str):
+                        job.result_path = result
+                    else:
+                        job.result = result
+                        job.result_path = result.get("musicxml_path")
                     job.state = "done"
+                    job.phase = "done"
+                    job.message = "辨識完成，請核對結果"
         except OmrCancelled:
             with _lock:
                 job.state = "cancelled"
+                job.phase = "cancelled"
+                job.message = "已取消；完成的頁面已保留"
         except Exception as e:  # noqa: BLE001 — 背景緒須吞例外, 經 status 回報
             with _lock:
                 job.state = "error"
                 job.error = f"{type(e).__name__}: {e}"
+                job.phase = "error"
+        finally:
+            if acquired:
+                _runner_lock.release()
 
     threading.Thread(target=_worker, daemon=True).start()
     return job.job_id
@@ -82,6 +117,12 @@ def job_status(job_id: str) -> Optional[dict[str, Any]]:
             "progress": round(progress, 4),
             "result_path": job.result_path,
             "error": job.error,
+            "job_id": job.job_id,
+            "result": copy.deepcopy(job.result),
+            "document_id": job.document_id,
+            "current_page": job.current_page,
+            "message": job.message,
+            "phase": job.phase,
         }
 
 
@@ -89,7 +130,7 @@ def cancel_job(job_id: str) -> bool:
     """要求取消 (set cancel_event); 實際中止由 runner 在安全點處理。"""
     with _lock:
         job = _jobs.get(job_id)
-        if job is None:
+        if job is None or job.state != "running":
             return False
         job.cancel_event.set()
         return True

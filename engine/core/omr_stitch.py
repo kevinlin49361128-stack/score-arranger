@@ -1,60 +1,109 @@
-"""C2: 分頁 OMR 拼接 — 把多個涵蓋部分頁面的 MusicXML 串成一份完整樂譜。
-
-大型 PDF 分頁 (chunk) OMR 後, 各 chunk 產出涵蓋自己那段頁面的 MusicXML;
-本模組依序串接各 chunk 的 measures (依 part index 對齊) 成一份 IR Score,
-再序列化回 MusicXML。
-
-假設: 各 chunk 的聲部結構一致 (同樂器、同順序) —— 多頁總譜成立。
-若某 chunk 聲部數不一致, 以最少者為準保守對齊 (多出的 part 略過)。
-"""
+"""按聲部身分接譜，保留原 MusicXML；無法對齊時要求人工指定。"""
 from __future__ import annotations
 
+import copy
+import tempfile
+from pathlib import Path
+from typing import Any
+from xml.etree import ElementTree as ET
+
 from core.ir import Score
-from core.ir_to_musicxml import score_to_musicxml
+from core.omr.quality import part_identity, read_score_xml
 from core.parser import parse_musicxml
 
 
-def stitch_scores(chunk_paths: list[str]) -> Score:
-    """把多個 chunk 的 MusicXML 依序拼成一份 IR Score。"""
+class OmrMappingRequired(ValueError):
+    """聲部或樂章結構需要人工核對，不能依位置猜測。"""
+
+
+def stitch_xml_files(chunk_paths: list[str], out_path: str,
+                     mappings: dict[str, str] | None = None) -> list[dict[str, Any]]:
     if not chunk_paths:
-        raise ValueError("無 chunk 可拼接")
-    scores = [parse_musicxml(p) for p in chunk_paths]
-    base = scores[0]
-    for s in scores[1:]:
-        for i, part in enumerate(s.parts):
-            if i >= len(base.parts):
-                break  # 後續 chunk 多出的 part → 結構不一致, 保守略過
-            base.parts[i].measures.extend(part.measures)
-    _renumber(base)
-    return base
+        raise ValueError("無頁面可拼接")
+    trees = [read_score_xml(path) for path in chunk_paths]
+    base = copy.deepcopy(trees[0])
+    base_parts = {part.get("id", ""): part for part in base.findall("part")}
+    definitions = {part.get("id", ""): part for part in base.findall("part-list/score-part")}
+    identities: dict[tuple[str, ...], list[str]] = {}
+    for part_id, part in base_parts.items():
+        identities.setdefault(part_identity(part, definitions.get(part_id)), []).append(part_id)
+        for measure in list(part.findall("measure")):
+            part.remove(measure)
+    first_movement = trees[0].findtext("movement-title")
+    number = 1
+    provenance: list[dict[str, Any]] = []
+    for file_index, root in enumerate(trees):
+        movement = root.findtext("movement-title")
+        if first_movement and movement and first_movement != movement:
+            raise OmrMappingRequired("頁面包含不同樂章，請分別匯入，避免合併後遺失樂章邊界。")
+        source_definitions = {p.get("id", ""): p for p in root.findall("part-list/score-part")}
+        assignments: dict[str, ET.Element] = {}
+        for part in root.findall("part"):
+            source_id = part.get("id", "")
+            target_id = (mappings or {}).get(f"{file_index}:{source_id}")
+            if target_id is None:
+                if file_index == 0:
+                    target_id = source_id
+                else:
+                    identity = part_identity(part, source_definitions.get(source_id))
+                    matches = identities.get(identity, [])
+                    if len(matches) != 1 or not identity[0]:
+                        raise OmrMappingRequired(f"第 {file_index + 1} 段的聲部 {source_id} 無法唯一對齊；請指定聲部對應。")
+                    target_id = matches[0]
+            if target_id not in base_parts or target_id in assignments:
+                raise OmrMappingRequired("聲部對應重複或指向不存在的聲部；不會丟棄多出的聲部。")
+            assignments[target_id] = part
+        if assignments.keys() != base_parts.keys():
+            raise OmrMappingRequired(f"第 {file_index + 1} 段有隱藏或缺少的聲部；請校正或分段匯入，不會自動補休止。")
+        measure_lists = {part_id: part.findall("measure") for part_id, part in assignments.items()}
+        numbers = [[m.get("number") for m in measures] for measures in measure_lists.values()]
+        if any(values != numbers[0] for values in numbers[1:]):
+            raise OmrMappingRequired(f"第 {file_index + 1} 段的聲部小節不一致，請先校正缺漏。")
+        for index, source_number in enumerate(numbers[0]):
+            pickup = file_index == 0 and index == 0 and (
+                source_number == "0" or next(iter(measure_lists.values()))[index].get("implicit") == "yes")
+            target_number = 0 if pickup else number
+            for part_id, measures in measure_lists.items():
+                measure = copy.deepcopy(measures[index])
+                source_id = assignments[part_id].get("id", "")
+                source_definition = source_definitions.get(source_id)
+                target_definition = definitions.get(part_id)
+                if source_definition is not None and target_definition is not None:
+                    original_instruments = source_definition.findall("score-instrument")
+                    target_instruments = target_definition.findall("score-instrument")
+                    for reference in measure.findall(".//instrument"):
+                        source_instrument = next((i for i in original_instruments if i.get("id") == reference.get("id")), None)
+                        if source_instrument is None:
+                            raise OmrMappingRequired("音符的樂器代碼找不到定義，請先校正。")
+                        matches = [i for i in target_instruments if i.findtext("instrument-name") == source_instrument.findtext("instrument-name")]
+                        if len(matches) != 1:
+                            raise OmrMappingRequired("聲部內的樂器切換無法對齊，請先校正。")
+                        reference.set("id", matches[0].get("id", ""))
+                measure.set("number", str(target_number))
+                if not pickup:
+                    measure.attrib.pop("implicit", None)
+                if file_index > 0 and index == 0:
+                    layout = measure.find("print")
+                    if layout is None:
+                        layout = ET.Element("print")
+                        measure.insert(0, layout)
+                    layout.set("new-page", "yes")
+                base_parts[part_id].append(measure)
+            provenance.append({"file_index": file_index, "source_measure": source_number,
+                               "measure": target_number})
+            if not pickup:
+                number += 1
+    ET.ElementTree(base).write(out_path, encoding="utf-8", xml_declaration=True)
+    return provenance
+
+
+def stitch_scores(chunk_paths: list[str]) -> Score:
+    with tempfile.TemporaryDirectory(prefix="omr-stitch-") as temporary:
+        path = str(Path(temporary) / "score.musicxml")
+        stitch_xml_files(chunk_paths, path)
+        return parse_musicxml(path)
 
 
 def stitch_to_musicxml(chunk_paths: list[str], out_path: str) -> str:
-    """拼接後序列化成 MusicXML 檔, 回傳 out_path。"""
-    score = stitch_scores(chunk_paths)
-    xml = score_to_musicxml(score)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(xml)
+    stitch_xml_files(chunk_paths, out_path)
     return out_path
-
-
-def _renumber(score: Score) -> None:
-    """串接後重新編號 measures + 修 movement 計數。
-
-    只有全曲第一小節可保留 pickup (number=0); 其餘一律連續編號。
-    OMR 不切樂章, 全曲視為單一 movement。
-    """
-    for part in score.parts:
-        n = 1
-        for idx, m in enumerate(part.measures):
-            if idx == 0 and getattr(m, "is_pickup", False):
-                m.number = 0  # 起拍保持 0, 不佔正式編號
-            else:
-                m.is_pickup = False
-                m.number = n
-                n += 1
-    total = max((len(p.measures) for p in score.parts), default=0)
-    if score.movements:
-        score.movements = score.movements[:1]
-        score.movements[0].measure_count = total
-        score.movements[0].sections = []  # 跨 chunk 後 section span 失效, 清掉

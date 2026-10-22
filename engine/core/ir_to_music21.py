@@ -337,6 +337,11 @@ def _build_measure(
         m.insert(0, expressions.RehearsalMark(measure.rehearsal_mark))
 
     # 條線
+    from music21 import bar
+    if measure.barline_left == "repeat_start":
+        m.leftBarline = bar.Repeat(direction="start")
+    if measure.barline_right == "repeat_end":
+        m.rightBarline = bar.Repeat(direction="end", times=measure.repeat_times)
     if measure.barline_right in ("double", "final"):
         from music21 import bar
         bl = bar.Barline()

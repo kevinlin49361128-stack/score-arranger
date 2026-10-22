@@ -51,3 +51,8 @@ audio-qa-out/
 scripts/audio-qa/.build/
 scripts/vsco-pipeline/.cache/
 scripts/vsco-pipeline/.report.json
+
+# 可重新產生的產物
+build/samples/
+generated_images/
+scripts/.build/

@@ -1119,11 +1119,17 @@ def build_target_score(
                         break
                 if ts:
                     break
+            source_measure = next((m for sp in source.parts for m in sp.measures if m.number == number), None)
             tp.measures.append(Measure(
                 number=number,
                 time_signature=ts if i == 0 else None,
                 voices={1: Voice(voice_id=1, events=[])},
                 is_pickup=number in src_pickup_numbers,
+                barline_left=source_measure.barline_left if source_measure else "normal",
+                barline_right=source_measure.barline_right if source_measure else "normal",
+                repeat_times=source_measure.repeat_times if source_measure else 2,
+                tempo_bpm=source_measure.tempo_bpm if source_measure else None,
+                tempo_text=source_measure.tempo_text if source_measure else None,
             ))
 
     # 3. 處理每個 assignment

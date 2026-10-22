@@ -543,6 +543,12 @@ def _safe_generate_explanation(
 
 def _method_amt_status(_params: dict[str, Any]) -> dict[str, Any]:
     """檢查 basic-pitch (AMT) 環境."""
+    engine = _params.get("engine", "basic-pitch")
+    if engine == "transkun":
+        from .amt.transkun import status
+        return status()
+    if engine != "basic-pitch":
+        raise ValueError("未知錄音轉譜引擎")
     from .amt import detect_basic_pitch
     s = detect_basic_pitch()
     return {
@@ -556,6 +562,11 @@ def _method_amt_status(_params: dict[str, Any]) -> dict[str, Any]:
 def _method_audio_to_musicxml(params: dict[str, Any]) -> dict[str, Any]:
     """音訊 → MusicXML (basic-pitch). Caller 拿到 path 後再 toMusicXML 載入內容."""
     from .amt import AMTError, audio_to_musicxml, detect_basic_pitch
+    if params.get("engine") == "transkun":
+        from .amt.transkun import transcribe
+        return {"musicxml_path": transcribe(params["path"], params.get("output_dir")), "basic_pitch_version": None, "engine": "transkun"}
+    if params.get("engine", "basic-pitch") != "basic-pitch":
+        raise ValueError("未知錄音轉譜引擎")
     audio_path = params["path"]
     output_dir = params.get("output_dir")
     try:
@@ -2364,19 +2375,26 @@ def _method_target_part_musicxml(params: dict[str, Any]) -> dict:
 
 def _method_export_target_midi(params: dict[str, Any]) -> dict:
     """寫出當前 arrangement.target_score 為 .mid 檔。"""
-    from pathlib import Path
-    sess = _session(params)
-    if sess.current_arrangement is None \
-            or sess.current_arrangement.target_score is None:
-        raise ValueError("尚無 arrangement")
-    output_path = params["path"]
+    from core.midi_export import export_midi
     from core.ir_to_music21 import ir_to_music21
-    m21 = ir_to_music21(sess.current_arrangement.target_score)
-    m21.write("midi", fp=output_path)
-    return {
-        "exported_to": output_path,
-        "size_bytes": Path(output_path).stat().st_size,
-    }
+    from core.parser import load_m21, _to_sounding_safe
+    source_path = params.get("source_path")
+    if source_path:
+        # Original MusicXML retains volta/jumps/pedal information not yet represented in IR.
+        score = _to_sounding_safe(load_m21(source_path))
+        smooth = None
+    else:
+        sess = _session(params)
+        if sess.current_arrangement is None or sess.current_arrangement.target_score is None:
+            raise ValueError("尚無改編譜，請選擇匯出原譜")
+        target = sess.current_arrangement.target_score
+        if params.get("expand_repeats") and target.metadata.get("complex_repeats") == "true":
+            raise ValueError("改編譜尚未保留完整跳躍／結尾結構；請改匯出原譜，或選擇按譜面一次。")
+        score = ir_to_music21(target)
+        smooth = _inner_voice_indices(target)
+    return export_midi(score, params["path"], expression=params.get("expression", False),
+                       expand_repeats=params.get("expand_repeats", False), smooth_part_indices=smooth)
+
 
 
 def _method_audit_playability(params: dict[str, Any]) -> dict:
@@ -2788,11 +2806,11 @@ def _method_to_midi(params: dict[str, Any]) -> dict:
         raise ValueError("尚無 arrangement")
 
     from core.ir_to_music21 import ir_to_music21
-    from core.performance import apply_playback_expression
+    from core.midi_export import prepare_midi
     target = sess.current_arrangement.target_score
     m21 = ir_to_music21(target)
     # A1 表情 + A2+ 內聲部樂句內平滑 (修縮編後和聲打斷樂句; 僅播放, 不碰旋律/低音)
-    apply_playback_expression(m21, smooth_part_indices=_inner_voice_indices(target))
+    m21 = prepare_midi(m21, expression=True, smooth_part_indices=_inner_voice_indices(target))
 
     # Track name 給前端 PlaybackControls (1) 路由音色 (用 instrument_id 比對),
     # (2) 顯示給使用者 (mute popover). 為了同時滿足兩者, 寫成
@@ -2853,9 +2871,9 @@ def _method_to_source_midi(params: dict[str, Any]) -> dict:
         raise ValueError("尚無 source_score; 請提供 path 參數")
 
     from core.ir_to_music21 import ir_to_music21
-    from core.performance import apply_playback_expression
+    from core.midi_export import prepare_midi
     m21 = ir_to_music21(source_score)
-    apply_playback_expression(m21)  # A1: 與 target 一致, A/B 比較才公平
+    m21 = prepare_midi(m21, expression=True)
     # 同 to_midi 處理: name_display + [instrument_id] 同時帶, 前端兩用
     for ir_part, m21_part in zip(source_score.parts, m21.parts):
         m21_part.partName = (
@@ -3225,6 +3243,8 @@ def _method_level(params: dict[str, Any]) -> dict:
     return _method_apply_edit_ops({**params, "ops": [op]})
 
 
+from .omr.rpc import handle_omr_workflow
+
 METHODS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "ping": _method_ping,
     "close_session": _method_close_session,
@@ -3232,6 +3252,7 @@ METHODS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "to_musicxml": _method_to_musicxml,
     "score_info": _method_score_info,
     "omr_status": _method_omr_status,
+    "omr_workflow": handle_omr_workflow,
     "pdf_to_musicxml": _method_pdf_to_musicxml,
     "homr_status": _method_homr_status,
     "homr_image_to_musicxml": _method_homr_image_to_musicxml,
@@ -3356,18 +3377,31 @@ def serve(stdin=None, stdout=None) -> None:
     # ready 訊息
     print(json.dumps({"type": "ready", "version": SERVER_VERSION}), file=stdout, flush=True)
 
-    for raw_line in stdin:
-        line = raw_line.strip()
-        if not line:
-            continue
-        try:
-            request = json.loads(line)
-        except json.JSONDecodeError as e:
-            response = {"id": "", "ok": False, "error": f"invalid JSON: {e}"}
-        else:
-            response = handle_request(request)
+    import signal
+    import threading
+    from core.omr.process import shutdown_processes
+    previous_handler = None
+    if threading.current_thread() is threading.main_thread():
+        def terminate(signum, frame):
+            raise SystemExit(0)
+        previous_handler = signal.signal(signal.SIGTERM, terminate)
+    try:
+        for raw_line in stdin:
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                request = json.loads(line)
+            except json.JSONDecodeError as e:
+                response = {"id": "", "ok": False, "error": f"invalid JSON: {e}"}
+            else:
+                response = handle_request(request)
 
-        print(json.dumps(response, ensure_ascii=False), file=stdout, flush=True)
+            print(json.dumps(response, ensure_ascii=False), file=stdout, flush=True)
+    finally:
+        shutdown_processes()
+        if previous_handler is not None:
+            signal.signal(signal.SIGTERM, previous_handler)
 
 
 if __name__ == "__main__":

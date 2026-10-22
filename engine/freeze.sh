@@ -23,9 +23,12 @@ ENGINE_ROOT="$(pwd)"
 "$VENV_PY" -m PyInstaller --noconfirm --onedir \
   --name score-arranger-engine \
   --collect-all music21 \
+  --collect-all pypdfium2 \
+  --collect-all pypdfium2_raw \
   --collect-submodules core \
   --exclude-module mcp.cli \
   --add-data "${ENGINE_ROOT}/core/sample_scores:core/sample_scores" \
+  --add-data "${ENGINE_ROOT}/omr_workers:omr_workers" \
   --paths . \
   --distpath build-pyi/dist \
   --workpath build-pyi/work \

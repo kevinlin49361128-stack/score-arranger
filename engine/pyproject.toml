@@ -16,6 +16,8 @@ dependencies = [
     # Score parsing / round-trip writing — 整個 engine 仰賴的核心庫
     # music21 9.x/10.x API 對我們用到的 part / measure / note / chord 結構相容
     "music21>=9.1,<11",
+    "pypdfium2==5.13.0",
+    "Pillow>=11,<13",
     # MCP server (Claude Desktop / Cursor 等 AI 透過 MCP 呼叫引擎)
     # 1.x 系列, 用到 Server / stdio_server / Tool / TextContent 等基礎 API
     "mcp>=1.0",
