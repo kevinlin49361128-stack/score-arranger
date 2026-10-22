@@ -20,9 +20,10 @@ import { ScoreViewer } from "./ScoreViewer";
 
 interface SourcePanelProps {
   sourceLabel: string;
+  showPlayback?: boolean; paper?: boolean; syncScroll?: boolean;
 }
 
-export function SourcePanel({ sourceLabel }: SourcePanelProps) {
+export function SourcePanel({ sourceLabel, showPlayback=true, paper=false, syncScroll=false }: SourcePanelProps) {
   useLocale();
   const {
     sourcePath,
@@ -73,9 +74,11 @@ export function SourcePanel({ sourceLabel }: SourcePanelProps) {
         display: "flex",
         flexDirection: "column",
         minHeight: 0,
+        minWidth: 0,
       }}
     >
       <div
+        className="score-panel-header"
         style={{
           padding: "4px 8px",
           borderBottom: "1px solid var(--border-light)",
@@ -87,10 +90,10 @@ export function SourcePanel({ sourceLabel }: SourcePanelProps) {
           color: "var(--fg-muted)",
         }}
       >
-        <span style={{ fontWeight: 600 }}>
+        <span className="score-panel-title" style={{ fontWeight: 600 }}>
           {tr("app.panel.sourceTitle")}
         </span>
-        <PlaybackControls side="source" compact />
+        {showPlayback && sourceMusicXML && <PlaybackControls side="source" compact />}
         {sourceSlice && sourcePath && (
           <span style={{
             display: "flex", alignItems: "center", gap: 4,
@@ -129,7 +132,7 @@ export function SourcePanel({ sourceLabel }: SourcePanelProps) {
         )}
       </div>
       <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
-        <ScoreViewer
+        <ScoreViewer paper={paper} syncScroll={syncScroll}
           label={sourceLabel}
           musicXmlContent={sourceMusicXML}
           highlightedMeasure={highlightedMeasure}
@@ -143,6 +146,7 @@ export function SourcePanel({ sourceLabel }: SourcePanelProps) {
           }
           onMeasureClick={setHighlightedMeasure}
           isAutoFitReference={!targetMusicXML}
+          pageView={paper || !targetMusicXML}
         />
       </div>
     </div>

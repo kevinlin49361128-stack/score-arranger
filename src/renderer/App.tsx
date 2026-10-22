@@ -22,11 +22,11 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Workbench, useWorkbench } from "./workbench/Workbench";
+import { ContextInspector } from "./workbench/ContextInspector";
 import "./types.d";
 import { AnalyzePanel } from "./components/AnalyzePanel";
 import { ExportPanel } from "./components/ExportPanel";
-import { ExplanationPanel } from "./components/ExplanationPanel";
-import { IssuePanel } from "./components/IssuePanel";
 import { MetronomePanel } from "./components/MetronomePanel";
 import { usePracticeSessionPersistence } from "./hooks/usePracticeSessionPersistence";
 import { LoadingOverlay } from "./components/LoadingOverlay";
@@ -34,32 +34,40 @@ import { MeasureEditor } from "./components/MeasureEditor";
 import { ModeBar } from "./components/ModeBar";
 import { OnboardingWizard } from "./components/OnboardingWizard";
 import { PanelResizer } from "./components/PanelResizer";
-import { SectionNavigator } from "./components/SectionNavigator";
 import { SetupHint } from "./components/SetupHint";
 import { SourcePanel } from "./components/SourcePanel";
 import { CommandPalette } from "./components/CommandPalette";
 import { StatusBar } from "./components/StatusBar";
-import { TabStrip } from "./components/TabStrip";
 import { TargetPanel } from "./components/TargetPanel";
 import { Toolbar } from "./components/Toolbar";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { TranscribePanel } from "./components/TranscribePanel";
-import { VariantBar } from "./components/VariantBar";
 import { usePersistentSize } from "./hooks/usePersistentSize";
 import { useSessionStore } from "./stores/sessionStore";
 import { t as tr, useLocale } from "./utils/i18n";
 import { diffMeasures } from "./utils/measureDiff";
 
-export default function App() {
+export default function App() { return <Workbench><ScoreWorkspace /></Workbench>; }
+
+function ScoreWorkspace() {
+  const { view, setView, syncScroll, setSyncScroll } = useWorkbench();
   useLocale();
   usePracticeSessionPersistence(); // 0.1.66 C3: 每曲保存/恢復練習設定
+  const [compactWorkspace, setCompactWorkspace] = useState(
+    () => window.matchMedia("(max-width: 1100px)").matches,
+  );
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1100px)");
+    const update = () => setCompactWorkspace(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const {
     error,
     sourcePath,
     targetMusicXML,
     mode,
     panelLayout,
-    infoPanelPos,
     showHeatmap,
   } = useSessionStore();
 
@@ -293,16 +301,7 @@ export default function App() {
       case "export":
         return <ExportPanel />;
       default:
-        return (
-          <div style={{ display: "flex", flexDirection: "column",
-                        height: "100%", overflow: "auto" }}>
-            {/* 0.1.32 老師評語層 — 改編完成後出現在 IssuePanel 上方 */}
-            <ExplanationPanel />
-            <div style={{ flex: 1, minHeight: 0 }}>
-              <IssuePanel />
-            </div>
-          </div>
-        );
+        return <ContextInspector onEditMeasure={handleTargetClick} />;
     }
   };
 
@@ -323,11 +322,13 @@ export default function App() {
   // footer DOM 參照 — 拖曳時直接改 height, 避免每次 mousemove 都 re-render
   const footerRef = useRef<HTMLElement>(null);
 
-  const showScorePanels = mode !== "export";
+  const showScorePanels = !!sourcePath && mode !== "export";
+  const showTargetPanel = !!targetMusicXML
+    || mode === "arrange" || mode === "transcribe" || mode === "refine";
   // export mode 用全螢幕 footer 顯示 ExportPanel; 其他 mode 依 footerHeight
-  const showFooter = mode === "export" || footerHeight > 0;
+  const showFooter = !!sourcePath && (mode === "export" || footerHeight > 0);
   // 資訊欄放右側 (side) vs 下方 (bottom)
-  const useSideLayout = infoPanelPos === "side" && showScorePanels
+  const useSideLayout = !compactWorkspace && showScorePanels
     && showFooter;
 
   const sourceLabel = sourcePath
@@ -341,18 +342,17 @@ export default function App() {
     : tr("app.panel.sourceLabel.default");
 
   return (
-    <div
+    <div className="score-workspace"
       style={{
         display: "flex",
         flexDirection: "column",
-        height: "100vh",
+        height: "100%",
         background: "var(--bg-base)",
         color: "var(--fg-primary)",
       }}
     >
-      <Toolbar />
+      <Toolbar workbench />
       <UpdateBanner />
-      <TabStrip />
       {showWizard && !sourcePath && (
         <OnboardingWizard
           onSkip={() => {
@@ -362,12 +362,11 @@ export default function App() {
           onComplete={runOnboarding}
         />
       )}
-      <ModeBar />
-      <SectionNavigator />
-      <VariantBar />
+      <div className="workbench-context-row"><ModeBar />{sourcePath && <div className="workbench-view-controls" role="toolbar" aria-label="樂譜檢視"><button aria-pressed={view==='compare'} disabled={!targetMusicXML} onClick={()=>setView('compare')}>雙譜比較</button><button aria-pressed={view==='target'} disabled={!targetMusicXML} onClick={()=>setView('target')}>只看改編譜</button><button aria-pressed={view==='source'} onClick={()=>setView('source')}>原譜</button><label><input type="checkbox" checked={syncScroll} onChange={e=>setSyncScroll(e.target.checked)}/>同步捲動</label></div>}</div>
 
       {error && (
         <div
+          role="alert"
           style={{
             padding: "8px 12px",
             background: "var(--error-bg)",
@@ -407,28 +406,29 @@ export default function App() {
           minWidth: 0,
         }}
       >
+        {!sourcePath && <SetupHint />}
         {showScorePanels && (
           <main
             style={{
               flex: 1,
               display: "grid",
-              gridTemplateColumns: panelLayout === "horizontal"
-                ? "1fr 1fr" : "1fr",
-              gridTemplateRows: panelLayout === "vertical"
-                ? "1fr 1fr" : "1fr",
+              gridTemplateColumns: showTargetPanel && view === "compare" && panelLayout === "horizontal"
+                ? "minmax(0, 1fr) minmax(0, 1fr)" : "minmax(0, 1fr)",
+              gridTemplateRows: showTargetPanel && view === "compare" && panelLayout === "vertical"
+                ? "minmax(0, 1fr) minmax(0, 1fr)" : "minmax(0, 1fr)",
               gap: 1,
               background: "var(--bg-divider)",
               minHeight: 0,
               minWidth: 0,
             }}
           >
-            <SourcePanel sourceLabel={sourceLabel} />
-            <TargetPanel
-              onMeasureClick={handleTargetClick}
+            <div className="workbench-score-pane" hidden={!!targetMusicXML && view==='target'}><SourcePanel sourceLabel={sourceLabel} showPlayback={false} paper syncScroll={syncScroll && view==='compare'} /></div>
+            {showTargetPanel && <div className="workbench-score-pane" hidden={view==='source'}><TargetPanel showPlayback={false} paper syncScroll={syncScroll && view==='compare'}
+              onMeasureClick={(m)=>useSessionStore.getState().setHighlightedMeasure(m)}
               onNoteDrag={handleNoteDrag}
               measureDifficulty={measureDifficulty}
               diffMeasures={diffSet}
-            />
+            /></div>}
           </main>
         )}
 
@@ -453,7 +453,7 @@ export default function App() {
             style={useSideLayout
               ? {
                 // 側邊欄: 固定寬度, 不縮放
-                width: sideWidth,
+                width: Math.min(sideWidth, 300),
                 flexGrow: 0,
                 flexShrink: 0,
                 background: "var(--bg-panel)",
@@ -464,6 +464,7 @@ export default function App() {
                 // 一律用 flexGrow/Shrink/Basis longhand, 不混 flex 簡寫
                 // (避免 React「mixing shorthand」rerender 警告)
                 height: showScorePanels ? footerHeight : undefined,
+                maxHeight: showScorePanels && compactWorkspace ? "35%" : undefined,
                 flexGrow: showScorePanels ? 0 : 1,
                 flexShrink: showScorePanels ? 0 : 1,
                 flexBasis: showScorePanels ? "auto" : 0,

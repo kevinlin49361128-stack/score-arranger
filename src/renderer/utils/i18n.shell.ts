@@ -4,6 +4,132 @@ import type { BiDict } from "./i18n";
  * 應用外框介面字串 — Toolbar / ZoomControls / TabStrip / VariantBar / App。
  */
 export const SHELL_STRINGS: BiDict = {
+  "workspace.loaded": {
+    "zh-TW": "樂譜已就緒",
+    "en": "Score ready",
+    "ja": "楽譜の準備ができました",
+  },
+  "workspace.next.description": {
+    "zh-TW": "選好上方的目標編制，即可開始改編。也可以先分析旋律與聲部結構。",
+    "en": "Choose an ensemble above, then arrange your score. You can also analyze the melody and parts first.",
+    "ja": "上の編成を選んで編曲を始めましょう。先に旋律や声部を分析することもできます。",
+  },
+  "workspace.next.hint": {
+    "zh-TW": "演奏程度、自動修復與風格，可在編制旁的改編選項調整。",
+    "en": "Adjust playing level, auto-repair and style in the options beside the ensemble.",
+    "ja": "演奏レベル・自動修復・スタイルは編成の横にあるオプションで設定できます。",
+  },
+  "workspace.arrange": {
+    "zh-TW": "開始改編",
+    "en": "Start arranging",
+    "ja": "編曲を開始",
+  },
+  "workspace.analyze": {
+    "zh-TW": "先分析樂譜",
+    "en": "Analyze first",
+    "ja": "先に分析",
+  },
+  "workspace.welcome.title": {
+    "zh-TW": "從一份樂譜，開始你的改編",
+    "en": "Your next arrangement starts here",
+    "ja": "一つの楽譜から、編曲を始めよう",
+  },
+  "workspace.welcome.description": {
+    "zh-TW": "匯入總譜、選擇編制，再一起打磨適合演奏的版本。",
+    "en": "Import a score, choose your ensemble, and refine a version you can perform.",
+    "ja": "楽譜を読み込み、編成を選んで、演奏に適したアレンジに仕上げましょう。",
+  },
+  "workspace.import.title": {
+    "zh-TW": "開啟樂譜，或拖曳檔案到視窗",
+    "en": "Open a score or drop a file here",
+    "ja": "楽譜を開く、またはファイルをドロップ",
+  },
+  "workspace.import.description": {
+    "zh-TW": "還沒有準備樂譜？從內建曲目挑一首試試。",
+    "en": "No score at hand? Explore the built-in repertoire to get started.",
+    "ja": "楽譜がなくても、内蔵の曲目で試せます。",
+  },
+  "workspace.import.action": {
+    "zh-TW": "匯入樂譜",
+    "en": "Import score",
+    "ja": "楽譜を読み込む",
+  },
+  "workspace.sample.action": {
+    "zh-TW": "瀏覽範例曲目",
+    "en": "Browse sample scores",
+    "ja": "サンプル曲を探す",
+  },
+  "workspace.import.formats": {
+    "zh-TW": "MusicXML、MIDI、ABC、LilyPond；PDF 與錄音需搭配辨識工具。",
+    "en": "MusicXML, MIDI, ABC, LilyPond. PDF and audio require recognition tools.",
+    "ja": "MusicXML・MIDI・ABC・LilyPond。PDF と音声には認識ツールが必要です。",
+  },
+  "workspace.step.import": {
+    "zh-TW": "匯入原始樂譜",
+    "en": "Bring your score",
+    "ja": "楽譜を読み込む",
+  },
+  "workspace.step.import.description": {
+    "zh-TW": "開啟本機檔案，或從曲目庫開始。",
+    "en": "Open a local file or pick from the repertoire.",
+    "ja": "ローカルファイルや内蔵曲目から始めます。",
+  },
+  "workspace.step.arrange": {
+    "zh-TW": "選擇演奏編制",
+    "en": "Choose your ensemble",
+    "ja": "演奏する編成を選ぶ",
+  },
+  "workspace.step.arrange.description": {
+    "zh-TW": "指定樂器與演奏程度，產生改編草稿。",
+    "en": "Set instruments and playing level to create a draft.",
+    "ja": "楽器と演奏レベルを指定し、下書きを作成します。",
+  },
+  "workspace.step.review": {
+    "zh-TW": "試聽、微調與匯出",
+    "en": "Listen, refine, export",
+    "ja": "聴いて、整えて、書き出す",
+  },
+  "workspace.step.review.description": {
+    "zh-TW": "比對原譜、處理演奏問題，再匯出樂譜。",
+    "en": "Compare scores, resolve playing issues, then export.",
+    "ja": "原譜と比較し、演奏上の問題を修正して書き出します。",
+  },
+  "workspace.target.empty": {
+    "zh-TW": "改編譜會顯示在這裡",
+    "en": "Your arrangement will appear here",
+    "ja": "ここにアレンジ譜が表示されます",
+  },
+  "workspace.target.hint": {
+    "zh-TW": "選擇上方的目標編制後，按「開始改編」產生草稿。",
+    "en": "Choose the ensemble above, then start arranging to create a draft.",
+    "ja": "上の編成を選び、「編曲を開始」で下書きを作成します。",
+  },
+  "workspace.workflow": {
+    "zh-TW": "工作流程",
+    "en": "Workflow",
+    "ja": "ワークフロー",
+  },
+  "workspace.commands": {
+    "zh-TW": "搜尋指令",
+    "en": "Find a command",
+    "ja": "コマンドを検索",
+  },
+  "workspace.language": {
+    "zh-TW": "介面語言",
+    "en": "Language",
+    "ja": "表示言語",
+  },
+  "workspace.compare": {
+    "zh-TW": "同步比對",
+    "en": "Compare playback",
+    "ja": "同期再生",
+  },
+  "workspace.view": {
+    "zh-TW": "檢視",
+    "en": "View",
+    "ja": "表示",
+  },
+
   // === Toolbar: 編制名稱 ===
   "toolbar.ensemble.violinPiano": {
     "zh-TW": "小提琴 + 鋼琴", en: "Violin + piano", ja: "ヴァイオリン + ピアノ",

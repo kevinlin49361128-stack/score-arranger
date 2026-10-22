@@ -1,3 +1,4 @@
+import { editPlanSchema, assertSchema } from "../shared/editPlanSchema";
 /**
  * llm — Provider-agnostic LLM integration
  *
@@ -213,7 +214,7 @@ async function callAnthropic(
 
 
 async function callOpenAICompat(
-  cfg: LLMConfig, system: string, userMessage: string, maxTokens = 600,
+  cfg: LLMConfig, system: string, userMessage: string, maxTokens = 600, schema?: Record<string,unknown>,
 ): Promise<string> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -226,6 +227,7 @@ async function callOpenAICompat(
     body: JSON.stringify({
       model: cfg.model,
       max_tokens: maxTokens,
+      ...(schema && cfg.provider === "ollama" ? {response_format:{type:"json_schema",json_schema:{name:"score_edit_plan",strict:true,schema}}} : {}),
       messages: [
         { role: "system", content: system },
         { role: "user", content: userMessage },
@@ -247,13 +249,13 @@ async function callOpenAICompat(
 
 /** Provider 分派 — anthropic 走 messages API, 其餘走 OpenAI chat 格式。 */
 async function callProvider(
-  cfg: LLMConfig, system: string, userMessage: string, maxTokens = 600,
+  cfg: LLMConfig, system: string, userMessage: string, maxTokens = 600, schema?: Record<string,unknown>,
 ): Promise<string> {
   if (cfg.provider === "anthropic") {
     return callAnthropic(cfg, system, userMessage, maxTokens);
   }
   // openai_compat + ollama 都用 OpenAI chat completions 格式
-  return callOpenAICompat(cfg, system, userMessage, maxTokens);
+  return callOpenAICompat(cfg, system, userMessage, maxTokens, schema);
 }
 
 
@@ -335,7 +337,7 @@ const EDIT_PLAN_SYSTEM_PROMPT =
 2. articulation — 設定區間內所有音符 / 和弦的演奏法
    { "op": "articulation", "part_id": <string>, "measure_start": <int>, "measure_end": <int>, "articulation": <string>, "mode": <string>, "reason": <string> }
    articulation 僅限: staccato, staccatissimo, tenuto, accent, marcato, spiccato, legato, pizzicato
-   mode: "set" (取代既有) / "add" (附加) / "clear" (清除全部, 此時可省略 articulation)
+   mode: "set" (取代既有) / "add" (附加) / "clear" (清除全部, 此時 articulation 填 null)
 
 3. dynamic — 設定區間內所有音符 / 和弦的力度
    { "op": "dynamic", "part_id": <string>, "measure_start": <int>, "measure_end": <int>, "dynamic": <string>, "reason": <string> }
@@ -379,7 +381,7 @@ const EDIT_PLAN_SYSTEM_PROMPT =
 - 若使用者要求無法用上述操作達成 (例如重寫旋律、加裝飾音), operations 留空陣列, 並在 notes 說明原因。
 
 輸出格式 — 只輸出「一個」JSON 物件, 不要 markdown 圍欄, 不要任何多餘文字:
-{"summary":"<繁中, 一句話總結>","operations":[<0 個以上 operation>],"notes":"<選填提醒>"}`;
+{"summary":"<繁中, 一句話總結>","operations":[<0 個以上 operation>],"notes":"<提醒，沒有則填空字串>"}`;
 
 
 /** 從 LLM 原始輸出抽出 JSON 物件 — 容忍 markdown 圍欄與前後雜訊。 */
@@ -406,6 +408,9 @@ function parseEditPlan(raw: string, ctx: LLMEditPlanContext): LLMEditPlan {
       `無法解析 LLM 回應為 JSON: ${e instanceof Error ? e.message : e}`,
     );
   }
+  // Schema validation also protects non-schema providers; do not clamp bad edits silently.
+  parsed.notes ??= "";
+  assertSchema(parsed, editPlanSchema(ctx));
   const maxM = Math.max(1, ctx.measureCount);
   const clampM = (v: unknown): number => {
     const n = Math.round(Number(v));
@@ -535,8 +540,9 @@ export async function callLLMEditPlan(
     ctx.userRequest,
   ].join("\n");
 
+  if(!ctx.parts.length)throw Error("請先載入改編聲部再產生改譜計畫");
   const raw = await callProvider(
-    cfg, EDIT_PLAN_SYSTEM_PROMPT, userMessage, 1500,
+    cfg, EDIT_PLAN_SYSTEM_PROMPT, userMessage, 1500, editPlanSchema(ctx),
   );
   if (!raw) {
     throw new Error("LLM 回應為空");

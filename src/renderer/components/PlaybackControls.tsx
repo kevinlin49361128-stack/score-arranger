@@ -1625,14 +1625,14 @@ export function PlaybackControls(
   };
 
   const btn: React.CSSProperties = {
-    padding: "6px 10px",
+    padding: compact ? "4px 6px" : "6px 10px",
     border: "1px solid var(--button-border)",
     borderRadius: 4,
     background: "var(--button-bg)",
     color: "var(--button-fg)",
     cursor: "pointer",
-    fontSize: 13,
-    minWidth: 40,
+    fontSize: compact ? 12 : 13,
+    minWidth: compact ? 32 : 40,
   };
 
   // 互斥邏輯: 若 active side 不是本實例, 本實例的播放鈕應強制停掉舊播放, 再啟新
@@ -1650,8 +1650,14 @@ export function PlaybackControls(
 
   return (
     <div
+      className="playback-controls"
       style={{
         display: "flex",
+        flexWrap: "wrap",
+        minWidth: 0,
+        width: "max-content",
+        maxWidth: "100%",
+        boxSizing: "border-box",
         gap: 4,
         alignItems: "center",
         // active 那邊用 accent 邊框, 讓使用者一眼看到誰在播
@@ -1723,9 +1729,9 @@ export function PlaybackControls(
           // 0.1.37: 改成 flex 伸縮 — en/ja 工具列文字較寬時, progress bar
           // 自動吃掉空間, 不讓 ... / gear 按鈕被擠出視窗.
           // min/max 範圍 60-160px, 視窗夠寬時不會誇張變長.
-          flex: "1 1 140px",
+          flex: compact ? "1 1 60px" : "1 1 140px",
           minWidth: 60,
-          maxWidth: 160,
+          maxWidth: compact ? 80 : 160,
           height: 6,
           background: "var(--bg-tertiary)",
           borderRadius: 3,

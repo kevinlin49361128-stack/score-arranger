@@ -1,30 +1,7 @@
-/**
- * Toolbar — 頂部工具列
- *
- * 視覺分組 (左→右):
- *   1. 檔案: 匯入 | 範例 ▾ | 📂 | 💾
- *   2. 動作: 分析 | [改編 | 編制 ▾ | ⚙改編選項] | 🤖改譜
- *   3. 歷史: ↶ ↷
- *   4. 播放 + Loop
- *   5. (flex)  → 顯示檔名
- *   6. 縮放: − % +          (可收合)
- *   7. 檢視: 🔥 ▥ ◧         (可收合)
- *   8. 匯出 ▾               (可收合)
- *   9. ⋯ 溢出選單           (僅在有群組被收合時出現)
- *  10. ⚙ 設定 (主題/語言/AI 模型)
- *
- * 設計準則:
- * - 同類群組間以細直線分隔
- * - 改編參數 (自動修復 / 技術水平 / 風格) 收進改編按鈕旁的 ⚙ popover
- * - 響應式: 視窗過窄時依優先序 (檢視 → 縮放 → 匯出) 自動收進 ⋯ 選單,
- *   靠 ResizeObserver 量測 header.scrollWidth vs 視窗寬決定 collapseLevel
- * - 次要功能 (語言/主題/AI 設定) 收進 ⚙ overflow menu
- */
+/** 工具列分成主要操作與播放 / 檢視兩列，群組在窄視窗自然換行。 */
 
 import {
-  useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -37,10 +14,7 @@ import { LLMSettingsDialog } from "./LLMSettingsDialog";
 import { LLMSetupWizard } from "./LLMSetupWizard";
 import { TeacherHub } from "./TeacherHub";
 import { NLEditDialog } from "./NLEditDialog";
-import { OMRInstallDialog } from "./OMRInstallDialog";
-import { OMRReviewDialog } from "./OMRReviewDialog";
-import { PdfImportWarningDialog } from "./PdfImportWarningDialog";
-import { homrPdfToMusicXML } from "../utils/homrImport";
+import { OMRWorkspace } from "./OMRWorkspace";
 import { PlaybackControls } from "./PlaybackControls";
 import {
   setHumanizeStrings,
@@ -60,6 +34,7 @@ import {
 } from "../stores/sessionStore";
 import {
   getLocale,
+  type Locale,
   onLocaleChange,
   setLocale,
   t as tr,
@@ -98,6 +73,7 @@ const ENSEMBLE_LABEL_KEYS: Record<string, string> = {
 function Sep() {
   return (
     <div
+      aria-hidden="true"
       style={{
         width: 1,
         alignSelf: "stretch",
@@ -108,7 +84,7 @@ function Sep() {
   );
 }
 
-export function Toolbar() {
+export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
   const {
     sourcePath,
     setSourcePath,
@@ -200,6 +176,7 @@ export function Toolbar() {
   const [nlEditOpen, setNlEditOpen] = useState(false);
   // 0.1.44: 教師中心 (TeacherHub) 統一 4 個散落入口
   const [teacherHubOpen, setTeacherHubOpen] = useState(false);
+  useEffect(()=>{const open=()=>setTeacherHubOpen(true);window.addEventListener('sa:request-teacher-hub',open);return()=>window.removeEventListener('sa:request-teacher-hub',open);},[]);
   const [repertoireOpen, setRepertoireOpen] = useState(false);
   // 0.1.41: 空狀態畫面的「試用範例」按鈕 / 老 CustomEvent 都打開新 Dialog
   useEffect(() => {
@@ -240,51 +217,12 @@ export function Toolbar() {
   const [arrangeOptsOpen, setArrangeOptsOpen] = useState(false);
   const [melodyOpen, setMelodyOpen] = useState(false);
   const arrangeOptsRef = useRef<HTMLDivElement>(null);
-  // 響應式收合: 0=全顯示, 1=收起檢視, 2=+縮放, 3=+匯出
-  const [collapseLevel, setCollapseLevel] = useState(0);
-  const [overflowOpen, setOverflowOpen] = useState(false);
-  const overflowRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const filenameRef = useRef<HTMLSpanElement>(null);
-  const zoomGroupRef = useRef<HTMLDivElement>(null);
-  const viewGroupRef = useRef<HTMLDivElement>(null);
-  const exportGroupRef = useRef<HTMLDivElement>(null);
-  // 各可收合群組「展開時」的量測寬度 — 收起後沿用最後一次量測值
-  const groupWidthsRef = useRef({ view: 130, zoom: 185, export: 96 });
-  const [omrDialog, setOmrDialog] = useState<{
-    missing: string[];
-    hints: Record<string, string>;
-    pendingPdfPath: string;
-  } | null>(null);
-  const [omrProgress, setOmrProgress] = useState<{
-    elapsedSec: number;
-  } | null>(null);
-  // PDF 匯入前的「預防針」提醒 — 確認後才進 OMR 流程
-  const [pdfWarning, setPdfWarning] = useState<{
-    pendingPdfPath: string;
-  } | null>(null);
-  // OMR 引擎選擇 (Audiveris 預設 / homr 可選) — homr 偵測到才開放。
-  const [omrEngine, setOmrEngine] = useState<"audiveris" | "homr">(() =>
-    localStorage.getItem("sa-omr-engine") === "homr" ? "homr" : "audiveris",
-  );
-  const [homrAvailable, setHomrAvailable] = useState(false);
-  useEffect(() => {
-    window.scoreArranger.engine.homrStatus()
-      .then((r) => {
-        if (r.ok && r.data) setHomrAvailable(r.data.available);
-      })
-      .catch(() => { /* homr 偵測失敗 → 保持只用 Audiveris */ });
-  }, []);
-  // OMR 跑完後的「核對結果」對話框 — 確認後才實際 setSourcePath.
-  // Audiveris 常產出嚴重錯誤 (漏小節 / 0 聲部), 先讓使用者核對基本資訊.
-  const [omrReview, setOmrReview] = useState<{
-    omrPath: string;
-    pdfPath: string;
-  } | null>(null);
+  const [amtEngine, setAmtEngine] = useState("basic-pitch");
+  const [omrPdfPath, setOmrPdfPath] = useState<string | null>(null);
 
-  // 點 popover 外部 → 關閉 (設定 / 改編選項 / 溢出選單)
+  // 點 popover 外部 → 關閉
   useEffect(() => {
-    if (!settingsOpen && !arrangeOptsOpen && !overflowOpen) return;
+    if (!settingsOpen && !arrangeOptsOpen) return;
     const onDocClick = (e: MouseEvent) => {
       const t = e.target as Node;
       if (
@@ -295,58 +233,21 @@ export function Toolbar() {
         arrangeOptsOpen && arrangeOptsRef.current
         && !arrangeOptsRef.current.contains(t)
       ) setArrangeOptsOpen(false);
-      if (
-        overflowOpen && overflowRef.current
-        && !overflowRef.current.contains(t)
-      ) setOverflowOpen(false);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (settingsOpen) settingsRef.current?.querySelector("button")?.focus();
+      else arrangeBtnRef.current?.focus();
+      setSettingsOpen(false);
+      setArrangeOptsOpen(false);
     };
     document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, [settingsOpen, arrangeOptsOpen, overflowOpen]);
-
-  // 響應式工具列: 偵測 overflow → 把次要群組收進「⋯」選單。
-  // overflow = 內容所需寬度超過視窗; 回復條件帶 20px 遲滯避免抖動。
-  const evaluateOverflow = useCallback(() => {
-    const header = headerRef.current;
-    const filename = filenameRef.current;
-    if (!header || !filename) return;
-    // 量測目前可見群組寬度 (收起的群組沿用上次值)
-    if (viewGroupRef.current) {
-      groupWidthsRef.current.view = viewGroupRef.current.offsetWidth;
-    }
-    if (zoomGroupRef.current) {
-      groupWidthsRef.current.zoom = zoomGroupRef.current.offsetWidth;
-    }
-    if (exportGroupRef.current) {
-      groupWidthsRef.current.export = exportGroupRef.current.offsetWidth;
-    }
-    const overflow = header.scrollWidth - window.innerWidth;
-    setCollapseLevel((lvl) => {
-      if (overflow > 1 && lvl < 3) return lvl + 1;
-      if (lvl > 0) {
-        const w = groupWidthsRef.current;
-        const need = lvl === 1 ? w.view : lvl === 2 ? w.zoom : w.export;
-        if (filename.offsetWidth > need + 20) return lvl - 1;
-      }
-      return lvl;
-    });
-  }, []);
-
-  useLayoutEffect(() => {
-    evaluateOverflow();
-    const ro = new ResizeObserver(evaluateOverflow);
-    if (headerRef.current) ro.observe(headerRef.current);
-    window.addEventListener("resize", evaluateOverflow);
+    document.addEventListener("keydown", onEscape);
     return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", evaluateOverflow);
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onEscape);
     };
-  }, [evaluateOverflow]);
-
-  // collapseLevel / 語言變動後再評估一次 → 收斂到穩定狀態
-  useLayoutEffect(() => {
-    evaluateOverflow();
-  }, [collapseLevel, locale, evaluateOverflow]);
+  }, [settingsOpen, arrangeOptsOpen]);
 
   // 鍵盤快捷鍵 — 0.1.46 D1 補完:
   //   ⌘Z undo / ⌘⇧Z redo / ⌘S save / ⌘\ 切版面方向
@@ -527,36 +428,9 @@ export function Toolbar() {
     }
   };
 
-  /** 跑 Audiveris OMR + 顯示經過秒數. 回傳 musicxml 路徑或 null (失敗時已 setError). */
-  const runOMR = async (pdfPath: string): Promise<string | null> => {
-    const startedAt = Date.now();
-    setLoading(true, tr("toolbar.loading.omrRunning"));
-    const timer = setInterval(() => {
-      setOmrProgress({ elapsedSec: Math.round((Date.now() - startedAt) / 1000) });
-    }, 1000);
-    try {
-      // homr 引擎: renderer 端 pdf.js rasterize PDF→影像 → homr 辨識。
-      if (omrEngine === "homr" && homrAvailable) {
-        return await homrPdfToMusicXML(pdfPath);
-      }
-      const omrRes = await window.scoreArranger.engine.pdfToMusicXML(pdfPath);
-      if (!omrRes.ok || !omrRes.data) {
-        setError(omrRes.error ?? tr("toolbar.error.omrFailed"));
-        return null;
-      }
-      return omrRes.data.musicxml_path;
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      return null;
-    } finally {
-      clearInterval(timer);
-      setOmrProgress(null);
-    }
-  };
-
   /**
    * 已拿到最終 MusicXML 路徑 — setSourcePath + 抓 scoreInfo + 載 MusicXML.
-   * 從 runImport (非 PDF 路徑) 與 OMRReviewDialog 確認流程兩處共用.
+   * 從一般匯入與 PDF 校對流程共用。
    */
   const finishImportFromScorePath = async (scorePath: string) => {
     try {
@@ -619,32 +493,16 @@ export function Toolbar() {
         newTab();
       }
 
-      // PDF: 先檢查 Audiveris, 沒裝就跳安裝指引 modal
       let scorePath: string = path;
       const lower = path.toLowerCase();
       if (lower.endsWith(".pdf")) {
-        setLoading(true, tr("toolbar.loading.omrCheck"));
-        const statusRes = await window.scoreArranger.engine.omrStatus();
-        if (!statusRes.ok || !statusRes.data?.available) {
-          setLoading(false);
-          setOmrDialog({
-            missing: statusRes.data?.missing ?? ["unknown"],
-            hints: statusRes.data?.install_hints ?? {},
-            pendingPdfPath: path,
-          });
-          return;
-        }
-        const omrPath = await runOMR(path);
-        if (!omrPath) return;
-        // OMR 完成 → 不直接進匯入流程, 先彈核對對話框讓使用者確認.
-        // 確認後 finishImport(omrPath) 才實際 setSourcePath.
+        setOmrPdfPath(path);
         setLoading(false);
-        setOmrReview({ omrPath, pdfPath: path });
         return;
       } else if (/\.(wav|mp3|m4a|flac|ogg|aac)$/.test(lower)) {
         // 音訊: 跑 basic-pitch AMT
         setLoading(true, tr("toolbar.loading.amtCheck"));
-        const amtRes = await window.scoreArranger.engine.amtStatus();
+        const amtRes = await window.scoreArranger.engine.amtStatus(amtEngine);
         if (!amtRes.ok || !amtRes.data?.available) {
           setLoading(false);
           const hints = amtRes.data?.install_hints ?? {};
@@ -658,7 +516,7 @@ export function Toolbar() {
           return;
         }
         setLoading(true, tr("toolbar.loading.amtRunning"));
-        const amtConv = await window.scoreArranger.engine.audioToMusicXML(path);
+        const amtConv = await window.scoreArranger.engine.audioToMusicXML(path, amtEngine);
         if (!amtConv.ok || !amtConv.data) {
           setError(amtConv.error ?? tr("toolbar.error.amtFailed"));
           return;
@@ -674,13 +532,7 @@ export function Toolbar() {
     }
   };
 
-  /** 從已確定的路徑匯入 (拖放 / 對話框共用); PDF 先打預防針。 */
   const importPath = async (path: string) => {
-    // PDF: 先打預防針 —— OMR 辨識本質上不穩定, 讓使用者匯入前心裡有底
-    if (path.toLowerCase().endsWith(".pdf")) {
-      setPdfWarning({ pendingPdfPath: path });
-      return;
-    }
     await runImport(path);
   };
 
@@ -886,11 +738,26 @@ export function Toolbar() {
     }
   };
 
+  useEffect(() => {
+    const arrange = () => {
+      if (sourcePath && !isLoading && !refining) void handleArrange();
+    };
+    const analyze = () => {
+      if (sourcePath && !isLoading) void handleAnalyze();
+    };
+    window.addEventListener("sa:request-arrange", arrange);
+    window.addEventListener("sa:request-analyze", analyze);
+    return () => {
+      window.removeEventListener("sa:request-arrange", arrange);
+      window.removeEventListener("sa:request-analyze", analyze);
+    };
+  }, [sourcePath, isLoading, refining, handleArrange, handleAnalyze]);
+
   // === styles ===
   const btnBase: React.CSSProperties = {
-    padding: "5px 10px",
+    padding: "6px 10px",
     border: "1px solid var(--button-border)",
-    borderRadius: 4,
+    borderRadius: 6,
     background: "var(--button-bg)",
     color: "var(--button-fg)",
     cursor: "pointer",
@@ -906,18 +773,12 @@ export function Toolbar() {
     borderColor: "var(--accent)",
     fontWeight: 600,
   };
-  const overflowLabelStyle: React.CSSProperties = {
-    fontSize: 11,
-    fontWeight: 600,
-    color: "var(--fg-muted)",
-    marginBottom: 4,
-  };
-
-  // 檢視群組三鈕 — 工具列 / 溢出選單共用
+  // 譜面檢視操作
   const renderViewButtons = () => (
     <>
       <button
         onClick={toggleHeatmap}
+        aria-pressed={showHeatmap}
         style={{
           ...btnIcon,
           background: showHeatmap ? "var(--accent)" : btnIcon.background,
@@ -950,6 +811,7 @@ export function Toolbar() {
       {/* B4 Fill View: 強制 page 模式塞滿最多小節 (Dorico 靈感) */}
       <button
         onClick={toggleFillView}
+        aria-pressed={fillView}
         style={{
           ...btnIcon,
           background: fillView ? "var(--accent)" : btnIcon.background,
@@ -965,25 +827,12 @@ export function Toolbar() {
   );
 
   return (
-    <header
-      ref={headerRef}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        // 響應式安全網: 視窗窄到一列放不下時, 換行成兩列 (而非把按鈕推出
-        // 畫面點不到)。最大化時仍單列; 變窄才換行, 全部按鈕始終可點。
-        // (取代原本「收進 ⋯ 選單」的脆弱量測式收合 — 換行更穩、東西不藏。)
-        flexWrap: "wrap",
-        gap: 4,
-        rowGap: 4,
-        padding: "5px 10px",
-        borderBottom: "1px solid var(--border)",
-        background: "var(--bg-panel)",
-        color: "var(--fg-primary)",
-        minWidth: 0,
-      }}
-    >
+    <header className="workspace-toolbar">
+      <div className="toolbar-primary-row">
+      <details className={workbench ? "workbench-file-menu" : "legacy-file-menu"} open={workbench ? undefined : true}><summary hidden={!workbench}>檔案</summary>
+      <div className="toolbar-group">
       {/* === Group 1: 檔案 === */}
+      <label style={{fontSize:12}}>錄音轉譜 <select aria-label="錄音轉譜引擎" value={amtEngine} onChange={e=>setAmtEngine(e.target.value)}><option value="basic-pitch">Basic Pitch（單樂器）</option><option value="transkun">Transkun（鋼琴實驗／需本機權重）</option></select></label>
       <button onClick={handleImport} style={btnBase} disabled={isLoading}>
         {tr("toolbar.import")}
       </button>
@@ -1000,20 +849,22 @@ export function Toolbar() {
         style={btnIcon}
         disabled={isLoading}
         title={tr("toolbar.openProject")}
+        aria-label={tr("toolbar.openProject")}
       >
         📂
       </button>
-      <button
+      {sourcePath && <button
         onClick={handleSaveProject}
         style={btnIcon}
         disabled={!sourcePath || isLoading}
         title={tr("toolbar.saveProject")}
+        aria-label={tr("toolbar.saveProject")}
       >
         💾
-      </button>
+      </button>}
 
-      <Sep />
-
+      </div></details>
+      {sourcePath && <div className="toolbar-group">
       {/* === Group 2: 動作 === */}
       <button
         onClick={handleAnalyze}
@@ -1118,6 +969,8 @@ export function Toolbar() {
               : btnBase.background,
           }}
           title={tr("toolbar.arrangeOpts")}
+          aria-label={tr("toolbar.arrangeOpts")}
+          aria-expanded={arrangeOptsOpen}
         >
           ⚙
         </button>
@@ -1291,6 +1144,8 @@ export function Toolbar() {
       >
         {tr("toolbar.nlEdit")}
       </button>
+      </div>}
+      <div className="toolbar-group toolbar-utilities">
       {/* 0.1.44: 教師中心 — 取代散落的「學生 / 加難度 / 練習 / 麥克風」4 按鈕,
           歸 1 hub. boostBtnRef / practiceBtnRef 暫保留指向此鈕, 引導模式
           的 coachmark 仍能對到位置 (使用者點開 hub 找到對應 tab). */}
@@ -1316,203 +1171,14 @@ export function Toolbar() {
         {tr("metronome.open")}
       </button>
 
-      <Sep />
-
-      {/* === Group 3: 歷史 === */}
-      <button
-        onClick={doUndo}
-        disabled={!canUndo || isLoading}
-        style={{ ...btnIcon, opacity: canUndo ? 1 : 0.4 }}
-        title={tr("toolbar.undo")}
-      >
-        ↶
-      </button>
-      <button
-        onClick={doRedo}
-        disabled={!canRedo || isLoading}
-        style={{ ...btnIcon, opacity: canRedo ? 1 : 0.4 }}
-        title={tr("toolbar.redo")}
-      >
-        ↷
-      </button>
-
-      <Sep />
-
-      {/* === Group 4: 播放 === */}
-      {/* toolbar 主播放器: 同步比對模式 — 播改編譜, 同時兩邊 (原譜 + 改編譜)
-          面板都顯示游標, 方便對照. 源譜/改編譜面板自己的 compact 播放器
-          (App.tsx 內) 不傳 syncBoth, 只各自播自己. */}
-      <PlaybackControls compact syncBoth />
-      {/* VIZ-3: 即時和聲讀出 — 主播放器旁, 顯示調性 + 當下和弦 */}
-      <HarmonyReadout />
-
-      {/* === 檔名 (吃所有剩餘空間, 視窗變窄時優先壓縮) === */}
-      <span
-        ref={filenameRef}
-        style={{
-          flex: "1 1 0",
-          minWidth: 0,
-          fontSize: 11,
-          color: "var(--fg-muted)",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          whiteSpace: "nowrap",
-          textAlign: "right",
-          paddingLeft: 8,
-        }}
-        title={sourcePath ?? ""}
-      >
-        {sourcePath
-          ? (sourcePath.startsWith("corpus:")
-            ? sourcePath.slice("corpus:".length)
-            : sourcePath.split("/").pop())
-          : ""}
-      </span>
-
-      {/* === Group 5: 縮放 (可收合) === */}
-      {collapseLevel < 2 && (
-        <>
-          <Sep />
-          <div
-            ref={zoomGroupRef}
-            style={{ display: "flex", alignItems: "center" }}
-          >
-            <ZoomControls />
-          </div>
-        </>
-      )}
-
-      {/* === Group 6: 檢視 (可收合) === */}
-      {collapseLevel < 1 && (
-        <>
-          <Sep />
-          <div
-            ref={viewGroupRef}
-            style={{ display: "flex", alignItems: "center", gap: 4 }}
-          >
-            {renderViewButtons()}
-          </div>
-        </>
-      )}
-
-      {/* === Group 7: 匯出 (可收合) === */}
-      {collapseLevel < 3 && (
-        <>
-          <Sep />
-          <div
-            ref={exportGroupRef}
-            style={{ display: "flex", alignItems: "center" }}
-          >
-            <ExportMenu
-              buttonStyle={btnBase}
-              disabled={!sourcePath || isLoading}
-            />
-          </div>
-        </>
-      )}
-
-      {/* === 溢出選單: 視窗過窄時自動收合的群組 === */}
-      {/* 0.1.47 B4: collapseLevel 數字 badge 顯示有幾組被收起 — 強化
-          響應式溢出的視覺性, 之前只 ⋯ 看不出是 3 群或 1 群被藏. */}
-      {collapseLevel > 0 && (
-        <>
-          <Sep />
-          <div ref={overflowRef} style={{ position: "relative" }}>
-            <button
-              onClick={() => setOverflowOpen((v) => !v)}
-              style={{
-                ...btnIcon,
-                background: overflowOpen
-                  ? "var(--bg-hover)"
-                  : btnIcon.background,
-                position: "relative",
-              }}
-              title={tr("toolbar.overflow.title")}
-            >
-              ⋯
-              <span
-                style={{
-                  position: "absolute",
-                  top: 1, right: 1,
-                  minWidth: 13, height: 13,
-                  padding: "0 3px",
-                  borderRadius: 7,
-                  background: "var(--accent)",
-                  color: "var(--accent-fg)",
-                  fontSize: 9,
-                  fontWeight: 700,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  lineHeight: 1,
-                  boxShadow: "0 0 0 1.5px var(--bg-panel)",
-                }}
-                aria-hidden
-              >
-                {collapseLevel}
-              </span>
-            </button>
-            {/* 內容常駐 (display 切換) — 收合的 ZoomControls 鍵盤快捷鍵不中斷 */}
-            <div
-              style={{
-                position: "absolute",
-                top: "100%",
-                right: 0,
-                marginTop: 4,
-                minWidth: 190,
-                background: "var(--bg-panel)",
-                border: "1px solid var(--border)",
-                borderRadius: 6,
-                boxShadow: "0 4px 16px rgba(0,0,0,0.18)",
-                padding: 10,
-                zIndex: 100,
-                display: overflowOpen ? "flex" : "none",
-                flexDirection: "column",
-                gap: 12,
-              }}
-            >
-              {collapseLevel >= 1 && (
-                <div>
-                  <div style={overflowLabelStyle}>
-                    {tr("toolbar.overflow.view")}
-                  </div>
-                  <div style={{ display: "flex", gap: 4 }}>
-                    {renderViewButtons()}
-                  </div>
-                </div>
-              )}
-              {collapseLevel >= 2 && (
-                <div>
-                  <div style={overflowLabelStyle}>
-                    {tr("toolbar.overflow.zoom")}
-                  </div>
-                  <ZoomControls />
-                </div>
-              )}
-              {collapseLevel >= 3 && (
-                <div>
-                  <div style={overflowLabelStyle}>
-                    {tr("toolbar.overflow.export")}
-                  </div>
-                  <ExportMenu
-                    buttonStyle={btnBase}
-                    disabled={!sourcePath || isLoading}
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-        </>
-      )}
-
-      <Sep />
-
       {/* === Group 9: 設定 overflow menu === */}
       <div ref={settingsRef} style={{ position: "relative" }}>
         <button
           onClick={() => setSettingsOpen((v) => !v)}
           style={btnIcon}
           title={tr("toolbar.settings")}
+          aria-label={tr("toolbar.settings")}
+          aria-expanded={settingsOpen}
         >
           ⚙
         </button>
@@ -1545,29 +1211,14 @@ export function Toolbar() {
                 setSettingsOpen(false);
               }}
             />
-            <MenuRow
-              label={tr(
-                locale === "zh-TW"
-                  ? "toolbar.settings.toEnglish"
-                  : locale === "en"
-                    ? "toolbar.settings.toJapanese"
-                    : "toolbar.settings.toChinese",
-              )}
-              icon={
-                locale === "zh-TW" ? "EN" : locale === "en" ? "日" : "台"
-              }
-              onClick={() => {
-                // 三語循環: 繁中 → English → 日本語 → 繁中
-                setLocale(
-                  locale === "zh-TW"
-                    ? "en"
-                    : locale === "en"
-                      ? "ja"
-                      : "zh-TW",
-                );
-                setSettingsOpen(false);
-              }}
-            />
+            <label className="toolbar-language">
+              {tr("workspace.language")}
+              <select value={locale} onChange={(e) => setLocale(e.target.value as Locale)}>
+                <option value="zh-TW">繁體中文（台灣）</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+              </select>
+            </label>
             <MenuRow
               label={tr("playback.samples.label")}
               icon={playbackPrefs.useSamples ? "☑" : "☐"}
@@ -1630,6 +1281,43 @@ export function Toolbar() {
           </div>
         )}
       </div>
+      </div>
+      </div>
+      {sourcePath && <details className={workbench ? "workbench-view-menu" : "legacy-view-menu"} open={workbench ? undefined : true}><summary hidden={!workbench}>檢視與歷史</summary><div className="toolbar-context-row">
+        <div className="toolbar-group">
+      {/* === Group 3: 歷史 === */}
+      <button
+        onClick={doUndo}
+        disabled={!canUndo || isLoading}
+        style={{ ...btnIcon, opacity: canUndo ? 1 : 0.4 }}
+        title={tr("toolbar.undo")}
+      >
+        ↶
+      </button>
+      <button
+        onClick={doRedo}
+        disabled={!canRedo || isLoading}
+        style={{ ...btnIcon, opacity: canRedo ? 1 : 0.4 }}
+        title={tr("toolbar.redo")}
+      >
+        ↷
+      </button>
+
+        </div>
+        {arrangement && !workbench && <div className="toolbar-group">
+          <span className="toolbar-context-label">{tr("workspace.compare")}</span>
+          <PlaybackControls compact syncBoth />
+          <HarmonyReadout />
+        </div>}
+        <div className="toolbar-group" style={{ marginLeft: "auto" }}>
+          <span className="toolbar-context-label">{tr("workspace.view")}</span>
+          <ZoomControls />
+          <Sep />
+          {renderViewButtons()}
+          <Sep />
+          {!workbench && <ExportMenu buttonStyle={btnBase} disabled={isLoading} />}
+        </div>
+      </div></details>}
       {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
       {llmSettingsOpen && (
         <LLMSettingsDialog onClose={() => setLlmSettingsOpen(false)} />
@@ -1672,93 +1360,15 @@ export function Toolbar() {
           }}
         />
       )}
-      {omrReview && (
-        <OMRReviewDialog
-          omrPath={omrReview.omrPath}
-          pdfPath={omrReview.pdfPath}
-          onCancel={() => setOmrReview(null)}
-          onConfirm={() => {
-            const path = omrReview.omrPath;
-            setOmrReview(null);
-            void finishImportFromScorePath(path);
-          }}
-        />
-      )}
-      {omrDialog && (
-        <OMRInstallDialog
-          missing={omrDialog.missing}
-          installHints={omrDialog.hints}
-          onCancel={() => setOmrDialog(null)}
-          onRetry={async () => {
-            const res = await window.scoreArranger.engine.omrStatus();
-            if (res.ok && res.data?.available) {
-              const pdfPath = omrDialog.pendingPdfPath;
-              setOmrDialog(null);
-              const scorePath = await runOMR(pdfPath);
-              setLoading(false);
-              if (scorePath) {
-                // 與 runImport 一致 — 先彈核對對話框, 確認後才進匯入
-                setOmrReview({ omrPath: scorePath, pdfPath });
-              }
-              return true;
-            }
-            // 更新 dialog 內容以反映最新偵測
-            if (res.ok && res.data) {
-              setOmrDialog({
-                missing: res.data.missing ?? ["unknown"],
-                hints: res.data.install_hints ?? {},
-                pendingPdfPath: omrDialog.pendingPdfPath,
-              });
-            }
-            return false;
-          }}
-        />
-      )}
-      {omrProgress && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: 16,
-            right: 16,
-            background: "var(--bg-panel)",
-            border: "1px solid var(--accent)",
-            borderRadius: 6,
-            padding: "10px 16px",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
-            fontSize: 13,
-            zIndex: 999,
-          }}
-        >
-          <div style={{ fontWeight: 600 }}>
-            {tr(omrEngine === "homr" && homrAvailable
-              ? "toolbar.omrProgress.headingHomr"
-              : "toolbar.omrProgress.heading")}
-          </div>
-          <div style={{ color: "var(--fg-muted)", fontSize: 11 }}>
-            {tr("toolbar.omrProgress.elapsed", {
-              sec: omrProgress.elapsedSec,
-            })}
-          </div>
-        </div>
-      )}
-      {pdfWarning && (
-        <PdfImportWarningDialog
-          fileName={pdfWarning.pendingPdfPath.split(/[/\\]/).pop()
-            ?? pdfWarning.pendingPdfPath}
-          homrAvailable={homrAvailable}
-          engine={omrEngine}
-          onEngineChange={(e) => {
-            setOmrEngine(e);
-            localStorage.setItem("sa-omr-engine", e);
-          }}
-          onCancel={() => setPdfWarning(null)}
-          onProceed={() => {
-            const pdfPath = pdfWarning.pendingPdfPath;
-            setPdfWarning(null);
-            void runImport(pdfPath);
-          }}
-        />
-      )}
+      {omrPdfPath && <OMRWorkspace
+        pdfPath={omrPdfPath}
+        onCancel={() => setOmrPdfPath(null)}
+        onConfirm={(path) => {
+          setOmrPdfPath(null);
+          if (useSessionStore.getState().sourcePath) newTab();
+          void finishImportFromScorePath(path);
+        }}
+      />}
       {/*
        * 引導模式 coachmarks (顯示一次, 之後在設定裡可重置).
        * Phase 3: 每個按鈕的功能介紹 (是否需要 AI / 在做什麼).

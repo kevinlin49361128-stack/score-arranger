@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import "./workspace.css";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 
 const root = document.getElementById("root");

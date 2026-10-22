@@ -1,3 +1,4 @@
+import type { MidiExportOptions } from "../shared/midi";
 /**
  * Preload script — 以 contextBridge 暴露安全的 API 給 renderer
  */
@@ -134,6 +135,10 @@ const api = {
     scoreInfo: (path: string) =>
       ipcRenderer.invoke("engine:scoreInfo", path),
     omrStatus: () => ipcRenderer.invoke("engine:omrStatus"),
+    omrWorkflow: (operation: string, args: Record<string, unknown>) =>
+      ipcRenderer.invoke("engine:omrWorkflow", operation, args),
+    omrOpenEditor: (args: { document_id: string; page: number; candidate_id: string }) =>
+      ipcRenderer.invoke("engine:omrOpenEditor", args),
     samplesLocalRoot: () => ipcRenderer.invoke("samples:localRoot"),
     omrReview: (path: string) =>
       ipcRenderer.invoke("engine:omrReview", path),
@@ -146,9 +151,9 @@ const api = {
       ipcRenderer.invoke("omr:writeTempImage", base64),
     pdfToMusicXML: (path: string) =>
       ipcRenderer.invoke("engine:pdfToMusicXML", path),
-    amtStatus: () => ipcRenderer.invoke("engine:amtStatus"),
-    audioToMusicXML: (path: string) =>
-      ipcRenderer.invoke("engine:audioToMusicXML", path),
+    amtStatus: (engine?: string) => ipcRenderer.invoke("engine:amtStatus", engine),
+    audioToMusicXML: (path: string, engine?: string) =>
+      ipcRenderer.invoke("engine:audioToMusicXML", path, engine),
     setMeasureArticulation: (
       partId: string,
       measure: number,
@@ -277,8 +282,9 @@ const api = {
       ipcRenderer.invoke("engine:loadProject", path),
     exportTargetMusicXML: (path: string) =>
       ipcRenderer.invoke("engine:exportTargetMusicXML", path),
-    exportTargetMidi: (path: string) =>
-      ipcRenderer.invoke("engine:exportTargetMidi", path),
+    midiExportOptionsVersion: 1,
+    exportTargetMidi: (path: string, options?: MidiExportOptions) =>
+      ipcRenderer.invoke("engine:exportTargetMidi", path, options),
     targetPartMusicXML: (playerId: string) =>
       ipcRenderer.invoke("engine:targetPartMusicXML", playerId),
     computeDifficulty: () =>

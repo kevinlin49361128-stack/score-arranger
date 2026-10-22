@@ -2,7 +2,7 @@ import type { BiDict } from "./i18n";
 
 /** 模式列 (Setup → Analyze → Arrange → Transcribe → Refine → Export)。 */
 export const MODEBAR_STRINGS: BiDict = {
-  "modebar.setup": { "zh-TW": "設定", en: "Setup", ja: "設定" },
+  "modebar.setup": { "zh-TW": "準備", en: "Prepare", ja: "準備" },
   "modebar.setup.desc": {
     "zh-TW": "匯入樂譜、選擇目標編制",
     en: "Import a score, choose the target ensemble",

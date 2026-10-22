@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { MidiExportDialog } from "./MidiExportDialog";
 /**
  * ExportPanel — Export mode 的內容
  *
@@ -60,6 +62,7 @@ const OPTIONS: ExportOption[] = [
 
 export function ExportPanel() {
   useLocale();
+  const [midiOpen, setMidiOpen] = useState(false);
   const arrangement = useSessionStore((s) => s.arrangement);
   const sourcePath = useSessionStore((s) => s.sourcePath);
   const targetMusicXML = useSessionStore((s) => s.targetMusicXML);
@@ -77,6 +80,7 @@ export function ExportPanel() {
     }
 
     // 「在外部編輯器開啟」: 寫到暫存後 shell.openPath
+    if (opt.kind === "midi") { setMidiOpen(true); return; }
     if (opt.kind === "open_external") {
       if (!targetMusicXML) {
         setError(t("export.error.noMusicXML"));
@@ -169,8 +173,6 @@ export function ExportPanel() {
       let res: IpcResponse<unknown>;
       if (opt.kind === "musicxml") {
         res = await window.scoreArranger.engine.exportTargetMusicXML(path);
-      } else if (opt.kind === "midi") {
-        res = await window.scoreArranger.engine.exportTargetMidi(path);
       } else {
         res = await window.scoreArranger.engine.saveProject(
           path,
@@ -206,7 +208,8 @@ export function ExportPanel() {
         background: "var(--bg-base)",
       }}
     >
-      <div
+
+      {midiOpen && <MidiExportDialog onClose={()=>setMidiOpen(false)} />}      <div
         style={{
           marginBottom: 16,
           fontSize: 13,
@@ -224,7 +227,7 @@ export function ExportPanel() {
         }}
       >
         {OPTIONS.map((opt) => {
-          const disabled = !arrangement && opt.kind !== "sarr";
+          const disabled = opt.kind === "midi" ? !sourcePath && !targetMusicXML : !arrangement && opt.kind !== "sarr";
           return (
             <div
               key={opt.kind}

@@ -18,6 +18,8 @@ export default defineConfig({
     },
   },
   build: {
+    // Worklet modules must remain same-origin files under the existing CSP.
+    assetsInlineLimit: (filePath) => filePath.endsWith("pitch-capture.worklet.js") ? false : undefined,
     outDir: resolve(__dirname, "dist/renderer"),
     emptyOutDir: true,
     chunkSizeWarningLimit: 800,

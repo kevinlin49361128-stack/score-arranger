@@ -31,6 +31,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   // 全域 ⌘K / Ctrl+K 切換 (任何焦點下都可喚出, 標準命令面板行為)
   useEffect(() => {
@@ -40,18 +41,48 @@ export function CommandPalette() {
         setOpen((v) => !v);
       }
     };
+    const onRequest = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("sa:request-command-palette", onRequest);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("sa:request-command-palette", onRequest);
+    };
   }, []);
 
   // 開啟時清空查詢 + 聚焦輸入
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setSel(0);
-      // 等 DOM 掛載後聚焦
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
+    if (!open) return;
+    const previousFocus = document.activeElement;
+    setQuery("");
+    setSel(0);
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    const onDialogKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+      }
+      if (event.key !== "Tab") return;
+      const controls = dialogRef.current?.querySelectorAll<HTMLElement>("input, button");
+      if (!controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onDialogKey);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", onDialogKey);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
   }, [open]);
 
   // 每次 render 重算 (14 項極輕量) — useLocale() 在切語言時觸發 re-render,
@@ -176,6 +207,10 @@ export function CommandPalette() {
       }}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={tr("workspace.commands")}
         onMouseDown={(e) => e.stopPropagation()}
         style={{
           width: "min(560px, 92vw)",
@@ -191,6 +226,7 @@ export function CommandPalette() {
       >
         <input
           ref={inputRef}
+          aria-label={tr("workspace.commands")}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

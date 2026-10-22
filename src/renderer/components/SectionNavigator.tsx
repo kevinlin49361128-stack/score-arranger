@@ -19,6 +19,7 @@ import { t, useLocale } from "../utils/i18n";
 export function SectionNavigator() {
   useLocale();
   const sourcePath = useSessionStore((s) => s.sourcePath);
+  const activeTabId = useSessionStore((s) => s.activeTabId);
   const arrangement = useSessionStore((s) => s.arrangement);
   const targetMusicXML = useSessionStore((s) => s.targetMusicXML);
   const setHighlightedMeasure = useSessionStore(
@@ -30,20 +31,19 @@ export function SectionNavigator() {
   const notes = useRehearsalNotes(sourcePath);
 
   useEffect(() => {
-    if (!sourcePath) {
-      setNav(null);
-      return;
-    }
+    setNav(null);
+    if (!sourcePath) return;
+    let current = true;
     const t = window.setTimeout(async () => {
       try {
         const res = await window.scoreArranger.engine.listNavigation();
-        if (res.ok && res.data) setNav(res.data);
+        if (current && res.ok && res.data) setNav(res.data);
       } catch {
         /* ignore */
       }
     }, 300);
-    return () => window.clearTimeout(t);
-  }, [sourcePath, arrangement, targetMusicXML]);
+    return () => { current = false; window.clearTimeout(t); };
+  }, [sourcePath, activeTabId, arrangement, targetMusicXML]);
 
   if (!nav) return null;
   const hasSections = nav.movements.some((m) => m.sections.length > 0);

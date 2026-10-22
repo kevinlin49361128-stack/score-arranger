@@ -8,6 +8,7 @@
  * - 整合主題: OSMD defaultColor* 隨 dark/light 改變
  */
 
+import { scoreMeasureIndex, scoreMeasureNumber } from "../workbench/scoreMeasure";
 import {
   forwardRef,
   useEffect,
@@ -21,6 +22,8 @@ import { t, useLocale } from "../utils/i18n";
 import { TodaysPicks } from "./TodaysPicks";
 
 interface ScoreViewerProps {
+  paper?: boolean;
+  syncScroll?: boolean;
   musicXmlContent: string | null;
   label?: string;
   /** 來自 IssuePanel 等的點選高亮 (平滑捲動) */
@@ -48,6 +51,9 @@ interface ScoreViewerProps {
   ) => void;
   /** 自動縮放的主導面板 (避免雙面板互相覆蓋) */
   isAutoFitReference?: boolean;
+  /** 尚無改編譜時，原譜依寬度分行，避免單一面板放大成長條譜。 */
+  pageView?: boolean;
+  previewZoom?: number;
   /** 每小節難度分數 1-5, 用於熱圖渲染 (target panel 用) */
   measureDifficulty?: Map<number, number>;
   /** A/B Diff 模式: 標記為「與另一版本不同」的小節 */
@@ -111,6 +117,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
   function ScoreViewer(
     {
       musicXmlContent,
+      paper = false, syncScroll = false,
       label,
       highlightedMeasure,
       highlightFlashTick,
@@ -121,6 +128,8 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       diffMeasures,
       editFlash,
       isAutoFitReference,
+      pageView = false,
+      previewZoom,
       issueMarkers,
       onApplyFix,
       fixGhost,
@@ -163,21 +172,40 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
     >(null);
     const flashTimerRef = useRef<number | null>(null);
     const editFlashTimerRef = useRef<number | null>(null);
-    const theme = useSessionStore((s) => s.theme);
-    const zoom = useSessionStore((s) => s.zoom);
+    const appTheme = useSessionStore((s) => s.theme);
+    const theme = paper ? "light" : appTheme;
+    const workspaceZoom = useSessionStore((s) => s.zoom);
+    const zoom = previewZoom ?? workspaceZoom;
     const setZoom = useSessionStore((s) => s.setZoom);
     const autoFit = useSessionStore((s) => s.autoFit);
     const panelLayout = useSessionStore((s) => s.panelLayout);
     const fillView = useSessionStore((s) => s.fillView);
     // 上下排列時 → 改用 ribbon 模式 (單行水平卷軸);
     // B4 Fill View 開啟時強制 page 模式 (系統換行堆疊, 看最多小節)。
-    const isRibbon = !fillView && panelLayout === "vertical";
+    const isRibbon = !pageView && !fillView && panelLayout === "vertical";
     // 防止 autoFit 在多面板間競爭: 只讓有 musicXml 的第一個 panel 主導
     // 簡化: 以 containerRef 寬度為基準
     const autoFitIterRef = useRef(0);
+    const selectedMeasureRef = useRef(highlightedMeasure);
+    selectedMeasureRef.current = highlightedMeasure;
 
     useImperativeHandle(forwardedRef, () => containerRef.current!, []);
 
+    useEffect(() => {
+      const node=containerRef.current; if(!node||!syncScroll)return;
+      let receiving=false, frame=0;
+      const send=()=>{if(receiving)return;window.dispatchEvent(new CustomEvent('sa:score-scroll',{detail:{sender:node,x:node.scrollLeft/Math.max(1,node.scrollWidth-node.clientWidth),y:node.scrollTop/Math.max(1,node.scrollHeight-node.clientHeight)}}));};
+      const receive=(event:Event)=>{const data=(event as CustomEvent<{sender:HTMLElement;x:number;y:number}>).detail;if(data.sender===node||!node.clientWidth)return;receiving=true;node.scrollLeft=data.x*Math.max(0,node.scrollWidth-node.clientWidth);node.scrollTop=data.y*Math.max(0,node.scrollHeight-node.clientHeight);cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{receiving=false;});};
+      node.addEventListener('scroll',send);window.addEventListener('sa:score-scroll',receive);
+      return()=>{node.removeEventListener('scroll',send);window.removeEventListener('sa:score-scroll',receive);cancelAnimationFrame(frame);};
+    },[syncScroll]);
+    // The integrated workbench resizes panes without resizing the window.
+    useEffect(()=>{
+      const container=containerRef.current;if(!paper||!container)return;
+      let previous=0,frame=0;
+      const observer=new ResizeObserver(()=>{const width=container.clientWidth;if(width<20||Math.abs(width-previous)<1)return;previous=width;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{try{if(loadedXmlRef.current){osmdRef.current?.render();setFlashBox(null);recomputeOverlayBoxes();const measure=selectedMeasureRef.current;if(measure!=null)setSelectedBox(getMeasureBox(measure));}}catch{/* render effect reports content errors */}});});
+      observer.observe(container);return()=>{observer.disconnect();cancelAnimationFrame(frame);};
+    },[paper,zoom]);
     // 初始化 OSMD
     useEffect(() => {
       if (!osmdContainerRef.current) return;
@@ -186,8 +214,8 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       osmdRef.current = new OpenSheetMusicDisplay(osmdContainerRef.current, {
         autoResize: true,
         backend: "svg",
-        drawTitle: true,
-        drawComposer: true,
+        drawTitle: !paper,
+        drawComposer: !paper,
         drawPartNames: true,
         // 關鍵: 關掉 OSMD 自動 follow, 否則 cursor.next() 會呼叫 scrollIntoView
         // 把整個容器 (有時甚至 window) 一路滾到 cursor 位置, 跟我們的
@@ -225,14 +253,8 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
         // 大譜的保護改為: 關 autoFit + 強制較低 zoom, 避免雙重 render 卡死
         const effectiveRibbon = isRibbon;
         const allowAutoFit = !isHuge && autoFit;
-        if (isHuge) {
-          // 大譜用較小 zoom (一次性, 不寫回 store 避免影響後續小譜)
-          (osmd as unknown as { zoom: number }).zoom = Math.min(zoom, 0.4);
-        }
-
         try {
           setError(null);
-          (osmd as unknown as { zoom: number }).zoom = zoom;
           osmd.setOptions({
             renderSingleHorizontalStaffline: effectiveRibbon,
             followCursor: false,  // 強制再關一次, 避免舊 instance HMR 後殘留 true
@@ -252,6 +274,8 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
             if (cancelled) return;
             loadedXmlRef.current = musicXmlContent;
           }
+          // load() 會將縮放重設為 1，必須在載入後套用並通知排版引擎。
+          osmd.Zoom = isHuge ? Math.min(zoom, 0.4) : zoom;
           osmd.render();
           if (cancelled) return;
           const cursor = (osmd as unknown as {
@@ -400,7 +424,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       const osmd = osmdRef.current;
       if (!osmd) return;
       const colors = theme === "dark" ? DARK_COLORS : LIGHT_COLORS;
-      osmd.setOptions(colors);
+      osmd.setOptions({ ...colors, drawTitle: !paper, drawComposer: !paper });
       // 僅在已載入內容時重渲染
       if (musicXmlContent) {
         try {
@@ -409,7 +433,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
           /* ignore */
         }
       }
-    }, [theme, musicXmlContent]);
+    }, [theme, musicXmlContent, paper]);
 
     /**
      * 捲動到指定小節.
@@ -554,7 +578,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       // 外層 = 小節, 內層 = 各譜表。先前誤當成 [staff][measure] 反過來索引,
       // 害游標/捲動/熱圖全錯位 (第 5 小節以後直接 out-of-range 變 null)。
       if (!measureList?.length) return null;
-      const idx = measureNumber - 1;
+      const idx = scoreMeasureIndex(measureList, measureNumber);
       if (idx < 0 || idx >= measureList.length) return null;
       const unitInPixel = osmd?.EngravingRules?.UnitInPixels ?? 10;
       const zoomVal = osmd?.zoom ?? 1;
@@ -622,7 +646,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
           const abs = pos.AbsolutePosition;
           const size = pos.Size ?? pos.BoundingRectangle ?? {};
           if (!abs) continue;
-          if (m?.MeasureNumber) measureNum = m.MeasureNumber;
+          measureNum = scoreMeasureNumber(m, measureNum);
           const l = abs.x * ppu;
           const t = abs.y * ppu;
           const w = (size.width ?? 10) * ppu;
@@ -666,7 +690,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       const measureList = osmd?.GraphicSheet?.MeasureList;
       // MeasureList 結構: [measureIndex][staffIndex]
       if (!measureList?.length) return null;
-      const idx = measureNumber - 1;
+      const idx = scoreMeasureIndex(measureList, measureNumber);
       if (idx < 0 || idx >= measureList.length) return null;
       const unitInPixel = osmd?.EngravingRules?.UnitInPixels ?? 10;
       const zoomVal = osmd?.zoom ?? 1;
@@ -845,12 +869,18 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
         setPlaybackBox(null);
         return;
       }
-      const box = getMeasureBox(playbackMeasure);
+      // Playback emits a one-based sequence position; issue selection uses XML numbers.
+      const rows = (osmdRef.current as unknown as {
+        GraphicSheet?: { MeasureList?: { MeasureNumber?: number; parentSourceMeasure?: { MeasureNumberXML?: number } }[][] };
+      })?.GraphicSheet?.MeasureList;
+      const playbackRow = rows?.[playbackMeasure - 1]?.[0];
+      const xmlMeasure = playbackRow ? scoreMeasureNumber(playbackRow, playbackMeasure) : playbackMeasure;
+      const box = getMeasureBox(xmlMeasure);
       if (box) setPlaybackBox(box);
       // 播放跟隨: 用我們自己受控的 scrollToMeasure (非 OSMD 內建 follow)。
       // alwaysCenter=false → 只在當前小節捲出視窗時才捲;
       // behavior=smooth → 平順滑動跟隨, 不再瞬間跳動。
-      scrollToMeasure(playbackMeasure, "smooth", false);
+      scrollToMeasure(xmlMeasure, "smooth", false);
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playbackMeasure, zoom]);
 
@@ -923,7 +953,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
           const abs = pos?.AbsolutePosition;
           const size = pos?.Size ?? pos?.BoundingRectangle;
           if (!abs || !size) continue;
-          if (m?.MeasureNumber) measureNum = m.MeasureNumber;
+          measureNum = scoreMeasureNumber(m, measureNum);
           const l = abs.x * ppu;
           const t = abs.y * ppu;
           const w = (size.width ?? 10) * ppu;
@@ -988,7 +1018,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
           const abs = pos.AbsolutePosition;
           const size = pos.Size ?? pos.BoundingRectangle ?? {};
           if (!abs) continue;
-          if (m?.MeasureNumber) measureNum = m.MeasureNumber;
+          measureNum = scoreMeasureNumber(m, measureNum);
           const l = abs.x * pixelPerUnit;
           const t = abs.y * pixelPerUnit;
           const w = (size.width ?? 10) * pixelPerUnit;
@@ -1057,7 +1087,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
           // ribbon 時要禁止 OSMD wrap → 容器寬度交給 inner 自由延伸
         }}
       >
-        {label && (
+        {label && !paper && (
           <div
             style={{
               position: "sticky",

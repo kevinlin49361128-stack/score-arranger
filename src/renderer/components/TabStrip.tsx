@@ -98,7 +98,7 @@ export function TabStrip() {
   }
 
   return (
-    <div
+    <div className="workbench-tabs" role="tablist" aria-label="開啟的樂譜專案" aria-orientation="vertical"
       style={{
         display: "flex",
         alignItems: "center",
@@ -117,6 +117,8 @@ export function TabStrip() {
         return (
           <div
             key={t.id}
+            role="tab" aria-selected={active} tabIndex={0}
+            onKeyDown={(event)=>{if(event.target!==event.currentTarget)return;if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab(t.id);}}}
             onClick={() => switchTab(t.id)}
             style={{
               display: "flex",

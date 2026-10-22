@@ -1,3 +1,4 @@
+import type { TimemapEntry } from "./scoreTiming";
 /**
  * PDF 匯出 — 透過 verovio 把 MusicXML 渲染為 SVG, 再用 jsPDF 包成 PDF
  *
@@ -18,6 +19,7 @@ const EXPORT_FOOTER =
 
 interface VerovioToolkitLike {
   loadData: (xml: string) => boolean;
+  renderToTimemap: (options?: Record<string,unknown>) => TimemapEntry[];
   renderToSVG: (pageNum: number) => string;
   getPageCount: () => number;
   setOptions: (opts: Record<string, unknown>) => void;
@@ -53,6 +55,13 @@ async function loadVerovio(): Promise<VerovioToolkitLike> {
     return tk;
   })();
   return _loading;
+}
+
+/** Experimental timing export. IDs belong to Verovio, not OSMD or the source PDF. */
+export async function exportScoreTiming(xml:string):Promise<{format:string;events:TimemapEntry[]}> {
+  const tk=await loadVerovio();
+  if(!tk.loadData(xml))throw Error("無法載入樂譜時間圖");
+  return {format:"verovio-timemap-v1",events:tk.renderToTimemap({includeMeasures:true})};
 }
 
 export async function exportPdfFromMusicXML(

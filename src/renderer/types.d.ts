@@ -1,3 +1,4 @@
+import type { MidiExportOptions } from "../shared/midi";
 /**
  * Renderer 端 window.scoreArranger API 型別聲明
  *
@@ -145,6 +146,12 @@ declare global {
           missing: string[];
           install_hints: Record<string, string>;
         }>>;
+        omrWorkflow: <K extends keyof import("@shared/omr").OmrOperations>(
+          operation: K,
+          args: import("@shared/omr").OmrOperations[K]["args"],
+        ) => Promise<IpcResponse<import("@shared/omr").OmrOperations[K]["result"]>>;
+        omrOpenEditor: (args: { document_id: string; page: number; candidate_id: string }) =>
+          Promise<IpcResponse<{ path: string }>>;
         /** 隨 app 散布的核心取樣根 URL (sa-samples://local/), 無本地取樣時 null */
         samplesLocalRoot: () => Promise<string | null>;
         omrReview: (path: string) => Promise<IpcResponse<{
@@ -181,13 +188,13 @@ declare global {
           musicxml_path: string;
           audiveris_version: string | null;
         }>>;
-        amtStatus: () => Promise<IpcResponse<{
+        amtStatus: (engine?: string) => Promise<IpcResponse<{
           available: boolean;
           version: string | null;
           missing: string[];
           install_hints: Record<string, string>;
         }>>;
-        audioToMusicXML: (path: string) => Promise<IpcResponse<{
+        audioToMusicXML: (path: string, engine?: string) => Promise<IpcResponse<{
           musicxml_path: string;
           basic_pitch_version: string | null;
         }>>;
@@ -288,8 +295,10 @@ declare global {
         exportTargetMusicXML: (
           path: string,
         ) => Promise<IpcResponse<ExportFileResult>>;
+        midiExportOptionsVersion: number;
         exportTargetMidi: (
           path: string,
+          options?: MidiExportOptions,
         ) => Promise<IpcResponse<ExportFileResult>>;
         targetPartMusicXML: (
           playerId: string,

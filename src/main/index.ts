@@ -1,3 +1,4 @@
+import type { MidiExportOptions } from "../shared/midi";
 /**
  * Electron main process — 視窗管理 + IPC 對外接口
  */
@@ -56,6 +57,7 @@ import {
   undoEdit,
   validateScore,
   omrStatus,
+  omrWorkflow,
   omrReview,
   homrStatus,
   homrImageToMusicXML,
@@ -342,6 +344,15 @@ function registerIpcHandlers(): void {
     safeCall(() => scoreInfo(path)));
   ipcMain.handle("engine:omrStatus", async () =>
     safeCall(() => omrStatus()));
+  ipcMain.handle("engine:omrWorkflow", async (_evt, operation: string, args: Record<string, unknown>) =>
+    safeCall(() => omrWorkflow(operation, args)));
+  ipcMain.handle("engine:omrOpenEditor", async (_evt, args: Record<string, unknown>) =>
+    safeCall(async () => {
+      const result = await omrWorkflow("editable", args) as { path: string };
+      const error = await shell.openPath(result.path);
+      if (error) throw new Error(error);
+      return result;
+    }));
   ipcMain.handle("engine:omrReview", async (_evt, path: string) =>
     safeCall(() => omrReview(path)));
   ipcMain.handle("engine:homrStatus", async () =>
@@ -372,10 +383,10 @@ function registerIpcHandlers(): void {
     }));
   ipcMain.handle("engine:pdfToMusicXML", async (_evt, path: string) =>
     safeCall(() => pdfToMusicXML(path)));
-  ipcMain.handle("engine:amtStatus", async () =>
-    safeCall(() => amtStatus()));
-  ipcMain.handle("engine:audioToMusicXML", async (_evt, path: string) =>
-    safeCall(() => audioToMusicXML(path)));
+  ipcMain.handle("engine:amtStatus", async (_evt, engine?: string) =>
+    safeCall(() => amtStatus(engine)));
+  ipcMain.handle("engine:audioToMusicXML", async (_evt, path: string, engine?: string) =>
+    safeCall(() => audioToMusicXML(path, engine)));
   ipcMain.handle(
     "engine:setMeasureArticulation",
     async (
@@ -601,9 +612,9 @@ function registerIpcHandlers(): void {
   );
   ipcMain.handle(
     "engine:exportTargetMidi",
-    async (_evt, path: string) => {
+    async (_evt, path: string, options?: MidiExportOptions) => {
       requireApprovedPath(path);
-      return safeCall(() => exportTargetMidi(path));
+      return safeCall(() => exportTargetMidi(path, options));
     },
   );
   ipcMain.handle(

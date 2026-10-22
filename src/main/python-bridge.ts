@@ -1,3 +1,4 @@
+import type { MidiExportOptions } from "../shared/midi";
 /**
  * Python Engine Bridge — 持久 server + JSON-Lines 協定
  *
@@ -490,6 +491,10 @@ export async function omrStatus(): Promise<OMRStatus> {
   return (await client.call("omr_status", {})) as OMRStatus;
 }
 
+export async function omrWorkflow(operation: string, args: Record<string, unknown>): Promise<unknown> {
+  return client.call("omr_workflow", { operation, args });
+}
+
 export interface HomrStatus {
   available: boolean;
   homr_path: string | null;
@@ -530,14 +535,14 @@ export interface AMTStatus {
   install_hints: Record<string, string>;
 }
 
-export async function amtStatus(): Promise<AMTStatus> {
-  return (await client.call("amt_status", {})) as AMTStatus;
+export async function amtStatus(engine = "basic-pitch"): Promise<AMTStatus> {
+  return (await client.call("amt_status", { engine })) as AMTStatus;
 }
 
 export async function audioToMusicXML(
-  audioPath: string,
+  audioPath: string, engine = "basic-pitch",
 ): Promise<{ musicxml_path: string; basic_pitch_version: string | null }> {
-  return (await client.call("audio_to_musicxml", { path: audioPath })) as {
+  return (await client.call("audio_to_musicxml", { path: audioPath, engine })) as {
     musicxml_path: string; basic_pitch_version: string | null;
   };
 }
@@ -724,8 +729,8 @@ export async function exportTargetMusicXML(path: string): Promise<unknown> {
   return client.call("export_target_musicxml", { path });
 }
 
-export async function exportTargetMidi(path: string): Promise<unknown> {
-  return client.call("export_target_midi", { path });
+export async function exportTargetMidi(path: string, options: MidiExportOptions = {}): Promise<unknown> {
+  return client.call("export_target_midi", { ...options, path });
 }
 
 export async function targetPartMusicXML(

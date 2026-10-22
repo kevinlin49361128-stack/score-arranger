@@ -1,3 +1,4 @@
+import { MidiExportDialog } from "./MidiExportDialog";
 /**
  * ExportMenu — 匯出下拉選單
  *
@@ -20,6 +21,7 @@ interface ExportMenuProps {
 export function ExportMenu({ buttonStyle, disabled }: ExportMenuProps) {
   useLocale();
   const [open, setOpen] = useState(false);
+  const [midiOpen, setMidiOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   // 0.1.46 D1: 接 ⌘E 快捷鍵打開選單
@@ -37,6 +39,7 @@ export function ExportMenu({ buttonStyle, disabled }: ExportMenuProps) {
     setError,
     arrangement,
     targetMusicXML,
+    sourcePath,
   } = useSessionStore();
 
   useEffect(() => {
@@ -223,6 +226,7 @@ export function ExportMenu({ buttonStyle, disabled }: ExportMenuProps) {
 
   return (
     <div ref={wrapperRef} style={{ position: "relative" }}>
+      {midiOpen && <MidiExportDialog onClose={() => setMidiOpen(false)} />}
       <button
         style={buttonStyle}
         disabled={disabled}
@@ -247,6 +251,15 @@ export function ExportMenu({ buttonStyle, disabled }: ExportMenuProps) {
           }}
         >
           <div style={groupHeader}>{t("exportMenu.group.fullScore")}</div>
+          <button style={itemStyle} disabled={!targetMusicXML} onClick={async()=>{
+            setOpen(false);
+            try {
+              const {exportScoreTiming}=await import("../utils/pdfExport");
+              const result=await exportScoreTiming(targetMusicXML!);
+              const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+              const a=document.createElement("a");a.href=url;a.download="樂譜時間圖.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+            }catch(error){setError(String(error));}
+          }}>匯出音符時間圖（實驗）</button>
           <button
             onClick={handleExportPDF}
             disabled={!targetMusicXML}
@@ -272,13 +285,13 @@ export function ExportMenu({ buttonStyle, disabled }: ExportMenuProps) {
             </div>
           </button>
           <button
-            onClick={() => handleExportFile("midi")}
-            disabled={!targetMusicXML}
+            onClick={() => { setOpen(false); setMidiOpen(true); }}
+            disabled={!targetMusicXML && !sourcePath}
             style={{ ...itemStyle, opacity: targetMusicXML ? 1 : 0.4 }}
             onMouseEnter={(e) => hover(e, true)}
             onMouseLeave={(e) => hover(e, false)}
           >
-            {t("exportMenu.item.midi")}
+            MIDI（原譜／改編譜）
             <div style={{ fontSize: 11, color: "var(--fg-tertiary)" }}>
               {t("exportMenu.item.midi.desc")}
             </div>

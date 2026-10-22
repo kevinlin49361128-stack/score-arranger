@@ -21,6 +21,7 @@ import { PlaybackControls } from "./PlaybackControls";
 import { type IssueFix, type IssueMarker, ScoreViewer } from "./ScoreViewer";
 
 interface TargetPanelProps {
+  showPlayback?: boolean; paper?: boolean; syncScroll?: boolean;
   onMeasureClick: (m: number, hint?: { approxPitch?: number }) => void;
   onNoteDrag: (
     measure: number, approxPitch: number, semitones: number,
@@ -30,7 +31,7 @@ interface TargetPanelProps {
 }
 
 export function TargetPanel({
-  onMeasureClick, onNoteDrag, measureDifficulty, diffMeasures,
+  onMeasureClick, onNoteDrag, measureDifficulty, diffMeasures, showPlayback=true, paper=false, syncScroll=false,
 }: TargetPanelProps) {
   useLocale();
   const {
@@ -50,6 +51,8 @@ export function TargetPanel({
     setHistoryFlags,
     setError,
     setLoading,
+    isLoading,
+    refining,
   } = useSessionStore();
 
   // 0.1.90: 行內 issue 標記 — 把改編問題彙整成「每小節一個 ⚠」, 帶 Quick Fix。
@@ -182,9 +185,11 @@ export function TargetPanel({
         display: "flex",
         flexDirection: "column",
         minHeight: 0,
+        minWidth: 0,
       }}
     >
       <div
+        className="score-panel-header"
         style={{
           padding: "4px 8px",
           borderBottom: "1px solid var(--border-light)",
@@ -196,7 +201,7 @@ export function TargetPanel({
           color: "var(--fg-muted)",
         }}
       >
-        <span style={{ fontWeight: 600 }}>
+        <span className="score-panel-title" style={{ fontWeight: 600 }}>
           {tr("app.panel.targetTitle")}
         </span>
         {/* 0.1.48 B3: 巴洛克 continuo 自動實現徽章 */}
@@ -254,10 +259,20 @@ export function TargetPanel({
             ))}
           </div>
         )}
-        <PlaybackControls side="target" compact />
+        {showPlayback && targetMusicXML && <PlaybackControls side="target" compact />}
       </div>
       <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
-        <ScoreViewer
+        {!targetMusicXML ? (
+          <section className="target-empty" aria-labelledby="target-empty-title">
+            <h2 id="target-empty-title">{tr("workspace.target.empty")}</h2>
+            <p>{tr("workspace.target.hint")}</p>
+            <button type="button" className="workspace-button workspace-button-primary"
+              disabled={isLoading || refining}
+              onClick={() => window.dispatchEvent(new CustomEvent("sa:request-arrange"))}>
+              {tr("workspace.arrange")}
+            </button>
+          </section>
+        ) : <ScoreViewer paper={paper} pageView={paper} syncScroll={syncScroll}
           label={
             arrangement
               ? tr("app.panel.targetLabel.result", { name: arrangement.name })
@@ -281,7 +296,7 @@ export function TargetPanel({
           issueMarkers={issueMarkers}
           onApplyFix={handleApplyFix}
           fixGhost={fixGhost}
-        />
+        />}
       </div>
     </div>
   );
