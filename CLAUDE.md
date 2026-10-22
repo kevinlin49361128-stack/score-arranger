@@ -53,6 +53,7 @@ Verovio timemap 尚未接 OSMD 游標、複雜結尾/跳躍尚未進目標 IR。
 - 改編品質基準: `engine/tests/test_arrangement_baseline.py` 對 7 曲 × 3 編制比對
   `tests/data/arrangement_baseline.json`; 有意調整演算法後確認品質未退再
   `engine/.venv/bin/python engine/scripts/arrangement_baseline.py --update`
+- OMR 合成評估 (乾淨印刷上限, 非人工核對集): `engine/.venv/bin/python engine/scripts/omr_synth_eval.py`
 - 發版 (codesign/notarize) 需關閉 Bash sandbox, 見 `release-mac.sh`
 
 ## 程式碼慣例
@@ -62,4 +63,4 @@ Verovio timemap 尚未接 OSMD 游標、複雜結尾/跳躍尚未進目標 IR。
 - 所有音樂術語變數名用英文 (e.g. `melody`, `bass_line`, `harmony_fill`)
 - 使用者面向的文字一律使用繁體中文
 - 完整設計規格書位於 `docs/architecture.md`
-- Toolbar 的業務邏輯放 `src/renderer/hooks/` (useScoreImport/useArrangeActions/useProjectFile/useScoreHistory); 元件檔避免再長出新的巨型 handler
+- Toolbar 的業務邏輯放 `src/renderer/hooks/` (useScoreImport/useArrangeActions/useProjectFile/useScoreHistory); 樂器組生命週期在 `audio/useInstrumentEngine.ts`; 元件檔避免再長出新的巨型 handler
