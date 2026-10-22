@@ -12,7 +12,7 @@
         {
           "engine": "audiveris",
           "musicxml": "bach_bwv269.audiveris/bach_bwv269.mxl",
-          "elapsed_seconds": 20.2
+          "elapsed_seconds": 23.5
         }
       ]
     },
@@ -27,7 +27,7 @@
         {
           "engine": "audiveris",
           "musicxml": "bach_bwv277.audiveris/bach_bwv277.mxl",
-          "elapsed_seconds": 19.9
+          "elapsed_seconds": 17.0
         }
       ]
     },
@@ -42,7 +42,7 @@
         {
           "engine": "audiveris",
           "musicxml": "bach_chorale_024.audiveris/bach_chorale_024.mxl",
-          "elapsed_seconds": 25.1
+          "elapsed_seconds": 13.7
         }
       ]
     },
@@ -57,7 +57,67 @@
         {
           "engine": "audiveris",
           "musicxml": "bach_bwv66-6.audiveris/bach_bwv66-6.mxl",
-          "elapsed_seconds": 12.8
+          "elapsed_seconds": 18.4
+        }
+      ]
+    },
+    {
+      "id": "bach_bwv846_wtc1_1_prelude",
+      "category": "piano-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv846_wtc1_1_prelude.pdf",
+      "ground_truth": "bach_bwv846_wtc1_1_prelude.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv846_wtc1_1_prelude.audiveris/bach_bwv846_wtc1_1_prelude.mxl",
+          "elapsed_seconds": 32.6
+        }
+      ]
+    },
+    {
+      "id": "bach_bwv1047_2_andante",
+      "category": "orchestral-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv1047_2_andante.pdf",
+      "ground_truth": "bach_bwv1047_2_andante.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv1047_2_andante.audiveris/bach_bwv1047_2_andante.mxl",
+          "elapsed_seconds": 66.9
+        }
+      ]
+    },
+    {
+      "id": "bach_bwv66-6.scan",
+      "category": "old-scan-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv66-6.scan.pdf",
+      "ground_truth": "bach_bwv66-6.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv66-6.scan.audiveris/bach_bwv66-6.scan.mxl",
+          "elapsed_seconds": 22.6
+        }
+      ]
+    },
+    {
+      "id": "bach_bwv846_wtc1_1_prelude.scan",
+      "category": "old-scan-synthetic",
+      "reviewed": true,
+      "match_parts_by_index": true,
+      "input_pdf": "bach_bwv846_wtc1_1_prelude.scan.pdf",
+      "ground_truth": "bach_bwv846_wtc1_1_prelude.truth.musicxml",
+      "candidates": [
+        {
+          "engine": "audiveris",
+          "musicxml": "bach_bwv846_wtc1_1_prelude.scan.audiveris/bach_bwv846_wtc1_1_prelude.scan.mxl",
+          "elapsed_seconds": 57.5
         }
       ]
     }

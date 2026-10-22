@@ -56,3 +56,7 @@ scripts/vsco-pipeline/.report.json
 build/samples/
 generated_images/
 scripts/.build/
+
+# OMR 合成評估: PDF 與 Audiveris 工作目錄可由 omr_synth_eval.py 重產
+evaluation/omr-synth/*.pdf
+evaluation/omr-synth/*.audiveris/

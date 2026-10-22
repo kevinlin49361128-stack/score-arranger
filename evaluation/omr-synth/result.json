@@ -15,7 +15,7 @@
       "offset_free_f1": 0.5820568927789934,
       "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
       "correction_minutes": null,
-      "elapsed_seconds": 20.2
+      "elapsed_seconds": 23.5
     },
     {
       "id": "bach_bwv277",
@@ -30,7 +30,7 @@
       "offset_free_f1": 1.0,
       "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
       "correction_minutes": null,
-      "elapsed_seconds": 19.9
+      "elapsed_seconds": 17.0
     },
     {
       "id": "bach_chorale_024",
@@ -45,7 +45,7 @@
       "offset_free_f1": 0.6837209302325581,
       "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
       "correction_minutes": null,
-      "elapsed_seconds": 25.1
+      "elapsed_seconds": 13.7
     },
     {
       "id": "bach_bwv66-6",
@@ -60,7 +60,67 @@
       "offset_free_f1": 1.0,
       "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
       "correction_minutes": null,
-      "elapsed_seconds": 12.8
+      "elapsed_seconds": 18.4
+    },
+    {
+      "id": "bach_bwv846_wtc1_1_prelude",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 601,
+      "candidate_events": 479,
+      "exact_matches": 17,
+      "missing_or_changed": 584,
+      "extra_or_changed": 462,
+      "exact_event_f1": 0.03148148148148148,
+      "offset_free_f1": 0.85,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 32.6
+    },
+    {
+      "id": "bach_bwv1047_2_andante",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 1348,
+      "candidate_events": 1342,
+      "exact_matches": 557,
+      "missing_or_changed": 791,
+      "extra_or_changed": 785,
+      "exact_event_f1": 0.4141263940520446,
+      "offset_free_f1": 0.41486988847583645,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 66.9
+    },
+    {
+      "id": "bach_bwv66-6.scan",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 165,
+      "candidate_events": 159,
+      "exact_matches": 3,
+      "missing_or_changed": 162,
+      "extra_or_changed": 156,
+      "exact_event_f1": 0.018518518518518517,
+      "offset_free_f1": 0.22839506172839505,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 22.6
+    },
+    {
+      "id": "bach_bwv846_wtc1_1_prelude.scan",
+      "engine": "audiveris",
+      "state": "evaluated",
+      "reference_events": 601,
+      "candidate_events": 439,
+      "exact_matches": 23,
+      "missing_or_changed": 578,
+      "extra_or_changed": 416,
+      "exact_event_f1": 0.04423076923076923,
+      "offset_free_f1": 0.6730769230769231,
+      "definition": "exact: 聲部、絕對起音、時值及音高完全相同；offset_free: 不計起音 (弱起/小節編號差異時與 exact 差距大)；皆非感知品質分數",
+      "correction_minutes": null,
+      "elapsed_seconds": 57.5
     }
   ]
 }
