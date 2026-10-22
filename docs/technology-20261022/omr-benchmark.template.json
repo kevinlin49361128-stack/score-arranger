@@ -1,0 +1,165 @@
+{
+  "synthetic": false,
+  "pages": [
+    {
+      "id": "page-01",
+      "category": "clean-print",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-02",
+      "category": "clean-print",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-03",
+      "category": "clean-print",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-04",
+      "category": "clean-print",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-05",
+      "category": "old-scan",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-06",
+      "category": "old-scan",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-07",
+      "category": "old-scan",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-08",
+      "category": "old-scan",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-09",
+      "category": "piano",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-10",
+      "category": "piano",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-11",
+      "category": "piano",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-12",
+      "category": "piano",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-13",
+      "category": "orchestral",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-14",
+      "category": "orchestral",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-15",
+      "category": "orchestral",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-16",
+      "category": "orchestral",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-17",
+      "category": "cross-page",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-18",
+      "category": "cross-page",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-19",
+      "category": "cross-page",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    },
+    {
+      "id": "page-20",
+      "category": "cross-page",
+      "reviewed": false,
+      "input_pdf": null,
+      "ground_truth": null,
+      "candidates": []
+    }
+  ]
+}
