@@ -1,0 +1,128 @@
+{
+  "bach_bwv66-6::violin_piano": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv66-6::string_quartet": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 0.984,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv66-6::piano_solo": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv269::violin_piano": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv269::string_quartet": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv269::piano_solo": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_chorale_024::violin_piano": {
+    "melody_preservation": 0.978,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_chorale_024::string_quartet": {
+    "melody_preservation": 0.956,
+    "harmony_completeness": 0.972,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_chorale_024::piano_solo": {
+    "melody_preservation": 0.956,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv1068_2_air::violin_piano": {
+    "melody_preservation": 0.778,
+    "harmony_completeness": 0.989,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv1068_2_air::string_quartet": {
+    "melody_preservation": 0.831,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv1068_2_air::piano_solo": {
+    "melody_preservation": 0.794,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv1047_2_andante::violin_piano": {
+    "melody_preservation": 0.99,
+    "harmony_completeness": 0.965,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv1047_2_andante::string_quartet": {
+    "melody_preservation": 0.99,
+    "harmony_completeness": 0.954,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv1047_2_andante::piano_solo": {
+    "melody_preservation": 0.98,
+    "harmony_completeness": 0.965,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv846_wtc1_1_prelude::violin_piano": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 0.99,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv846_wtc1_1_prelude::string_quartet": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 0.99,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "bach_bwv846_wtc1_1_prelude::piano_solo": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 1.0,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "mozart_k156_movement1::violin_piano": {
+    "melody_preservation": 0.97,
+    "harmony_completeness": 0.984,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "mozart_k156_movement1::string_quartet": {
+    "melody_preservation": 1.0,
+    "harmony_completeness": 0.999,
+    "playability": 1.0,
+    "errors_after_repair": 0
+  },
+  "mozart_k156_movement1::piano_solo": {
+    "melody_preservation": 0.975,
+    "harmony_completeness": 0.991,
+    "playability": 1.0,
+    "errors_after_repair": 1
+  }
+}

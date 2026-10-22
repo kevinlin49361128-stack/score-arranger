@@ -37,6 +37,7 @@ include = ["core*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+markers = ["slow: 跑完整改編管線的回歸測試 (約 50 秒), 日常迭代可用 -m \"not slow\" 略過"]
 # --cov 跑覆蓋率, --cov-fail-under=50 ratchet 機制 (現況約 60%+, 設 50 留緩衝)
 addopts = "-v --tb=short --cov=core --cov-report=term-missing --cov-fail-under=50"
 
