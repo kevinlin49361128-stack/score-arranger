@@ -44,6 +44,9 @@ OMR 多引擎工作區 (Audiveris 5.11 預設 + homr/SMT 可選)、AMT (Basic Pi
 進行中 / 待決: OMR 人工核對評估集 (`docs/technology-20261022/omr-benchmark.template.json`
 的 20 頁槽位尚無 ground truth)、`phrase_solver.py` (CP-SAT 實驗, 未接入修復迴圈)、
 Verovio timemap 尚未接 OSMD 游標、複雜結尾/跳躍尚未進目標 IR。
+2026-10-23 (Codex): OMR 疑似拆分聲部警告、跟譜恢復/弱起/單純反覆政策、長音候選穩定性已落地;
+Matchmaker 為 shadow follower 候選 (未接發聲), 小提琴+中提琴自動伴奏僅有架構設計。
+文件索引見 `docs/README.md`。
 延後清單見 memory `project_score_arranger_deferred`; 方向決策見 `docs/decision-*.html`。
 
 ## 驗證與回歸
@@ -54,6 +57,7 @@ Verovio timemap 尚未接 OSMD 游標、複雜結尾/跳躍尚未進目標 IR。
   `tests/data/arrangement_baseline.json`; 有意調整演算法後確認品質未退再
   `engine/.venv/bin/python engine/scripts/arrangement_baseline.py --update`
 - OMR 合成評估 (乾淨印刷上限, 非人工核對集): `engine/.venv/bin/python engine/scripts/omr_synth_eval.py`
+- 跟譜/真實素材: `scripts/real-classical-qa/`、`scripts/real-classical-fixes/` (錄音在 `test-data/`, 不進版控)
 - 發版 (codesign/notarize) 需關閉 Bash sandbox, 見 `release-mac.sh`
 
 ## 程式碼慣例

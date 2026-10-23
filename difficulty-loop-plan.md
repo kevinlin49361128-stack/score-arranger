@@ -7,7 +7,7 @@
 
 ## 〇、決策紀錄 (使用者 2026-05-22)
 
-整合路線決策文件 (`integration-roadmap-planning.html`) 的回覆:
+整合路線決策文件 (`docs/planning/integration-roadmap-planning.html`) 的回覆:
 
 - **第一個動工:** A1 簡化
 - **這輪範圍:** 全部 9 個整合 (A1·C·A2·A3·B·D2·F·E·D1)
