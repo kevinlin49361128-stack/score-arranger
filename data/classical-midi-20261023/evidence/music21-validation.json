@@ -1,0 +1,242 @@
+[
+  {
+    "path": "originals/BachJS-1494-bwv-1012-1.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 1349,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1503-bwv-1012-2.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 541,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1504-bwv-1012-3.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 639,
+    "passes": true
+  },
+  {
+    "path": "originals/MozartWA-900-eine-kleine-nachtmusik-mvt1.mid",
+    "music21_tracks": 5,
+    "music21_note_on": 5390,
+    "passes": true
+  },
+  {
+    "path": "originals/HaydnFJ-2218-op1_4.mid",
+    "music21_tracks": 5,
+    "music21_note_on": 681,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1429-bwv-1001_1.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 518,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1438-bwv-1001_2.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 1620,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1448-bwv-1001_3.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 508,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1439-bwv-1001_4.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 811,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1449-bwv-1003_1.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 543,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1455-bwv-1003_2.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 2365,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1456-bwv-1003_3.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 422,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1457-bwv-1003_4.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 1021,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1423-bwv-1004_1.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 545,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1424-bwv-1004_2.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 429,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1427-bwv-1004_3_sarabanda.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 307,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1428-bwv-1004_4_giga.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 908,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1426-bwv-1004_5.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 3085,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1458-bwv-1005_1.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 554,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1466-bwv-1005_2.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 3039,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1467-bwv-1005_3.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 416,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1468-bwv-1005_4.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 1196,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1469-bwv-1006_1.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 1635,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1470-bwv-1006_2.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 289,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1471-bwv-1006_3.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 763,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1472-bwv-1006_4.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 214,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1473-bwv-1006_5.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 180,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1474-bwv-1006_6.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 275,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1475-bwv-1006_7.mid",
+    "music21_tracks": 2,
+    "music21_note_on": 333,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1451-bwv-1087-01.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 48,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1452-bwv-1087-02.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 48,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1453-bwv-1087-03.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 44,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1454-bwv-1087-04.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 36,
+    "passes": true
+  },
+  {
+    "path": "originals/BachJS-1434-bwv-1087-05.mid",
+    "music21_tracks": 5,
+    "music21_note_on": 193,
+    "passes": true
+  },
+  {
+    "path": "originals/HaydnFJ-185-hob-xvi-27-i-allegro-con-brio.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 1475,
+    "passes": true
+  },
+  {
+    "path": "originals/HaydnFJ-186-hob-xvi-27-ii-menuet-trio.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 648,
+    "passes": true
+  },
+  {
+    "path": "originals/HaydnFJ-187-hob-xvi-27-iii-presto.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 1211,
+    "passes": true
+  },
+  {
+    "path": "originals/MozartWA-447-k375g.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 339,
+    "passes": true
+  },
+  {
+    "path": "originals/MozartWA-241-k6deest.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 382,
+    "passes": true
+  },
+  {
+    "path": "originals/HandelGF-149-01-overture.mid",
+    "music21_tracks": 3,
+    "music21_note_on": 617,
+    "passes": true
+  }
+]

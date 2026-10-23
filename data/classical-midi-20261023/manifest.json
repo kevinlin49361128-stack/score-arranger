@@ -1,0 +1,4593 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-10-23",
+  "files": [
+    {
+      "composer": "BachJS",
+      "title": "Cello Suite VI - BWV 1012 - Prélude",
+      "catalogue": "BWV 1012",
+      "collection": "",
+      "instrumentation_source": "for Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1494",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-1/bwv-1012-1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Cello",
+      "relative_path": "originals/BachJS-1494-bwv-1012-1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "42b5142d195a9302119752dc945262f9fc87b02c218153879617c46580d40407",
+        "bytes": 12064,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 623.5,
+        "note_count": 1349,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 1349,
+            "note_off": 1349,
+            "matched_notes": 1349,
+            "end_tick": 239424,
+            "pitch_range": [
+              38,
+              79
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 12,
+            "denominator": 8
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "67d8062dd674dd25d1e23e0cf47773be2301fb22478aa3477c27d1316616beb1",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-1/bwv-1012-1.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27",
+      "movement": "1. Prélude",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — Cello Suite VI - BWV 1012 - Prélude; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1494; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1012",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "大提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "Cello Suite VI - BWV 1012 - Allemande",
+      "catalogue": "BWV 1012",
+      "collection": "",
+      "instrumentation_source": "for Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1503",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-2/bwv-1012-2.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Cello",
+      "relative_path": "originals/BachJS-1503-bwv-1012-2.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "93c8574b0b8e830604116a8a90da27d193f48120961a78a9d4c5b6c3c4b0ab69",
+        "bytes": 4510,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 80.25,
+        "note_count": 541,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 541,
+            "note_off": 541,
+            "matched_notes": 541,
+            "end_tick": 30816,
+            "pitch_range": [
+              36,
+              74
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "f4154c8d86940cfd5a57391891e409986b4fc668f2532a27c6e0d4b94966d9bc",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-2/bwv-1012-2.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27",
+      "movement": "2. Allemande",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — Cello Suite VI - BWV 1012 - Allemande; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1503; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1012",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "大提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "Cello Suite VI - BWV 1012 - Courante",
+      "catalogue": "BWV 1012",
+      "collection": "",
+      "instrumentation_source": "for Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1504",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-3/bwv-1012-3.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Cello",
+      "relative_path": "originals/BachJS-1504-bwv-1012-3.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "eec84bf148dd0288a5dc2b3f833ef818d98099b2e2ef4834bce3fa786db4beda",
+        "bytes": 5461,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 216.0,
+        "note_count": 639,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 639,
+            "note_off": 639,
+            "matched_notes": 639,
+            "end_tick": 82944,
+            "pitch_range": [
+              38,
+              71
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "5c1459b134567110f94cbc433ce0f589eef211f49265ad1b6dafbef8b28a4529",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-3/bwv-1012-3.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27",
+      "movement": "3. Courante",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — Cello Suite VI - BWV 1012 - Courante; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1504; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1012",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "大提琴獨奏"
+    },
+    {
+      "composer": "MozartWA",
+      "title": "Eine kleine Nachtmusik (1st movement)",
+      "catalogue": "KV 525",
+      "collection": "",
+      "instrumentation_source": "for String Quartet: Violins, Viola, Cello or Double Bass",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=900",
+      "midi_url": "https://www.mutopiaproject.org/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=MozartWA&Instrument=String+Quartet",
+      "relative_path": "originals/MozartWA-900-eine-kleine-nachtmusik-mvt1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "f8b6dc991df6e90e2e2e11d561ab2cf8fec47beda747c69984c3fef4b539506b",
+        "bytes": 49426,
+        "format": 1,
+        "track_count": 5,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 319.583,
+        "note_count": 5390,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 1380,
+            "note_off": 1380,
+            "matched_notes": 1380,
+            "end_tick": 294528,
+            "pitch_range": [
+              55,
+              88
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 1757,
+            "note_off": 1757,
+            "matched_notes": 1757,
+            "end_tick": 294528,
+            "pitch_range": [
+              55,
+              86
+            ]
+          },
+          {
+            "index": 3,
+            "names": [
+              "",
+              "viola"
+            ],
+            "channels": [
+              4
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 4,
+                "gm_program_zero_based": 41
+              }
+            ],
+            "note_on": 1393,
+            "note_off": 1393,
+            "matched_notes": 1393,
+            "end_tick": 294528,
+            "pitch_range": [
+              50,
+              74
+            ]
+          },
+          {
+            "index": 4,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              5
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 5,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 860,
+            "note_off": 860,
+            "matched_notes": 860,
+            "end_tick": 294528,
+            "pitch_range": [
+              43,
+              64
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 416666,
+            "bpm": 144.0002
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "1ba811e333d09b068ceecc9b482771cd2c783cdfb2397eb959c5af99ab719e56",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "duplicate_new": null,
+      "composer_name": "W. A. Mozart",
+      "midi_editor_or_typesetter": "Anonymous",
+      "source_edition": "http://www.imslp.org/",
+      "movement": "I. Allegro",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "W. A. Mozart — Eine kleine Nachtmusik (1st movement); MIDI/typesetting: Anonymous; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=900; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "MozartWA:KV 525",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。",
+        "music21 高階譜面轉換抽樣出現同種樂器聲部疑似混合的表徵；原 MIDI 軌道／通道分開，App 匯入後需核對，尚未定位原因。"
+      ],
+      "ensemble_category": "弦樂四重奏（來源標示）"
+    },
+    {
+      "composer": "HaydnFJ",
+      "title": "String Quartet in G major",
+      "catalogue": "Op. 1 No. 4",
+      "collection": "",
+      "instrumentation_source": "for String Quartet",
+      "license": "Creative Commons Attribution 4.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2218",
+      "midi_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/O1/op1_4/op1_4.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=HaydnFJ&Instrument=String+Quartet",
+      "relative_path": "originals/HaydnFJ-2218-op1_4.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "aac9d419e74794967e79d4ec5b6745558263c096a08f5ef0801e130a6f55c5f9",
+        "bytes": 6626,
+        "format": 1,
+        "track_count": 5,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 74.571,
+        "note_count": 681,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "violin"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 40
+              },
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 202,
+            "note_off": 202,
+            "matched_notes": 202,
+            "end_tick": 66432,
+            "pitch_range": [
+              55,
+              86
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              },
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 177,
+            "note_off": 177,
+            "matched_notes": 177,
+            "end_tick": 66432,
+            "pitch_range": [
+              55,
+              79
+            ]
+          },
+          {
+            "index": 3,
+            "names": [
+              "viola"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 41
+              },
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 41
+              }
+            ],
+            "note_on": 151,
+            "note_off": 151,
+            "matched_notes": 151,
+            "end_tick": 66816,
+            "pitch_range": [
+              50,
+              74
+            ]
+          },
+          {
+            "index": 4,
+            "names": [
+              "cello"
+            ],
+            "channels": [
+              4
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 4,
+                "gm_program_zero_based": 42
+              },
+              {
+                "tick": 0,
+                "channel": 4,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 151,
+            "note_off": 151,
+            "matched_notes": 151,
+            "end_tick": 66816,
+            "pitch_range": [
+              38,
+              62
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 428571,
+            "bpm": 140.0001
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "9ee501a7f0ffb14bf4aec14739f9d4d190d4317c9f85cfe964a84f39a2025a15",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "duplicate_new": null,
+      "composer_name": "F. J. Haydn",
+      "midi_editor_or_typesetter": "Urs Metzger",
+      "source_edition": "Trautwein & Comp, Berlin",
+      "movement": "IV. Menuetto",
+      "content_note": "來源標題為全四重奏，但 score.ly 只啟用第四樂章 MIDI；不得當完整五樂章。",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "F. J. Haydn — String Quartet in G major; MIDI/typesetting: Urs Metzger; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2218; Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "HaydnFJ:Op. 1 No. 4",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。",
+        "music21 高階譜面轉換抽樣出現同種樂器聲部疑似混合的表徵；原 MIDI 軌道／通道分開，App 匯入後需核對，尚未定位原因。"
+      ],
+      "ensemble_category": "弦樂四重奏（來源標示）"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1001 Adagio",
+      "catalogue": "BWV 1001",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1429",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_1/bwv-1001_1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1429-bwv-1001_1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "7ed70b4f0566daeb8d910cdd6d090785593da08816c0351860c90239b5ed76e3",
+        "bytes": 4335,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 88.0,
+        "note_count": 518,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 518,
+            "note_off": 518,
+            "matched_notes": 518,
+            "end_tick": 33792,
+            "pitch_range": [
+              51,
+              82
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "b9857a5bd57bc4d4039e64fa97aff6fe543aabbd036b1500c5b315d798d44f3d",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_1/bwv-1001_1.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "1. Adagio",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1001 Adagio; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1429; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1001",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1001 Fuga",
+      "catalogue": "BWV 1001",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1438",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_2/bwv-1001_2.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1438-bwv-1001_2.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "5ea30af93b10744483beb7fb762261f2d940f7135550f3caee008d64d78e68ad",
+        "bytes": 13454,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 376.0,
+        "note_count": 1620,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 1620,
+            "note_off": 1620,
+            "matched_notes": 1620,
+            "end_tick": 144384,
+            "pitch_range": [
+              51,
+              89
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "181afb919f4418383bd08e01cff1ee6534de49287d58fca66bc1116848544fd6",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_2/bwv-1001_2.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "2. Fuga",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1001 Fuga; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1438; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1001",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1001 Siciliano",
+      "catalogue": "BWV 1001",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1448",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_3/bwv-1001_3.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1448-bwv-1001_3.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "39490ea0d0c045cb96a0c257baad72be9f04aeadaef8781a12fc970395a76e72",
+        "bytes": 4301,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 115.0,
+        "note_count": 508,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 508,
+            "note_off": 508,
+            "matched_notes": 508,
+            "end_tick": 44160,
+            "pitch_range": [
+              53,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 12,
+            "denominator": 8
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "ae72053d3a1d8222eb0bb43a73c71d6594bf39f0e336d82b52976c1e94508a3d",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_3/bwv-1001_3.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "3. Siciliano",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1001 Siciliano; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1448; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1001",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1001 Presto",
+      "catalogue": "BWV 1001",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1439",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_4/bwv-1001_4.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1439-bwv-1001_4.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "fad48ae51b0a29377a2b164f0d70f90a49e25b9510ec19d63986f042923df25b",
+        "bytes": 6621,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 204.0,
+        "note_count": 811,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 811,
+            "note_off": 811,
+            "matched_notes": 811,
+            "end_tick": 78336,
+            "pitch_range": [
+              55,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 8
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "626967626235dba4911191c4251ee30cab5cce2b9dc8d2c05cb66d09c2267b02",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_4/bwv-1001_4.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "4. Presto",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1001 Presto; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1439; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1001",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1003 Grave",
+      "catalogue": "BWV 1003",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1449",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_1/bwv-1003_1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1449-bwv-1003_1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "ce91565c10789d609ac062b82eac436aa595da1b929bafcde80b275d2e99e2cc",
+        "bytes": 4533,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 92.0,
+        "note_count": 543,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 543,
+            "note_off": 543,
+            "matched_notes": 543,
+            "end_tick": 35328,
+            "pitch_range": [
+              55,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "2e152dac8f41aec1140db315d430d3fa9000f80f6b67bcf00d220c1e0237c52f",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_1/bwv-1003_1.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "1. Grave",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1003 Grave; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1449; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1003",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1003 Fuga",
+      "catalogue": "BWV 1003",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1455",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_2/bwv-1003_2.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1455-bwv-1003_2.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "0bbe51a8fab5ff4eda9f4a098f31e9a46a48106825ef39fbaafa89f312dd9669",
+        "bytes": 19677,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 578.0,
+        "note_count": 2365,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 2365,
+            "note_off": 2365,
+            "matched_notes": 2365,
+            "end_tick": 221952,
+            "pitch_range": [
+              55,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "6ab13361214f3da1fb55408bd694ca512305363bc4dbb841dbd61689ea12ea7f",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_2/bwv-1003_2.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "2. Fuga",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1003 Fuga; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1455; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1003",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1003 Andante",
+      "catalogue": "BWV 1003",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1456",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_3/bwv-1003_3.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1456-bwv-1003_3.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "c0e4f643fc020df5ec9902daf7ed38904c90db2de75cdf4951e9f29c699e6a1f",
+        "bytes": 3586,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 87.0,
+        "note_count": 422,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 422,
+            "note_off": 422,
+            "matched_notes": 422,
+            "end_tick": 33408,
+            "pitch_range": [
+              55,
+              84
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "d84a2a56c724b30597f1f3bb68fb04b791e08d4357c45be3f830ae8f8312ba9a",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_3/bwv-1003_3.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "3. Andante",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1003 Andante; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1456; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1003",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1003 Allegro",
+      "catalogue": "BWV 1003",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1457",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_4/bwv-1003_4.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1457-bwv-1003_4.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "4576df8fdeee6ff1574ea79927768915e967e971f067316797c5cf59a947e291",
+        "bytes": 8311,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 232.0,
+        "note_count": 1021,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 1021,
+            "note_off": 1021,
+            "matched_notes": 1021,
+            "end_tick": 89088,
+            "pitch_range": [
+              55,
+              88
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "338a2b8402221242af353bdc658f52543abb03ed8fc2632abe7621c41f3dd6d2",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_4/bwv-1003_4.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "4. Allegro",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1003 Allegro; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1457; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1003",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1004 Allemande",
+      "catalogue": "BWV 1004",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1423",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_1/bwv-1004_1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1423-bwv-1004_1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "6082e0c4b8e1431ee85919dc6f3081cccf714651e560afc35cfbb7a48a67932c",
+        "bytes": 4495,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 128.0,
+        "note_count": 545,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 545,
+            "note_off": 545,
+            "matched_notes": 545,
+            "end_tick": 49152,
+            "pitch_range": [
+              56,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "2ad24b7c73bd4c021646cae2721e107408907af2ba8b7cfbd82f247e5c134875",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_1/bwv-1004_1.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "1. Allemande",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1004 Allemande; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1423; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1004",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1004 Courante",
+      "catalogue": "BWV 1004",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1424",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_2/bwv-1004_2.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine",
+      "relative_path": "originals/BachJS-1424-bwv-1004_2.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "e360b126c9ffe5d8468b17b220f458e9042c2e5b9a1e5c81bd1bf2caabe4a08a",
+        "bytes": 3945,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 162.25,
+        "note_count": 429,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 429,
+            "note_off": 429,
+            "matched_notes": 429,
+            "end_tick": 62304,
+            "pitch_range": [
+              55,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "4d5af2cb9a017df37cadcc94fe37afe3093ab339c554a83ad843387020846474",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_2/bwv-1004_2.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "2. Courante",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1004 Courante; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1424; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1004",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1004 Sarabanda",
+      "catalogue": "BWV 1004",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1427",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_3_sarabanda/bwv-1004_3_sarabanda.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1427-bwv-1004_3_sarabanda.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "072f88cf567cc801bc4a2b1b35068bfcc36fb2099670f41edf29fcd5b3ac3a10",
+        "bytes": 2647,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 90.0,
+        "note_count": 307,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 307,
+            "note_off": 307,
+            "matched_notes": 307,
+            "end_tick": 34560,
+            "pitch_range": [
+              55,
+              82
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "8c31f00c50c49199f8977ac75785b5f7241c7b914b7a73b0076286b6e0682a68",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_3_sarabanda/bwv-1004_3_sarabanda.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Benjamin D. Esham",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "III. Sarabanda",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1004 Sarabanda; MIDI/typesetting: Benjamin D. Esham; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1427; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1004",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1004 Giga",
+      "catalogue": "BWV 1004",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1428",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_4_giga/bwv-1004_4_giga.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1428-bwv-1004_4_giga.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "3ffa12925f8265b6a4e8bd14ba0628146c8b3906bc231cc8f8fa38197cde5a6e",
+        "bytes": 7446,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 133.333,
+        "note_count": 908,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              ""
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 908,
+            "note_off": 908,
+            "matched_notes": 908,
+            "end_tick": 92160,
+            "pitch_range": [
+              55,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 555555,
+            "bpm": 108.0001
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 12,
+            "denominator": 8
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "a6fdc51dcfe7f9c1a139ffad0362f0bef6fa84cbef34a844eee8e47515e40d89",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_4_giga/bwv-1004_4_giga.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Benjamin D. Esham",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "IV. Giga",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1004 Giga; MIDI/typesetting: Benjamin D. Esham; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1428; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1004",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1004 Chaconne",
+      "catalogue": "BWV 1004",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1426",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_5/bwv-1004_5.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1426-bwv-1004_5.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "f4946c53a3658f6c436bb84976740deef6b60833db45d5e16a2608a77f1e7b70",
+        "bytes": 25333,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 770.0,
+        "note_count": 3085,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [],
+            "channels": [
+              1
+            ],
+            "program_changes": [],
+            "note_on": 3085,
+            "note_off": 3085,
+            "matched_notes": 3085,
+            "end_tick": 295680,
+            "pitch_range": [
+              55,
+              91
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "95e22627599af00b771ddc6ef84a021f45b75ca0f788a380c8693aaebc1a5414",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_5/bwv-1004_5.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "5. Chaconne",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1004 Chaconne; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1426; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1004",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1005 Adagio",
+      "catalogue": "BWV 1005",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1458",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_1/bwv-1005_1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1458-bwv-1005_1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "f2b612b906b16f4e51fe8f1d6c6a41e304e41a4717df590bc089d87c542f29b4",
+        "bytes": 4714,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 141.0,
+        "note_count": 554,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 554,
+            "note_off": 554,
+            "matched_notes": 554,
+            "end_tick": 54144,
+            "pitch_range": [
+              55,
+              84
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "bf14639fb8a6c3d721c7b7fb6d23cc652ade2d51cbee0498147890201d407ded",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_1/bwv-1005_1.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "1. Adagio",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1005 Adagio; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1458; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1005",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1005",
+      "catalogue": "BWV 1005",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1466",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_2/bwv-1005_2.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1466-bwv-1005_2.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "bbcbf1e2b279c6c2f94ebfa2d113c8c08cc9078820f7291db777bdc958c97098",
+        "bytes": 26527,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 1418.0,
+        "note_count": 3039,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 3039,
+            "note_off": 3039,
+            "matched_notes": 3039,
+            "end_tick": 544512,
+            "pitch_range": [
+              55,
+              91
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "92abfc244996af801bca75bb24b07d096fa31958a572209986440b2ba4564f9e",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_2/bwv-1005_2.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "2. Fuga",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1005; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1466; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1005",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1005",
+      "catalogue": "BWV 1005",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1467",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_3/bwv-1005_3.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1467-bwv-1005_3.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "a3510f25de7b807a66f6c9d5842a654b18fffbb32f6f1272e6b7c01084b3427d",
+        "bytes": 3492,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 84.0,
+        "note_count": 416,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 416,
+            "note_off": 416,
+            "matched_notes": 416,
+            "end_tick": 32256,
+            "pitch_range": [
+              55,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "134e4385dd5a2aeb11f9f185bf70b977b85cfbe72948e5f101a00c57b3725cbb",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_3/bwv-1005_3.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "3. Largo",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1005; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1467; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1005",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1005",
+      "catalogue": "BWV 1005",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1468",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_4/bwv-1005_4.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1468-bwv-1005_4.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "595a0d792593522d4bf0fdb575b2e1886a62d58e69fdeeb3f4f133e6de445106",
+        "bytes": 9732,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 306.0,
+        "note_count": 1196,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 1196,
+            "note_off": 1196,
+            "matched_notes": 1196,
+            "end_tick": 117504,
+            "pitch_range": [
+              55,
+              91
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "ca2b1ae3aef3080faf447e412489fb3663c2f12c206073bbdc4dc384197f5524",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_4/bwv-1005_4.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "4. Allegro Assai",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1005; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1468; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1005",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Preludio",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1469",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_1/bwv-1006_1.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1469-bwv-1006_1.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "34350b988862b6115b49cb76a36cfd719073adc7bbc490d72f5fefb62e13757f",
+        "bytes": 13235,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 413.5,
+        "note_count": 1635,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 1635,
+            "note_off": 1635,
+            "matched_notes": 1635,
+            "end_tick": 158784,
+            "pitch_range": [
+              56,
+              88
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "ff47cc43d5eccea4d5adbbd92d4e3096999ae9acd7efa62dfef75029451e2c1c",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_1/bwv-1006_1.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "1. Preludio",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Preludio; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1469; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Loure",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1470",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_2/bwv-1006_2.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1470-bwv-1006_2.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "228e5f9070fdf7edadfa8e12f811229cb9f2aea2496b5379faa3a0aa5ded650d",
+        "bytes": 2624,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 145.5,
+        "note_count": 289,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 289,
+            "note_off": 289,
+            "matched_notes": 289,
+            "end_tick": 55872,
+            "pitch_range": [
+              58,
+              85
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 6,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "df133993c220cc7a26b04591e346a0d949dde7c095254203d74aa34c6d1dc298",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_2/bwv-1006_2.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "2. Loure",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Loure; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1470; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Gavotte en Rondeau",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1471",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_3/bwv-1006_3.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=10",
+      "relative_path": "originals/BachJS-1471-bwv-1006_3.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "401d289189f9890b65c97221eb68961aa6733cb58bfd10407ba695610c4f81d9",
+        "bytes": 6888,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 404.0,
+        "note_count": 763,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 763,
+            "note_off": 763,
+            "matched_notes": 763,
+            "end_tick": 155136,
+            "pitch_range": [
+              59,
+              86
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "b4d1850a4394552d94a2a26f87ca6eccfc1607783580a28572d82da5c06d3b91",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_3/bwv-1006_3.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "3. Gavotte en Rondeau",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Gavotte en Rondeau; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1471; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Menuet I",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1472",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_4/bwv-1006_4.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=20",
+      "relative_path": "originals/BachJS-1472-bwv-1006_4.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "bd36a4811a5dc1a83f75e8698864e1be76dcc096d3f2edab64fe2a583b01f48f",
+        "bytes": 2002,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 102.0,
+        "note_count": 214,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 214,
+            "note_off": 214,
+            "matched_notes": 214,
+            "end_tick": 39168,
+            "pitch_range": [
+              56,
+              83
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "5a457c2bb9b2c3946214d6949d6512fc4e77d0bfe98b9aa5b77f744c16d981b7",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_4/bwv-1006_4.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "4. Menuet I",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Menuet I; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1472; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Menuet II",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1473",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_5/bwv-1006_5.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=20",
+      "relative_path": "originals/BachJS-1473-bwv-1006_5.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "0192a254133b2b70aa6d9812da36dbed6f1341fd43bf99e0ff0cfe163f27c8df",
+        "bytes": 1742,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 96.0,
+        "note_count": 180,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 180,
+            "note_off": 180,
+            "matched_notes": 180,
+            "end_tick": 36864,
+            "pitch_range": [
+              59,
+              83
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "1928cce1c4fa990728d997af88ab02a354bec6fa2f88ecfb3a93f26c7babef53",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_5/bwv-1006_5.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "5. Menuet II",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Menuet II; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1473; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Bourrée",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1474",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_6/bwv-1006_6.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=20",
+      "relative_path": "originals/BachJS-1474-bwv-1006_6.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "e5d94fd6f64c4e72706151ea66efa66a3dd6779f09a91561d79c701e65fe783c",
+        "bytes": 2609,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 145.0,
+        "note_count": 275,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 275,
+            "note_off": 275,
+            "matched_notes": 275,
+            "end_tick": 55680,
+            "pitch_range": [
+              59,
+              83
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 2
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "1e0864dd648c3de945323f02925b3cb9e3ed8e7ee97e1f9f6339ea840aa69cb0",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_6/bwv-1006_6.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "6. Bourrée",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Bourrée; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1474; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "BWV 1006 - Gigue",
+      "catalogue": "BWV 1006",
+      "collection": "",
+      "instrumentation_source": "for Violine",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1475",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_7/bwv-1006_7.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Instrument=Violine&startat=20",
+      "relative_path": "originals/BachJS-1475-bwv-1006_7.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "21192f0142cc9f7942c449ee7e74497bbbb248722a5cd6978ffdd36636c0ffc7",
+        "bytes": 2849,
+        "format": 1,
+        "track_count": 2,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 96.5,
+        "note_count": 333,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 333,
+            "note_off": 333,
+            "matched_notes": 333,
+            "end_tick": 37056,
+            "pitch_range": [
+              57,
+              83
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 6,
+            "denominator": 8
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "19b5de0e6e7293e0701e4115a2d7fa20095b395f8597a11979e3b2f82016bdcf",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_7/bwv-1006_7.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Bach-Gesellschaft Edition 1879 Band 27.1",
+      "movement": "7. Gigue",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — BWV 1006 - Gigue; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1475; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "BachJS:BWV 1006",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "小提琴獨奏"
+    },
+    {
+      "composer": "BachJS",
+      "title": "14 Canons - 1",
+      "catalogue": "BWV 1087",
+      "collection": "",
+      "instrumentation_source": "for Viola and Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1451",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-01/bwv-1087-01.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&searchingfor=1087",
+      "relative_path": "originals/BachJS-1451-bwv-1087-01.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "63d6da25a5f4cec907a89418522138a22f67292bbe9cae14629c8a9f2e67ffd1",
+        "bytes": 608,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 34.0,
+        "note_count": 48,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "viola"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 41
+              }
+            ],
+            "note_on": 24,
+            "note_off": 24,
+            "matched_notes": 24,
+            "end_tick": 13056,
+            "pitch_range": [
+              55,
+              67
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 24,
+            "note_off": 24,
+            "matched_notes": 24,
+            "end_tick": 13056,
+            "pitch_range": [
+              43,
+              55
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "6854da4203e91bd3f2e6bfdc4781768e7c134bda1f9bfa2b36c82b77cfc23d08",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-01/bwv-1087-01.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Photocopy of Autograph",
+      "movement": "Canon 1",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — 14 Canons - 1; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1451; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "卡農",
+      "work_key": "BachJS:BWV 1087",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "弦樂二重奏（來源標示）"
+    },
+    {
+      "composer": "BachJS",
+      "title": "14 Canons - 2",
+      "catalogue": "BWV 1087",
+      "collection": "",
+      "instrumentation_source": "for Viola and Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1452",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-02/bwv-1087-02.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&searchingfor=1087",
+      "relative_path": "originals/BachJS-1452-bwv-1087-02.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "503f2080914f43f946dcddb5f45724bb242d46976e50f262937383dffa9fd400",
+        "bytes": 608,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 34.0,
+        "note_count": 48,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "viola"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 41
+              }
+            ],
+            "note_on": 24,
+            "note_off": 24,
+            "matched_notes": 24,
+            "end_tick": 13056,
+            "pitch_range": [
+              62,
+              74
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 24,
+            "note_off": 24,
+            "matched_notes": 24,
+            "end_tick": 13056,
+            "pitch_range": [
+              50,
+              62
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "ac7812fcd78268ab3d777e982dcb86d1da8f6d12d1fc87609181c96fc07b1095",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-02/bwv-1087-02.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Photocopy of Autograph",
+      "movement": "Canon 2",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — 14 Canons - 2; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1452; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "卡農",
+      "work_key": "BachJS:BWV 1087",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "弦樂二重奏（來源標示）"
+    },
+    {
+      "composer": "BachJS",
+      "title": "14 Canons - 3",
+      "catalogue": "BWV 1087",
+      "collection": "",
+      "instrumentation_source": "for Violin and Viola",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1453",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-03/bwv-1087-03.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&searchingfor=1087",
+      "relative_path": "originals/BachJS-1453-bwv-1087-03.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "抽樣核對來源 .ly 兩個 Staff 與各聲部前八音：小提琴 D4 E4 F#4 G4 B4 A4 G4 D5；中提琴 G4 F#4 E4 D4 B3 C4 D4 G3。未完整逐音校勘。",
+      "part_separation_verified": "抽樣確認：track 1/channel 2 小提琴、track 2/channel 3 中提琴；起音 offset 分別 5、1 四分音符，與 .ly 休止一致。",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "1c2a56e79932ed21f8b06926696125ed17745ba7da48f9b66765460dfdcc566c",
+        "bytes": 572,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 26.0,
+        "note_count": 44,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 20,
+            "note_off": 20,
+            "matched_notes": 20,
+            "end_tick": 9984,
+            "pitch_range": [
+              62,
+              74
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "",
+              "viola"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 41
+              }
+            ],
+            "note_on": 24,
+            "note_off": 24,
+            "matched_notes": 24,
+            "end_tick": 9984,
+            "pitch_range": [
+              55,
+              67
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "6055d7124df9fc89df6ee20ad833ffcbbaec2b4e9833ef04a6765953ffd22f54",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-03/bwv-1087-03.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Photocopy of Autograph",
+      "movement": "Canon 3",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — 14 Canons - 3; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1453; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "卡農",
+      "work_key": "BachJS:BWV 1087",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "弦樂二重奏（來源標示）"
+    },
+    {
+      "composer": "BachJS",
+      "title": "14 Canons - 4",
+      "catalogue": "BWV 1087",
+      "collection": "",
+      "instrumentation_source": "for Violin and Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1454",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-04/bwv-1087-04.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&searchingfor=1087",
+      "relative_path": "originals/BachJS-1454-bwv-1087-04.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "e33559f1083b80764417e2dfc543b61f0878ff4868f22b7a0de5cd0a20d40828",
+        "bytes": 500,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 22.0,
+        "note_count": 36,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 16,
+            "note_off": 16,
+            "matched_notes": 16,
+            "end_tick": 8448,
+            "pitch_range": [
+              55,
+              67
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 20,
+            "note_off": 20,
+            "matched_notes": 20,
+            "end_tick": 8448,
+            "pitch_range": [
+              50,
+              62
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "b2569689036c74dca7138dd3fffbb0f1aa8db4711be7be3bdf1dc95589273677",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-04/bwv-1087-04.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Photocopy of Autograph",
+      "movement": "Canon 4",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — 14 Canons - 4; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1454; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "卡農",
+      "work_key": "BachJS:BWV 1087",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "弦樂二重奏（來源標示）"
+    },
+    {
+      "composer": "BachJS",
+      "title": "14 Canons - 5",
+      "catalogue": "BWV 1087",
+      "collection": "",
+      "instrumentation_source": "for Violins, Viola and Cello",
+      "license": "Creative Commons Attribution-ShareAlike 3.0",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1434",
+      "midi_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-05/bwv-1087-05.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&searchingfor=1087",
+      "relative_path": "originals/BachJS-1434-bwv-1087-05.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "須署名及提供授權連結；ShareAlike 檔案的改作須同授權；產品封裝前逐檔履行條件",
+      "validation": {
+        "sha256": "fede01ab1a2d0d0e99dad5aac8b945f36bfc0b42eb646cf7975a87c6694e9b97",
+        "bytes": 1852,
+        "format": 1,
+        "track_count": 5,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 26.0,
+        "note_count": 193,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 80,
+            "note_off": 80,
+            "matched_notes": 80,
+            "end_tick": 9984,
+            "pitch_range": [
+              62,
+              74
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "",
+              "violin"
+            ],
+            "channels": [
+              3
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 3,
+                "gm_program_zero_based": 40
+              }
+            ],
+            "note_on": 69,
+            "note_off": 69,
+            "matched_notes": 69,
+            "end_tick": 9984,
+            "pitch_range": [
+              67,
+              79
+            ]
+          },
+          {
+            "index": 3,
+            "names": [
+              "",
+              "viola"
+            ],
+            "channels": [
+              4
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 4,
+                "gm_program_zero_based": 41
+              }
+            ],
+            "note_on": 24,
+            "note_off": 24,
+            "matched_notes": 24,
+            "end_tick": 9984,
+            "pitch_range": [
+              55,
+              67
+            ]
+          },
+          {
+            "index": 4,
+            "names": [
+              "",
+              "cello"
+            ],
+            "channels": [
+              5
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 5,
+                "gm_program_zero_based": 42
+              }
+            ],
+            "note_on": 20,
+            "note_off": 20,
+            "matched_notes": 20,
+            "end_tick": 9984,
+            "pitch_range": [
+              50,
+              62
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 1000000,
+            "bpm": 60.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "2b30a43be243a407341ae1cfda6295bd3b2f0f34f6bf6d8a387db25c35446c4f",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/BachJS/BWV1087/bwv-1087-05/bwv-1087-05.ly",
+      "duplicate_new": null,
+      "composer_name": "J. S. Bach",
+      "midi_editor_or_typesetter": "Hajo Dezelski",
+      "source_edition": "Photocopy of Autograph",
+      "movement": "Canon 5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "J. S. Bach — 14 Canons - 5; MIDI/typesetting: Hajo Dezelski; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1434; Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/; 原始檔未修改。",
+      "musical_unit_type": "卡農",
+      "work_key": "BachJS:BWV 1087",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "弦樂四重奏（來源標示）"
+    },
+    {
+      "composer": "HaydnFJ",
+      "title": "Sonate I, I - Allegro con brio",
+      "catalogue": "Hob. XVI:27",
+      "collection": "",
+      "instrumentation_source": "for Harpsichord, Piano",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=185",
+      "midi_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-i-allegro-con-brio/hob-xvi-27-i-allegro-con-brio.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=HaydnFJ&Instrument=Piano",
+      "relative_path": "originals/HaydnFJ-185-hob-xvi-27-i-allegro-con-brio.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "2f1eb6005ff4d15b39791df25612c574b02c9dd40865781c8919cd946f3e1e24",
+        "bytes": 12553,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 142.75,
+        "note_count": 1475,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "up:One",
+              "harpsichord"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 646,
+            "note_off": 646,
+            "matched_notes": 646,
+            "end_tick": 109632,
+            "pitch_range": [
+              55,
+              86
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "down:",
+              "harpsichord"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 829,
+            "note_off": 829,
+            "matched_notes": 829,
+            "end_tick": 109632,
+            "pitch_range": [
+              35,
+              72
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 500000,
+            "bpm": 120.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "53c75916907c14b302c0dc9174a6ffcf3b9bf7bd7444c389ce37c7a2ff2c89dc",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-i-allegro-con-brio/hob-xvi-27-i-allegro-con-brio.ly",
+      "duplicate_new": null,
+      "composer_name": "F. J. Haydn",
+      "midi_editor_or_typesetter": "Bas Wassink",
+      "source_edition": "C. F. Peters, 1880s",
+      "movement": "Allegro con brio",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "F. J. Haydn — Sonate I, I - Allegro con brio; MIDI/typesetting: Bas Wassink; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=185; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "HaydnFJ:Hob. XVI:27",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "鍵盤（鋼琴／大鍵琴）"
+    },
+    {
+      "composer": "HaydnFJ",
+      "title": "Sonate I, II - Menuetto",
+      "catalogue": "Hob. XVI:27",
+      "collection": "",
+      "instrumentation_source": "for Harpsichord, Piano",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=186",
+      "midi_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-ii-menuet-trio/hob-xvi-27-ii-menuet-trio.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=HaydnFJ&Instrument=Piano",
+      "relative_path": "originals/HaydnFJ-186-hob-xvi-27-ii-menuet-trio.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "37b97075c873529760c96539f9894ec6eb99cc1065d76344f7b1fc397d6b63d4",
+        "bytes": 5953,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 129.13,
+        "note_count": 648,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "up:",
+              "harpsichord"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 383,
+            "note_off": 383,
+            "matched_notes": 383,
+            "end_tick": 75648,
+            "pitch_range": [
+              59,
+              86
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "down:",
+              "harpsichord"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 265,
+            "note_off": 265,
+            "matched_notes": 265,
+            "end_tick": 76032,
+            "pitch_range": [
+              38,
+              72
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 652173,
+            "bpm": 92.0001
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "9de8ccff8df00e87f72c1e09da400a3888b0c8ad0553a1db876d2babf67114e3",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-ii-menuet-trio/hob-xvi-27-ii-menuet-trio.ly",
+      "duplicate_new": null,
+      "composer_name": "F. J. Haydn",
+      "midi_editor_or_typesetter": "Bas Wassink",
+      "source_edition": "C. F. Peters, 1880s",
+      "movement": "Menuetto",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "F. J. Haydn — Sonate I, II - Menuetto; MIDI/typesetting: Bas Wassink; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=186; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "HaydnFJ:Hob. XVI:27",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "鍵盤（鋼琴／大鍵琴）"
+    },
+    {
+      "composer": "HaydnFJ",
+      "title": "Sonate I, III - Presto",
+      "catalogue": "Hob. XVI:27",
+      "collection": "",
+      "instrumentation_source": "for Harpsichord, Piano",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=187",
+      "midi_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-iii-presto/hob-xvi-27-iii-presto.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=HaydnFJ&Instrument=Piano",
+      "relative_path": "originals/HaydnFJ-187-hob-xvi-27-iii-presto.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "b3f34ef3d12dac32d9fa549680b2f6625641f744fc2559945907fdd7935caeac",
+        "bytes": 10607,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 151.75,
+        "note_count": 1211,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "up:",
+              "harpsichord"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 749,
+            "note_off": 749,
+            "matched_notes": 749,
+            "end_tick": 116544,
+            "pitch_range": [
+              54,
+              86
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "down:",
+              "harpsichord"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 462,
+            "note_off": 462,
+            "matched_notes": 462,
+            "end_tick": 116544,
+            "pitch_range": [
+              31,
+              74
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 500000,
+            "bpm": 120.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 2,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "cb16403ab7a7e1920931ecce189fef1653358cb61a562c7a3a83632845846b94",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-iii-presto/hob-xvi-27-iii-presto.ly",
+      "duplicate_new": null,
+      "composer_name": "F. J. Haydn",
+      "midi_editor_or_typesetter": "Bas Wassink",
+      "source_edition": "C. F. Peters, 1880s",
+      "movement": "Presto",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "F. J. Haydn — Sonate I, III - Presto; MIDI/typesetting: Bas Wassink; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=187; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "樂章",
+      "work_key": "HaydnFJ:Hob. XVI:27",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "鍵盤（鋼琴／大鍵琴）"
+    },
+    {
+      "composer": "MozartWA",
+      "title": "Fugue fragment Anh. 41 (375g)",
+      "catalogue": "Anh. 41 (375g)",
+      "collection": "",
+      "instrumentation_source": "for Piano",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=447",
+      "midi_url": "https://www.mutopiaproject.org/ftp/MozartWA/Anh41/k375g/k375g.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=MozartWA&Instrument=Piano",
+      "relative_path": "originals/MozartWA-447-k375g.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "55167307adf4b30490c9bb2fcce44ff17503187120a61111dedb8b70a03cd397",
+        "bytes": 3136,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 57.273,
+        "note_count": 339,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "up:one"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [],
+            "note_on": 209,
+            "note_off": 209,
+            "matched_notes": 209,
+            "end_tick": 40320,
+            "pitch_range": [
+              57,
+              83
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "down:three"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [],
+            "note_on": 130,
+            "note_off": 130,
+            "matched_notes": 130,
+            "end_tick": 40320,
+            "pitch_range": [
+              38,
+              69
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 545454,
+            "bpm": 110.0001
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "df6ec1fa9c98e4ca8f3d17cc4421d2a66505732b1ba6a738f5555a3a04a34018",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "duplicate_new": null,
+      "composer_name": "W. A. Mozart",
+      "midi_editor_or_typesetter": "Maurizio Tomasi",
+      "source_edition": "Autograph",
+      "movement": "Fugue fragment Anh. 41 (375g)",
+      "content_note": "來源明示片段，非完整作品。",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "W. A. Mozart — Fugue fragment Anh. 41 (375g); MIDI/typesetting: Maurizio Tomasi; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=447; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "片段",
+      "work_key": "MozartWA:Anh. 41 (375g)",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "鍵盤（鋼琴／大鍵琴）"
+    },
+    {
+      "composer": "MozartWA",
+      "title": "Sonata in C major (fragment)",
+      "catalogue": "K6 deest",
+      "collection": "",
+      "instrumentation_source": "for Piano",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=241",
+      "midi_url": "https://www.mutopiaproject.org/ftp/MozartWA/K6deest/k6deest/k6deest.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=MozartWA&Instrument=Piano",
+      "relative_path": "originals/MozartWA-241-k6deest.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "542717fb2462828bacb989bac06defdc2cc4684b143fd847798db4c2b3722d89",
+        "bytes": 3420,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 37.5,
+        "note_count": 382,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 0,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "up:rightHand",
+              "acoustic grand"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 0
+              },
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 0
+              }
+            ],
+            "note_on": 186,
+            "note_off": 186,
+            "matched_notes": 186,
+            "end_tick": 28800,
+            "pitch_range": [
+              59,
+              86
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "down:leftHand",
+              "acoustic grand"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 0
+              },
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 0
+              }
+            ],
+            "note_on": 196,
+            "note_off": 196,
+            "matched_notes": 196,
+            "end_tick": 28800,
+            "pitch_range": [
+              43,
+              67
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 500000,
+            "bpm": 120.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 3,
+            "denominator": 4
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "df930e76e25c528e597c7a7a393233725cd978e587dc7521c070f1845902e301",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/MozartWA/K6deest/k6deest/k6deest.ly",
+      "duplicate_new": null,
+      "composer_name": "W. A. Mozart",
+      "midi_editor_or_typesetter": "Maurizio Tomasi",
+      "source_edition": "Autograph",
+      "movement": "Sonata in C major (fragment)",
+      "content_note": "來源明示片段，非完整作品。",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "W. A. Mozart — Sonata in C major (fragment); MIDI/typesetting: Maurizio Tomasi; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=241; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "片段",
+      "work_key": "MozartWA:K6 deest",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "鍵盤（鋼琴／大鍵琴）"
+    },
+    {
+      "composer": "HandelGF",
+      "title": "Ouvertüre",
+      "catalogue": null,
+      "collection": "",
+      "instrumentation_source": "for Harpsichord, Piano",
+      "license": "Public Domain",
+      "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=149",
+      "midi_url": "https://www.mutopiaproject.org/ftp/HandelGF/Aylesford/01-overture/01-overture.mid",
+      "listing_url": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=HandelGF&Instrument=Piano",
+      "relative_path": "originals/HandelGF-149-01-overture.mid",
+      "checked_date": "2026-10-23",
+      "origin": "來源直接提供的 LilyPond 產生 MIDI；本批未轉檔",
+      "instrumentation_verified": "未知；來源編制尚未逐音人工核對",
+      "part_separation_verified": "未知；多軌不代表真實樂器分離",
+      "local_use": true,
+      "product_redistribution": true,
+      "noncommercial_only": false,
+      "license_conditions": "Public Domain 標示；保留來源證據",
+      "validation": {
+        "sha256": "af5a13a038863a2c323e11bcb6c42377187c0d4382de1cdf42be19129a328f4b",
+        "bytes": 5389,
+        "format": 1,
+        "track_count": 3,
+        "ticks_per_quarter": 384,
+        "duration_seconds": 75.0,
+        "note_count": 617,
+        "tracks": [
+          {
+            "index": 0,
+            "names": [
+              "control track"
+            ],
+            "channels": [],
+            "program_changes": [],
+            "note_on": 0,
+            "note_off": 0,
+            "matched_notes": 0,
+            "end_tick": 15360,
+            "pitch_range": null
+          },
+          {
+            "index": 1,
+            "names": [
+              "up:One",
+              "harpsichord"
+            ],
+            "channels": [
+              1
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 1,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 330,
+            "note_off": 330,
+            "matched_notes": 330,
+            "end_tick": 49920,
+            "pitch_range": [
+              58,
+              82
+            ]
+          },
+          {
+            "index": 2,
+            "names": [
+              "down:One",
+              "harpsichord"
+            ],
+            "channels": [
+              2
+            ],
+            "program_changes": [
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              },
+              {
+                "tick": 0,
+                "channel": 2,
+                "gm_program_zero_based": 6
+              }
+            ],
+            "note_on": 287,
+            "note_off": 287,
+            "matched_notes": 287,
+            "end_tick": 49920,
+            "pitch_range": [
+              38,
+              74
+            ]
+          }
+        ],
+        "tempo_events": [
+          {
+            "tick": 0,
+            "microseconds_per_quarter": 576923,
+            "bpm": 104.0
+          }
+        ],
+        "time_signature_events": [
+          {
+            "tick": 0,
+            "numerator": 4,
+            "denominator": 4
+          },
+          {
+            "tick": 15360,
+            "numerator": 6,
+            "denominator": 8
+          }
+        ],
+        "implicit_default_tempo": false,
+        "note_fingerprint": "edba2572203e8856d795700131feef05e62ca0f2148d177cbc4ffb791f1ed0f7",
+        "issues": [],
+        "valid": true
+      },
+      "duplicate_existing": [],
+      "lilypond_source_url": "https://www.mutopiaproject.org/ftp/HandelGF/Aylesford/01-overture/01-overture.ly",
+      "duplicate_new": null,
+      "composer_name": "G. F. Handel",
+      "midi_editor_or_typesetter": "Bas Wassink",
+      "source_edition": "Edition Schott 1930",
+      "movement": "Ouvertüre",
+      "content_note": "Aylesford Pieces 中的 Ouvertüre；來源未提供 HWV 目錄號，未自行猜測。",
+      "license_url": "https://www.mutopiaproject.org/legal.html#publicdomain",
+      "attribution": "G. F. Handel — Ouvertüre; MIDI/typesetting: Bas Wassink; Mutopia: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=149; Public Domain: https://www.mutopiaproject.org/legal.html#publicdomain; 原始檔未修改。",
+      "musical_unit_type": "序曲",
+      "work_key": "HandelGF:Aylesford-Ouverture-unidentified-HWV",
+      "quality_notes": [
+        "未經完整聆聽或逐音校勘；時長依原始 MIDI tempo 計算，速度不代表建議演奏速度。"
+      ],
+      "ensemble_category": "鍵盤（鋼琴／大鍵琴）"
+    }
+  ],
+  "summary": {
+    "files": 40,
+    "work_groups": 13,
+    "work_groups_note": "按目錄號／來源身份合併；含兩個 Mozart 片段、Handel 未知 HWV 的來源作品組，不代表 13 首完整作品。",
+    "musical_units": {
+      "樂章": 32,
+      "卡農": 5,
+      "片段": 2,
+      "序曲": 1
+    },
+    "composers": {
+      "J. S. Bach": 32,
+      "W. A. Mozart": 3,
+      "F. J. Haydn": 4,
+      "G. F. Handel": 1
+    },
+    "ensembles": {
+      "大提琴獨奏": 3,
+      "弦樂四重奏（來源標示）": 3,
+      "小提琴獨奏": 24,
+      "弦樂二重奏（來源標示）": 4,
+      "鍵盤（鋼琴／大鍵琴）": 6
+    },
+    "licenses": {
+      "Creative Commons Attribution-ShareAlike 3.0": 32,
+      "Public Domain": 7,
+      "Creative Commons Attribution 4.0": 1
+    },
+    "existing_project_midis": 27,
+    "existing_test_data_midis": 4,
+    "existing_build_fixture_midis": 23,
+    "duplicates_existing": 0,
+    "duplicates_new": 0,
+    "all_valid": true
+  },
+  "fingerprint_method": "音高、起音與時值的多重集合，依四分音符正規化；忽略通道、分軌、速度及力度。只辨識完全一致音符集合，非模糊同曲辨識；不同演奏／改編不自動刪。",
+  "inventory_scope": "專案所有 .mid/.midi（含 build 夾），排除 node_modules、.venv、.git 與本批資料；未掃使用者歷史或外部個人目錄。"
+}

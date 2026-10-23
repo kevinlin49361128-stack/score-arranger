@@ -1,0 +1,2632 @@
+[
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/omr/k525MIDIMvt1.mid",
+    "sha256": "166c1332be57619783f9d3ee023028064cf8335ec9fb9c2bfde173b0d033cff5",
+    "bytes": 53802,
+    "format": 1,
+    "track_count": 6,
+    "ticks_per_quarter": 256,
+    "duration_seconds": 326.265,
+    "note_count": 6398,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Serenade No13 \"Eine Kleine Nachtmusik\" K525 i G major"
+        ],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 195585,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Viola"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 1432,
+        "note_off": 1432,
+        "matched_notes": 1432,
+        "end_tick": 196302,
+        "pitch_range": [
+          55,
+          88
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Viola"
+        ],
+        "channels": [
+          2
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 2,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 1769,
+        "note_off": 1769,
+        "matched_notes": 1769,
+        "end_tick": 196302,
+        "pitch_range": [
+          55,
+          86
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "Viola"
+        ],
+        "channels": [
+          3
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 3,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 1393,
+        "note_off": 1393,
+        "matched_notes": 1393,
+        "end_tick": 196302,
+        "pitch_range": [
+          50,
+          74
+        ]
+      },
+      {
+        "index": 4,
+        "names": [
+          "Violoncello"
+        ],
+        "channels": [
+          4
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 4,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 902,
+        "note_off": 902,
+        "matched_notes": 902,
+        "end_tick": 196302,
+        "pitch_range": [
+          43,
+          64
+        ]
+      },
+      {
+        "index": 5,
+        "names": [
+          "Contrabass"
+        ],
+        "channels": [
+          5
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 5,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 902,
+        "note_off": 902,
+        "matched_notes": 902,
+        "end_tick": 196302,
+        "pitch_range": [
+          31,
+          52
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 600000,
+        "bpm": 100.0
+      },
+      {
+        "tick": 4096,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 9472,
+        "microseconds_per_quarter": 425532,
+        "bpm": 141.0
+      },
+      {
+        "tick": 9728,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 9984,
+        "microseconds_per_quarter": 444444,
+        "bpm": 135.0001
+      },
+      {
+        "tick": 10240,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 11264,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 13568,
+        "microseconds_per_quarter": 422534,
+        "bpm": 142.0004
+      },
+      {
+        "tick": 13824,
+        "microseconds_per_quarter": 428571,
+        "bpm": 140.0001
+      },
+      {
+        "tick": 14080,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 14336,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 15360,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 26624,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 26880,
+        "microseconds_per_quarter": 437956,
+        "bpm": 137.0001
+      },
+      {
+        "tick": 27136,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 27392,
+        "microseconds_per_quarter": 444444,
+        "bpm": 135.0001
+      },
+      {
+        "tick": 27648,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 53248,
+        "microseconds_per_quarter": 422534,
+        "bpm": 142.0004
+      },
+      {
+        "tick": 53504,
+        "microseconds_per_quarter": 431655,
+        "bpm": 138.9999
+      },
+      {
+        "tick": 53760,
+        "microseconds_per_quarter": 437956,
+        "bpm": 137.0001
+      },
+      {
+        "tick": 54016,
+        "microseconds_per_quarter": 447761,
+        "bpm": 134.0001
+      },
+      {
+        "tick": 54272,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 55296,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 56320,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 60416,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 65792,
+        "microseconds_per_quarter": 425532,
+        "bpm": 141.0
+      },
+      {
+        "tick": 66048,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 66304,
+        "microseconds_per_quarter": 444444,
+        "bpm": 135.0001
+      },
+      {
+        "tick": 66560,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 67584,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 69888,
+        "microseconds_per_quarter": 422534,
+        "bpm": 142.0004
+      },
+      {
+        "tick": 70144,
+        "microseconds_per_quarter": 428571,
+        "bpm": 140.0001
+      },
+      {
+        "tick": 70400,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 70656,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 71680,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 82944,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 83200,
+        "microseconds_per_quarter": 437956,
+        "bpm": 137.0001
+      },
+      {
+        "tick": 83456,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 83712,
+        "microseconds_per_quarter": 444444,
+        "bpm": 135.0001
+      },
+      {
+        "tick": 83968,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 109568,
+        "microseconds_per_quarter": 422534,
+        "bpm": 142.0004
+      },
+      {
+        "tick": 109824,
+        "microseconds_per_quarter": 431655,
+        "bpm": 138.9999
+      },
+      {
+        "tick": 110080,
+        "microseconds_per_quarter": 437956,
+        "bpm": 137.0001
+      },
+      {
+        "tick": 110336,
+        "microseconds_per_quarter": 447761,
+        "bpm": 134.0001
+      },
+      {
+        "tick": 110592,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 111616,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 112640,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 116736,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 124928,
+        "microseconds_per_quarter": 428571,
+        "bpm": 140.0001
+      },
+      {
+        "tick": 126976,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 129024,
+        "microseconds_per_quarter": 428571,
+        "bpm": 140.0001
+      },
+      {
+        "tick": 129280,
+        "microseconds_per_quarter": 431655,
+        "bpm": 138.9999
+      },
+      {
+        "tick": 129536,
+        "microseconds_per_quarter": 431655,
+        "bpm": 138.9999
+      },
+      {
+        "tick": 129792,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 132352,
+        "microseconds_per_quarter": 437956,
+        "bpm": 137.0001
+      },
+      {
+        "tick": 132608,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 132864,
+        "microseconds_per_quarter": 444444,
+        "bpm": 135.0001
+      },
+      {
+        "tick": 133120,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 137216,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 142592,
+        "microseconds_per_quarter": 425532,
+        "bpm": 141.0
+      },
+      {
+        "tick": 142848,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 143104,
+        "microseconds_per_quarter": 444444,
+        "bpm": 135.0001
+      },
+      {
+        "tick": 143360,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 144384,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 146432,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 148480,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 157696,
+        "microseconds_per_quarter": 428571,
+        "bpm": 140.0001
+      },
+      {
+        "tick": 158720,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 184320,
+        "microseconds_per_quarter": 422534,
+        "bpm": 142.0004
+      },
+      {
+        "tick": 184576,
+        "microseconds_per_quarter": 431655,
+        "bpm": 138.9999
+      },
+      {
+        "tick": 184832,
+        "microseconds_per_quarter": 437956,
+        "bpm": 137.0001
+      },
+      {
+        "tick": 185088,
+        "microseconds_per_quarter": 447761,
+        "bpm": 134.0001
+      },
+      {
+        "tick": 185344,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 189440,
+        "microseconds_per_quarter": 454543,
+        "bpm": 132.0007
+      },
+      {
+        "tick": 189696,
+        "microseconds_per_quarter": 461537,
+        "bpm": 130.0004
+      },
+      {
+        "tick": 189952,
+        "microseconds_per_quarter": 465116,
+        "bpm": 129.0001
+      },
+      {
+        "tick": 190208,
+        "microseconds_per_quarter": 472441,
+        "bpm": 127.0
+      },
+      {
+        "tick": 190464,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 194560,
+        "microseconds_per_quarter": 434783,
+        "bpm": 137.9999
+      },
+      {
+        "tick": 194816,
+        "microseconds_per_quarter": 441175,
+        "bpm": 136.0005
+      },
+      {
+        "tick": 195072,
+        "microseconds_per_quarter": 451127,
+        "bpm": 133.0002
+      },
+      {
+        "tick": 195328,
+        "microseconds_per_quarter": 458015,
+        "bpm": 131.0001
+      },
+      {
+        "tick": 195584,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "25dd0358fd1b6a005e79bab3f9485a3f8df890eb431b756d4e205fc9db79025f",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/omr/k525short.mid",
+    "sha256": "c5b7b54e23c14ae7b9d41a2a6468b47065c737313d14af0ae7868f75a0a06745",
+    "bytes": 2575,
+    "format": 1,
+    "track_count": 6,
+    "ticks_per_quarter": 1024,
+    "duration_seconds": 16.366,
+    "note_count": 211,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 32770,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "String Ensemble 1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 45,
+        "note_off": 45,
+        "matched_notes": 45,
+        "end_tick": 32770,
+        "pitch_range": [
+          62,
+          86
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "String Ensemble 1"
+        ],
+        "channels": [
+          2
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 2,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 68,
+        "note_off": 68,
+        "matched_notes": 68,
+        "end_tick": 32770,
+        "pitch_range": [
+          59,
+          86
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "String Ensemble 1"
+        ],
+        "channels": [
+          3
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 3,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 34,
+        "note_off": 34,
+        "matched_notes": 34,
+        "end_tick": 32770,
+        "pitch_range": [
+          57,
+          74
+        ]
+      },
+      {
+        "index": 4,
+        "names": [
+          "String Ensemble 1"
+        ],
+        "channels": [
+          4
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 4,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 32,
+        "note_off": 32,
+        "matched_notes": 32,
+        "end_tick": 32770,
+        "pitch_range": [
+          48,
+          62
+        ]
+      },
+      {
+        "index": 5,
+        "names": [
+          "String Ensemble 1"
+        ],
+        "channels": [
+          5
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 5,
+            "gm_program_zero_based": 48
+          }
+        ],
+        "note_on": 32,
+        "note_off": 32,
+        "matched_notes": 32,
+        "end_tick": 32770,
+        "pitch_range": [
+          36,
+          50
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 499999,
+        "bpm": 120.0002
+      },
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 600001,
+        "bpm": 99.9998
+      },
+      {
+        "tick": 16384,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      },
+      {
+        "tick": 20480,
+        "microseconds_per_quarter": 441178,
+        "bpm": 135.9995
+      },
+      {
+        "tick": 24576,
+        "microseconds_per_quarter": 416667,
+        "bpm": 143.9999
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "ec511984edfe114fd07a4ae8b6bebea1e87bc9fa400b1de13bb8728b7af3162a",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test17.mid",
+    "sha256": "d476d0ea1c3f24e171dbd091a1833667baf6f109359b578ce92023e11fdeaba8",
+    "bytes": 769,
+    "format": 1,
+    "track_count": 4,
+    "ticks_per_quarter": 1024,
+    "duration_seconds": 6.001,
+    "note_count": 53,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 12289,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "[Staff 1]"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 14,
+        "note_off": 14,
+        "matched_notes": 14,
+        "end_tick": 12289,
+        "pitch_range": [
+          65,
+          74
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Piano"
+        ],
+        "channels": [
+          2
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 2,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 25,
+        "note_off": 25,
+        "matched_notes": 25,
+        "end_tick": 12289,
+        "pitch_range": [
+          57,
+          73
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "Piano"
+        ],
+        "channels": [
+          3
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 3,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 14,
+        "note_off": 14,
+        "matched_notes": 14,
+        "end_tick": 12289,
+        "pitch_range": [
+          37,
+          59
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 499999,
+        "bpm": 120.0002
+      },
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500003,
+        "bpm": 119.9993
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 3,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "de2bc11a82e3ef5d807862aaeac95b1c8a24336108854d935325117e4f6e797b",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test03.mid",
+    "sha256": "1979fbbc7d3d3ce6db16ef506045aeb6f1ee39a5148d3b009b38bb17c0b99b6a",
+    "bytes": 12349,
+    "format": 1,
+    "track_count": 4,
+    "ticks_per_quarter": 1024,
+    "duration_seconds": 386.001,
+    "note_count": 1391,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 395265,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Soprano"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 64
+          }
+        ],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 395265,
+        "pitch_range": null
+      },
+      {
+        "index": 2,
+        "names": [
+          "Piano (hi)"
+        ],
+        "channels": [
+          5
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 5,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 564,
+        "note_off": 564,
+        "matched_notes": 564,
+        "end_tick": 395265,
+        "pitch_range": [
+          60,
+          97
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "Piano (lo)"
+        ],
+        "channels": [
+          6
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 6,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 827,
+        "note_off": 827,
+        "matched_notes": 827,
+        "end_tick": 395265,
+        "pitch_range": [
+          29,
+          68
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 416666,
+        "bpm": 144.0002
+      },
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 1000000,
+        "bpm": 60.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      },
+      {
+        "tick": 4096,
+        "numerator": 3,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "014420b28dac09bc0e843a3498c611d47252a1e8c74630666277846c029f7485",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test02.mid",
+    "sha256": "1ba84019d3e1f9ed53433fdcc00256bcdd197a8ed7846d07931ba50e6ce87f46",
+    "bytes": 1766,
+    "format": 1,
+    "track_count": 5,
+    "ticks_per_quarter": 1024,
+    "duration_seconds": 18.5,
+    "note_count": 163,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 37888,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Instrument 1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 36,
+        "note_off": 36,
+        "matched_notes": 36,
+        "end_tick": 37888,
+        "pitch_range": [
+          64,
+          76
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Instrument 2"
+        ],
+        "channels": [
+          2
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 2,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 42,
+        "note_off": 42,
+        "matched_notes": 42,
+        "end_tick": 37888,
+        "pitch_range": [
+          54,
+          69
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "Instrument 3"
+        ],
+        "channels": [
+          3
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 3,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 44,
+        "note_off": 44,
+        "matched_notes": 44,
+        "end_tick": 37888,
+        "pitch_range": [
+          53,
+          64
+        ]
+      },
+      {
+        "index": 4,
+        "names": [
+          "Instrument 4"
+        ],
+        "channels": [
+          4
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 4,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 41,
+        "note_off": 41,
+        "matched_notes": 41,
+        "end_tick": 37888,
+        "pitch_range": [
+          42,
+          62
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 499999,
+        "bpm": 120.0002
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 1,
+        "denominator": 4
+      },
+      {
+        "tick": 1024,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "08fa4d025baa795b53a583545f41d49f771f2bfea4e58115ae5565ba3d85508d",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test16.mid",
+    "sha256": "21af06c081d71069f5f96a73b4b6f37feddf69c1b8b1ab302570fc004f821479",
+    "bytes": 104,
+    "format": 1,
+    "track_count": 1,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 0.738,
+    "note_count": 3,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Piano\u0000"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 3,
+        "note_off": 3,
+        "matched_notes": 3,
+        "end_tick": 708,
+        "pitch_range": [
+          67,
+          69
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 3,
+        "denominator": 8
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "a606309c7279764fc0e40182a230e9f79277c8e272bae900fae848f3d9e1eb7d",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test14.mid",
+    "sha256": "0354c9171ad2ef8c0176b36352500f81d8de2608e5046ce087f3656e9efad213",
+    "bytes": 322,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 256,
+    "duration_seconds": 6.602,
+    "note_count": 17,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Tristan and Isolda"
+        ],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 641,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Piano"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 17,
+        "note_off": 17,
+        "matched_notes": 17,
+        "end_tick": 2817,
+        "pitch_range": [
+          52,
+          71
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 600000,
+        "bpm": 100.0
+      },
+      {
+        "tick": 640,
+        "microseconds_per_quarter": 600000,
+        "bpm": 100.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 6,
+        "denominator": 8
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "40b1ba8c16d7336e2f91347864f4ec90179e72fcfe0918e81de845a5af763db4",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test15.mid",
+    "sha256": "c5da87aa8cc13f2e0369deb18015f08340392def63912f8ab6b5ddec31ec77e9",
+    "bytes": 164,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 1024,
+    "duration_seconds": 0.5,
+    "note_count": 5,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 1024,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "a"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 5,
+        "note_off": 5,
+        "matched_notes": 5,
+        "end_tick": 1024,
+        "pitch_range": [
+          71,
+          71
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 499999,
+        "bpm": 120.0002
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 1,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "f8e02d3f721e3694004f8927e7ad73a01c325c937752b769d75bb6a886b1458e",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test01.mid",
+    "sha256": "e2c57f1c29bc4c32dadecd1ebc20442bd27416987abb9825ad247e027507da6f",
+    "bytes": 355,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 960,
+    "duration_seconds": 3.969,
+    "note_count": 18,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "ath2010.07.16.07.56.04"
+        ],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 0,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "a"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 18,
+        "note_off": 18,
+        "matched_notes": 18,
+        "end_tick": 7620,
+        "pitch_range": [
+          60,
+          60
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "878578001daaa7aea0ea3b73cc3ded25f98fa8d9d4be83b2f8a377678c1fca0d",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test05.mid",
+    "sha256": "bfedc6bf34906cb813d2c757cf8f866b48fa82d18a12acbb1ac6929a6923f3af",
+    "bytes": 145,
+    "format": 1,
+    "track_count": 1,
+    "ticks_per_quarter": 1024,
+    "duration_seconds": 7.242,
+    "note_count": 13,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          ""
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 13,
+        "note_off": 13,
+        "matched_notes": 13,
+        "end_tick": 14832,
+        "pitch_range": [
+          36,
+          92
+        ]
+      }
+    ],
+    "tempo_events": [],
+    "time_signature_events": [],
+    "implicit_default_tempo": true,
+    "note_fingerprint": "eddd43ddf46fc4745b2f0ab0eca39c6b6d48693ba36b1e5a7c30ce11ac58427f",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test11.mid",
+    "sha256": "3a0118bf2e40552e37b9f93637839c7b5dfa26d6fe5b08e52abaeec9671207a6",
+    "bytes": 606,
+    "format": 1,
+    "track_count": 4,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 10.59,
+    "note_count": 48,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 5760,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Inst 1",
+          "Inst 1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 16,
+        "note_off": 16,
+        "matched_notes": 16,
+        "end_tick": 7320,
+        "pitch_range": [
+          53,
+          53
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Inst 1",
+          "Inst 2"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 16,
+        "note_off": 16,
+        "matched_notes": 16,
+        "end_tick": 7440,
+        "pitch_range": [
+          53,
+          53
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "Inst 1",
+          "Inst 3"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 16,
+        "note_off": 16,
+        "matched_notes": 16,
+        "end_tick": 7556,
+        "pitch_range": [
+          53,
+          53
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      },
+      {
+        "tick": 1920,
+        "microseconds_per_quarter": 545454,
+        "bpm": 110.0001
+      },
+      {
+        "tick": 3840,
+        "microseconds_per_quarter": 666666,
+        "bpm": 90.0001
+      },
+      {
+        "tick": 5760,
+        "microseconds_per_quarter": 1000000,
+        "bpm": 60.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "4bb97022e5dd882174987ec01a303d9981b35b11130c19c57ef0ef99245ad990",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test10.mid",
+    "sha256": "e5340d185b76d9ef4e6c0625975f3e393f06dc0ee437a29598bf1374b3cceb28",
+    "bytes": 240,
+    "format": 0,
+    "track_count": 1,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 10.098,
+    "note_count": 16,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Inst 1",
+          "Inst 1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 16,
+        "note_off": 16,
+        "matched_notes": 16,
+        "end_tick": 7320,
+        "pitch_range": [
+          53,
+          53
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      },
+      {
+        "tick": 1920,
+        "microseconds_per_quarter": 545454,
+        "bpm": 110.0001
+      },
+      {
+        "tick": 3840,
+        "microseconds_per_quarter": 666666,
+        "bpm": 90.0001
+      },
+      {
+        "tick": 5760,
+        "microseconds_per_quarter": 1000000,
+        "bpm": 60.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "914043583e41a905dd178a3761b70d483cad3506788b5264870ea3f7b60cc7f9",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test04.mid",
+    "sha256": "ca133564cac25f191de25ddde47e2304a57807b8761ba145609761028e744473",
+    "error": "trailing bytes"
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test12.mid",
+    "sha256": "3d60ab506405c72684854236234cff886b84cc57714172e4ca3c80877a8b58d7",
+    "bytes": 331,
+    "format": 1,
+    "track_count": 5,
+    "ticks_per_quarter": 256,
+    "duration_seconds": 4.802,
+    "note_count": 12,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 1,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "SOPRANO"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 52
+          }
+        ],
+        "note_on": 3,
+        "note_off": 3,
+        "matched_notes": 3,
+        "end_tick": 2049,
+        "pitch_range": [
+          72,
+          76
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "ALTO"
+        ],
+        "channels": [
+          2
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 2,
+            "gm_program_zero_based": 52
+          }
+        ],
+        "note_on": 3,
+        "note_off": 3,
+        "matched_notes": 3,
+        "end_tick": 2049,
+        "pitch_range": [
+          64,
+          67
+        ]
+      },
+      {
+        "index": 3,
+        "names": [
+          "TENOR"
+        ],
+        "channels": [
+          3
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 3,
+            "gm_program_zero_based": 52
+          }
+        ],
+        "note_on": 3,
+        "note_off": 3,
+        "matched_notes": 3,
+        "end_tick": 2049,
+        "pitch_range": [
+          55,
+          60
+        ]
+      },
+      {
+        "index": 4,
+        "names": [
+          "BASS"
+        ],
+        "channels": [
+          4
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 4,
+            "gm_program_zero_based": 52
+          }
+        ],
+        "note_on": 3,
+        "note_off": 3,
+        "matched_notes": 3,
+        "end_tick": 2049,
+        "pitch_range": [
+          48,
+          60
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 600000,
+        "bpm": 100.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "975c85b8a48f8b385114b7d8e7a6c6da78ffe1045bba4429246f5af9e1d195f5",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test06.mid",
+    "sha256": "d54901c8f49c94cfc57a443cdabeb838729930cf9e225cad5182d8ac196d8bae",
+    "bytes": 1167,
+    "format": 0,
+    "track_count": 1,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 32.026,
+    "note_count": 120,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Miss Galvin's"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 120,
+        "note_off": 120,
+        "matched_notes": 120,
+        "end_tick": 30745,
+        "pitch_range": [
+          62,
+          83
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "b54a652d057dffd726c86241ac318b4c42333dd4785a1c6f5e9f6318c6b392cc",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test07.mid",
+    "sha256": "4e277c41f336ddf70e23e2413949bd7b08526b55e42a4d9357147ce098a189b7",
+    "bytes": 3243,
+    "format": 0,
+    "track_count": 1,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 58.851,
+    "note_count": 318,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Colnel Hornars March. JMP.050"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 318,
+        "note_off": 318,
+        "matched_notes": 318,
+        "end_tick": 84745,
+        "pitch_range": [
+          62,
+          83
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 333333,
+        "bpm": 180.0002
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "7dff185ca619d37a90c384b19ba0f2df955d7c8f6aecab17b060c46150485f29",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test13.mid",
+    "sha256": "b4c02476c716235935979e9fe32c2463ac3e0642a0082e91a0f867790c9feeec",
+    "bytes": 142,
+    "format": 0,
+    "track_count": 1,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 6.002,
+    "note_count": 8,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Inst 1",
+          "Inst 1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 8,
+        "note_off": 8,
+        "matched_notes": 8,
+        "end_tick": 5762,
+        "pitch_range": [
+          60,
+          72
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 1920,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "667ec5ec8f2183fe2eda32c754a9d7700244f35d2c37b05923c841cb3065adce",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test09.mid",
+    "sha256": "622404a45b8c642e1f33281209bb579a344d6c3c0158e75c8b378a388f541178",
+    "bytes": 17753,
+    "format": 1,
+    "track_count": 3,
+    "ticks_per_quarter": 192,
+    "duration_seconds": 135.625,
+    "note_count": 2875,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Prokofiev - Studiul op.2 nr.1 in re minor"
+        ],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 30432,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Right Hand"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 1449,
+        "note_off": 1449,
+        "matched_notes": 1449,
+        "end_tick": 47104,
+        "pitch_range": [
+          33,
+          98
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Left Hand"
+        ],
+        "channels": [
+          2
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 2,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 1426,
+        "note_off": 1426,
+        "matched_notes": 1426,
+        "end_tick": 47104,
+        "pitch_range": [
+          21,
+          89
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 535714,
+        "bpm": 112.0001
+      },
+      {
+        "tick": 17856,
+        "microseconds_per_quarter": 625000,
+        "bpm": 96.0
+      },
+      {
+        "tick": 22368,
+        "microseconds_per_quarter": 535714,
+        "bpm": 112.0001
+      },
+      {
+        "tick": 25920,
+        "microseconds_per_quarter": 625000,
+        "bpm": 96.0
+      },
+      {
+        "tick": 30432,
+        "microseconds_per_quarter": 535714,
+        "bpm": 112.0001
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 6,
+        "denominator": 8
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "8d0c559ea4dcb7150742d166a10ed00e37e3ff064ec499033aed52d33809d471",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test21.mid",
+    "sha256": "db86c647e86f49afbd46ced1a225740f0a25e57c7ab6e4f8042f1dc837226093",
+    "bytes": 10675,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 17.755,
+    "note_count": 34,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 0,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "New Track"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 34,
+        "note_off": 34,
+        "matched_notes": 34,
+        "end_tick": 17045,
+        "pitch_range": [
+          56,
+          66
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "cf195efcbd644bc8c9c08211c63d47ad045ac8851eb77a1cdd592df3dee00277",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test20.mid",
+    "sha256": "81fe08413c352ac4db5544b36a75efbe1d5a50dd03027cd4813088205ab606db",
+    "bytes": 620,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 17.5,
+    "note_count": 34,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Master Track"
+        ],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 0,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "New Track"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 34,
+        "note_off": 34,
+        "matched_notes": 34,
+        "end_tick": 16800,
+        "pitch_range": [
+          56,
+          66
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "cf195efcbd644bc8c9c08211c63d47ad045ac8851eb77a1cdd592df3dee00277",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test08.mid",
+    "sha256": "e5eb00ad5a79c013932c138f6c3bd67debac8134ef92c75ffc17b1ffab9909bc",
+    "bytes": 248,
+    "format": 0,
+    "track_count": 1,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 6.0,
+    "note_count": 17,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Grand Piano",
+          "GM Device  1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 17,
+        "note_off": 17,
+        "matched_notes": 17,
+        "end_tick": 5760,
+        "pitch_range": [
+          60,
+          66
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "79790d71fc798ca744f865d647314dc3f56d9a7e01d548803a502213bfb96480",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test18.mid",
+    "sha256": "8bb316360e3ac9dcf27299a3508c1242fa6eb9524f566471d4d77e257fadf6d0",
+    "bytes": 614,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 17.5,
+    "note_count": 34,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [
+          "Master Track"
+        ],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 0,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "音轨1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 34,
+        "note_off": 34,
+        "matched_notes": 34,
+        "end_tick": 16800,
+        "pitch_range": [
+          59,
+          69
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "d942ccfa5358c81029b05e555435bbdf3068a3f1a953918b63f895cecdacb846",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "engine/build-pyi/dist/score-arranger-engine/_internal/music21/midi/testPrimitive/test19.mid",
+    "sha256": "e0103b6084d0b3bde8afafc8f1fc94728a8b538826179e79fa751920785a2af2",
+    "bytes": 10669,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 480,
+    "duration_seconds": 17.755,
+    "note_count": 34,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 0,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "����1"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [],
+        "note_on": 34,
+        "note_off": 34,
+        "matched_notes": 34,
+        "end_tick": 17045,
+        "pitch_range": [
+          59,
+          69
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "d942ccfa5358c81029b05e555435bbdf3068a3f1a953918b63f895cecdacb846",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "test-data/real-classical-20261023/goldberg-source-page9-omr.mid",
+    "sha256": "1f8ae89dd0057a7af4675f344ff390b6ca8d5ace2de20435f31144c8162d0a10",
+    "bytes": 2498,
+    "format": 1,
+    "track_count": 3,
+    "ticks_per_quarter": 10080,
+    "duration_seconds": 26.0,
+    "note_count": 272,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 10080,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Piano"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          },
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 140,
+        "note_off": 140,
+        "matched_notes": 140,
+        "end_tick": 524160,
+        "pitch_range": [
+          57,
+          83
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Piano"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          },
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 0
+          }
+        ],
+        "note_on": 132,
+        "note_off": 132,
+        "matched_notes": 132,
+        "end_tick": 524160,
+        "pitch_range": [
+          38,
+          82
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 3,
+        "denominator": 8
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "3bce17b8579b1b8d0f25c8bbe9380bdde90a77cb75308edf90c639361f0edf84",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "test-data/real-classical-20261023/violin-mov6.mid",
+    "sha256": "ffa51f77ad4ff32f260fc7b803ede2e76f2f87a2efc3db0e4a150c2307763af1",
+    "bytes": 2773,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 10080,
+    "duration_seconds": 102.667,
+    "note_count": 299,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 10080,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Violin"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 40
+          },
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 40
+          }
+        ],
+        "note_on": 299,
+        "note_off": 299,
+        "matched_notes": 299,
+        "end_tick": 1552320,
+        "pitch_range": [
+          55,
+          85
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 666667,
+        "bpm": 90.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 9,
+        "denominator": 8
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "68c7c0cf13c64f5bbaef8ccac56e43571897a9c717e2be2498388b3eb9ab9d76",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "test-data/real-classical-20261023/violin-first4-omr.mid",
+    "sha256": "d34b1dbfb90505d4f2bb1bf815d244daf01c60602f5ded12d051c08cda780b0a",
+    "bytes": 684,
+    "format": 1,
+    "track_count": 3,
+    "ticks_per_quarter": 10080,
+    "duration_seconds": 8.5,
+    "note_count": 64,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 10080,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Vln."
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 53
+          },
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 53
+          }
+        ],
+        "note_on": 32,
+        "note_off": 32,
+        "matched_notes": 32,
+        "end_tick": 171360,
+        "pitch_range": [
+          59,
+          79
+        ]
+      },
+      {
+        "index": 2,
+        "names": [
+          "Violin"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 53
+          },
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 53
+          }
+        ],
+        "note_on": 32,
+        "note_off": 32,
+        "matched_notes": 32,
+        "end_tick": 90720,
+        "pitch_range": [
+          61,
+          83
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 500000,
+        "bpm": 120.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 2,
+        "denominator": 2
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "7c7d36f2cfaa1979cec13057555f3779ab8d335944d915e65910ea8f0bb2ddd0",
+    "issues": [],
+    "valid": true
+  },
+  {
+    "path": "test-data/real-classical-20261023/violin-mov2.mid",
+    "sha256": "1ced043559a307030e05687081c5bf8ba8aae5940a8f5bd91c9f7475ca28240c",
+    "bytes": 3501,
+    "format": 1,
+    "track_count": 2,
+    "ticks_per_quarter": 10080,
+    "duration_seconds": 97.0,
+    "note_count": 380,
+    "tracks": [
+      {
+        "index": 0,
+        "names": [],
+        "channels": [],
+        "program_changes": [],
+        "note_on": 0,
+        "note_off": 0,
+        "matched_notes": 0,
+        "end_tick": 10080,
+        "pitch_range": null
+      },
+      {
+        "index": 1,
+        "names": [
+          "Violin"
+        ],
+        "channels": [
+          1
+        ],
+        "program_changes": [
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 40
+          },
+          {
+            "tick": 0,
+            "channel": 1,
+            "gm_program_zero_based": 40
+          }
+        ],
+        "note_on": 380,
+        "note_off": 380,
+        "matched_notes": 380,
+        "end_tick": 977760,
+        "pitch_range": [
+          55,
+          86
+        ]
+      }
+    ],
+    "tempo_events": [
+      {
+        "tick": 0,
+        "microseconds_per_quarter": 1000000,
+        "bpm": 60.0
+      }
+    ],
+    "time_signature_events": [
+      {
+        "tick": 0,
+        "numerator": 2,
+        "denominator": 2
+      }
+    ],
+    "implicit_default_tempo": false,
+    "note_fingerprint": "c2ca39cf53a9d7ff01d2750c928b64cc1f18625e6e727e140de3a9c53ec69767",
+    "issues": [],
+    "valid": true
+  }
+]
