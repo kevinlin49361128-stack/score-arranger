@@ -16,6 +16,8 @@ export interface OmrIssue {
   severity?: "warning" | "error";
   part_id?: string | null;
   measures?: string[];
+  related_part_ids?: string[];
+  evidence?: Record<string, unknown>;
 }
 export interface OmrPart {
   id: string;

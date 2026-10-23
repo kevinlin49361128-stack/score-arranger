@@ -99,7 +99,7 @@ export function analyze(
 	if (samples.some((v) => Math.abs(v) >= 0.999))
 		warnings.push("原始錄音接近或已削波，請降低錄音增益");
 	if (rms < 0.0001) warnings.push("區段靜音或電平過低");
-	if (end - start < 1) warnings.push("區段少於一秒，建議錄製較長的穩定長音");
+	if (end - start < 1 - 1 / rate) warnings.push("區段少於一秒，建議錄製較長的穩定長音");
 	const levels: number[] = [];
 	for (
 		let i = 0;

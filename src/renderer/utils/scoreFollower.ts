@@ -52,11 +52,15 @@ export function extractMelodyPitches(
   const part = score.parts[0];
   if (!part?.measures) return [];
 
+  return part.measures.flatMap(measurePitches);
+}
+
+function measurePitches(m: MeasureLike): MelodyPitch[] {
   const out: MelodyPitch[] = [];
-  for (const m of part.measures) {
-    if (!m?.voices) continue;
+  {
+    if (!m?.voices) return out;
     const v = m.voices["1"];
-    if (!v?.events) continue;
+    if (!v?.events) return out;
     for (const ev of v.events) {
       if (!ev || typeof ev !== "object") continue;
       const type = (ev as { __type__?: string }).__type__;
@@ -207,6 +211,7 @@ export function expectedMidiForMeasure(
 
 interface ScoreLike {
   parts?: PartLike[];
+  metadata?: Record<string, unknown>;
 }
 
 interface PartLike {
@@ -215,6 +220,9 @@ interface PartLike {
 
 interface MeasureLike {
   number: number;
+  barline_left?: string;
+  barline_right?: string;
+  repeat_times?: number;
   voices?: Record<string, VoiceLike>;
 }
 
@@ -228,4 +236,45 @@ interface NoteEventLike {
 
 interface ChordEventLike {
   pitches?: { midi_number?: number }[];
+}
+
+/** Explicit simple repeat marks only; never infer repetitions from played pitches. */
+export function prepareFollowMelody(
+  arrangement: ArrangementResult | null,
+  repeats: boolean,
+): { melody: MelodyPitch[]; warning: string } {
+  const melody = extractMelodyPitches(arrangement);
+  const score = arrangement?.target_score as ScoreLike | undefined;
+  const measures = score?.parts?.[0]?.measures ?? [];
+  const fallback = {
+    melody,
+    warning:
+      "反覆結構超出單純前後反覆支援範圍；本次按譜面一次跟譜，請手動定位。",
+  };
+  if (!repeats || !melody.length) return { melody, warning: "" };
+  if (score?.metadata?.complex_repeats === "true") return fallback;
+  const order: number[] = [];
+  let start = 0,
+    open = false;
+  for (let i = 0; i < measures.length; i++) {
+    if (measures[i].barline_left === "repeat_start") {
+      if (open) return fallback;
+      start = i;
+      open = true;
+    }
+    order.push(i);
+    if (measures[i].barline_right === "repeat_end") {
+      const times = measures[i].repeat_times ?? 2;
+      if (!Number.isInteger(times) || times < 2 || times > 10) return fallback;
+      for (let visit = 1; visit < times; visit++)
+        for (let j = start; j <= i; j++) order.push(j);
+      start = i + 1;
+      open = false;
+    }
+    if (order.length > 4096) return fallback;
+  }
+  if (open) return fallback;
+  const expanded = order.flatMap((i) => measurePitches(measures[i]));
+  if (expanded.length > 16384) return fallback;
+  return { melody: expanded, warning: "" };
 }

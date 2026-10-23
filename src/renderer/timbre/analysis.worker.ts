@@ -10,6 +10,8 @@ self.onmessage = (event: MessageEvent) => {
 					: analyze(samples, rate, start, end, fundamental),
 		});
 	} catch (error) {
-		self.postMessage({ error: String(error) });
+		self.postMessage({
+			error: error instanceof Error ? error.message : String(error),
+		});
 	}
 };

@@ -19,6 +19,8 @@ class OmrIssue:
     severity: str = "warning"
     part_id: str | None = None
     measures: list[str] = field(default_factory=list)
+    related_part_ids: list[str] = field(default_factory=list)
+    evidence: dict[str, object] = field(default_factory=dict)
 
 
 @dataclass
@@ -161,10 +163,54 @@ def inspect_score(path: str | Path) -> ScoreQuality:
             issues.append(OmrIssue("missing_measures",
                                    f"{part['name']} 缺少其他聲部出現的小節：{', '.join(ordered)}。",
                                    "error", part["id"], ordered))
+    issues.extend(_possible_split_parts(parts, definitions))
     if not parts or not total_notes:
         issues.append(OmrIssue("empty_score", "沒有可辨識的音符，請核對原頁是否為樂譜。", "error"))
     state = "failed" if not parts or not total_notes else "partial" if issues else "ready"
     return ScoreQuality(state, parts, issues, total_notes)
+
+
+def _possible_split_parts(parts: list[dict], definitions: dict) -> list[OmrIssue]:
+    """Flag complementary unnamed violin aliases, never infer or apply a merge."""
+    aliases = {"violin", "vln", "vl", "violino", "小提琴"}
+
+    def family(part: dict) -> str | None:
+        # Retain numbers/roman numerals: Violin I and II are distinct identities.
+        name = re.sub(r"[.\s]+", "", part["name"].casefold())
+        return "violin" if name in aliases else None
+
+    found: list[OmrIssue] = []
+    for i, first in enumerate(parts):
+        if family(first) is None or first["multiple_rest"]:
+            continue
+        for second in parts[i + 1:]:
+            numbers = first["measures"]
+            if (family(second) != family(first) or second["multiple_rest"]
+                    or len(numbers) < 4 or len(set(numbers)) != len(numbers)
+                    or numbers != second["measures"]):
+                continue
+            programs = [definitions.get(p["id"]).findtext("midi-instrument/midi-program")
+                        if definitions.get(p["id"]) is not None else None for p in (first, second)]
+            if all(programs) and programs[0] != programs[1]:
+                continue
+            active = [{n for n in numbers if p["events"].get(n)} for p in (first, second)]
+            if min(map(len, active)) < 2 or active[0] & active[1]:
+                continue
+            sequence = [0 if n in active[0] else 1 for n in numbers if n in active[0] | active[1]]
+            # A single handover resembles a system boundary; repeated alternation
+            # is ordinary antiphonal writing and is deliberately not flagged.
+            if sum(a != b for a, b in zip(sequence, sequence[1:])) != 1:
+                continue
+            evidence = {p["id"]: [n for n in numbers if n in a] for p, a in zip((first, second), active)}
+            ids = [first["id"], second["id"]]
+            found.append(OmrIssue(
+                "possible_split_part",
+                f"疑似同一小提琴跨系統被拆成聲部：{first['name']}（{ids[0]}）與 {second['name']}（{ids[1]}）"
+                f"分別只在第 {'、'.join(evidence[ids[0]])}／{'、'.join(evidence[ids[1]])} 小節發聲，其餘互補休止。"
+                "也可能是真正交替聲部，請對照原譜確認；未自動合併。",
+                part_id=ids[0], measures=[n for n in numbers if n in active[0] | active[1]],
+                related_part_ids=ids, evidence={"active_measures": evidence, "automatic_merge": False}))
+    return found
 
 
 def compare_scores(left: str, right: str) -> dict:

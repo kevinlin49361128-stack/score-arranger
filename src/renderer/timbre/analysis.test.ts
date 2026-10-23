@@ -57,6 +57,11 @@ describe("逐弦音色分析（合成音訊，非真琴）", () => {
 				analyze(sine(0.2, 1000, seconds), rate, 0, seconds, 1000).rms,
 			).toBeCloseTo(0.2 / Math.sqrt(2), 5);
 	});
+	it("浮點邊界的一秒不誤報短音，實際較短區段仍提示", () => {
+		const samples=sine(.2,1000,17);
+		expect(analyze(samples,rate,15.4,16.4,1000).warnings.join()).not.toContain("少於一秒");
+		expect(analyze(samples,rate,15.4,16.4-2/rate,1000).warnings.join()).toContain("少於一秒");
+	});
 	it("拒絕無效區段、非有限數值及音高", () => {
 		for (const [start, end] of [
 			[-1, 1],

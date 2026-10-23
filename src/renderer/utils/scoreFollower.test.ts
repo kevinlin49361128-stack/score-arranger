@@ -7,7 +7,71 @@ import {
   expectedMidiForMeasure,
   extractMelodyPitches,
   findCurrentMeasure,
+  prepareFollowMelody,
 } from "./scoreFollower";
+
+it("單純反覆按次數展開，保留回訪小節；不改原arrangement", () => {
+  const arr = makeArrangement([
+    { number: 0, notes: [{ midi: 60 }] },
+    { number: 1, notes: [{ midi: 62 }] },
+    { number: 2, notes: [{ midi: 64 }] },
+  ]);
+  const score = arr.target_score as {
+    parts: { measures: Record<string, unknown>[] }[];
+  };
+  score.parts[0].measures[0].barline_left = "repeat_start";
+  score.parts[0].measures[1].barline_right = "repeat_end";
+  score.parts[0].measures[1].repeat_times = 3;
+  const before = JSON.stringify(arr),
+    plan = prepareFollowMelody(arr, true);
+  expect(plan.melody.map((n) => n.measure)).toEqual([0, 1, 0, 1, 0, 1, 2]);
+  expect(plan.warning).toBe("");
+  expect(JSON.stringify(arr)).toBe(before);
+  expect(prepareFollowMelody(arr, false).melody.map((n) => n.measure)).toEqual([
+    0, 1, 2,
+  ]);
+});
+it("複雜、巢狀或無效反覆退回單次並清楚提示", () => {
+  for (const mode of ["complex", "nested", "invalid"]) {
+    const arr = makeArrangement([
+      { number: 1, notes: [{ midi: 60 }] },
+      { number: 2, notes: [{ midi: 62 }] },
+    ]);
+    const score = arr.target_score as {
+      metadata?: Record<string, string>;
+      parts: { measures: Record<string, unknown>[] }[];
+    };
+    if (mode === "complex") score.metadata = { complex_repeats: "true" };
+    else {
+      for (const m of score.parts[0].measures) m.barline_left = "repeat_start";
+      if (mode === "invalid") {
+        score.parts[0].measures[1].barline_left = "normal";
+        score.parts[0].measures[1].barline_right = "repeat_end";
+        score.parts[0].measures[1].repeat_times = 100;
+      }
+    }
+    const plan = prepareFollowMelody(arr, true);
+    expect(plan.melody).toEqual(extractMelodyPitches(arr));
+    expect(plan.warning).toContain("按譜面一次");
+  }
+});
+it("反覆邊界分割小節可同號，按索引保留各自音符", () => {
+  const arr = makeArrangement([
+    { number: 0, notes: [{ midi: 60 }] },
+    { number: 1, notes: [{ midi: 62 }] },
+    { number: 1, notes: [{ midi: 64 }] },
+    { number: 2, notes: [{ midi: 65 }] },
+  ]);
+  const measures = (
+    arr.target_score as { parts: { measures: Record<string, unknown>[] }[] }
+  ).parts[0].measures;
+  measures[1].barline_right = "repeat_end";
+  measures[2].barline_left = "repeat_start";
+  measures[3].barline_right = "repeat_end";
+  expect(prepareFollowMelody(arr, true).melody.map((n) => n.midi)).toEqual([
+    60, 62, 60, 62, 64, 65, 64, 65,
+  ]);
+});
 
 // 模擬 IR 序列化結構 — 對應 engine/core/ir_serialize.py to_dict()
 function makeArrangement(

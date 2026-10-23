@@ -1,0 +1,66 @@
+/* Real React controls + isolated IndexedDB + test IPC to actual Python OMR RPC. */
+const {app,BrowserWindow,ipcMain,session}=require('electron');const fs=require('node:fs');const path=require('node:path');const os=require('node:os');const {spawn}=require('node:child_process');const readline=require('node:readline');
+const root=path.resolve(__dirname,'../..'),data=path.join(root,'test-data/real-classical-20261023'),report=path.join(root,'docs/real-classical-fixes-20261023');
+const sandbox=fs.mkdtempSync(path.join(os.tmpdir(),'score-fixes-ui-'));app.setPath('userData',path.join(sandbox,'profile'));
+const omrHome=path.join(sandbox,'omr');fs.cpSync(path.join(data,'workspace-documents'),omrHome,{recursive:true});
+const preload=path.join(sandbox,'preload.cjs');fs.writeFileSync(preload,"const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('qaOmr',(operation,args)=>ipcRenderer.invoke('qa:omr',operation,args));");
+let child,win;const pending=new Map();let serial=0;const operations=[];
+const cleanup=()=>{child?.stdin.end();};
+app.whenReady().then(async()=>{
+ try{
+  session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));
+  child=spawn(path.join(root,'engine/.venv/bin/python'),['-u','-c',`from pathlib import Path; from core import server; server._SESSION_DIR=Path(${JSON.stringify(path.join(sandbox,'sessions'))}); server.serve()`],{cwd:path.join(root,'engine'),env:{...process.env,SCORE_ARRANGER_OMR_HOME:omrHome},stdio:['pipe','pipe','pipe']});
+  child.stderr.pipe(fs.createWriteStream(path.join(report,'ui-python.log')));
+  const ready=new Promise((resolve,reject)=>{const lines=readline.createInterface({input:child.stdout});lines.on('line',line=>{try{const message=JSON.parse(line);if(message.type==='ready')resolve();else if(pending.has(message.id)){pending.get(message.id)(message);pending.delete(message.id);}}catch{}});child.once('exit',code=>{if(code)reject(Error('Python exit '+code));});});
+  await ready;
+  ipcMain.handle('qa:omr',async(_e,operation,args)=>{operations.push(operation);const id=String(++serial);return await new Promise(resolve=>{pending.set(id,resolve);child.stdin.write(JSON.stringify({id,method:'omr_workflow',params:{operation,args}})+'\n');});});
+  win=new BrowserWindow({show:false,width:1440,height:1024,webPreferences:{contextIsolation:true,sandbox:true,preload}});win.webContents.setAudioMuted(true);
+  await win.loadURL('http://127.0.0.1:5173/');
+  const result=await win.webContents.executeJavaScript(`(async()=>{
+   const {default:React}=await import('/@fs/${root}/node_modules/.vite/deps/react.js');const {default:{createRoot}}=await import('/@fs/${root}/node_modules/.vite/deps/react-dom_client.js');
+   const {TimbreWorkspace}=await import('/timbre/TimbreWorkspace.tsx'),{history}=await import('/timbre/storage.ts');
+   const host=document.createElement('div');document.body.replaceChildren(host);const ui=createRoot(host);ui.render(React.createElement(TimbreWorkspace));
+   const wait=async(fn,limit=800)=>{for(let i=0;i<limit;i++){if(await fn())return;await new Promise(r=>setTimeout(r,25));}throw Error('UI timeout '+host.textContent.slice(-700));};
+   const click=text=>{const b=[...host.querySelectorAll('button')].find(b=>b.textContent.includes(text)&&!b.disabled);if(!b)throw Error('Missing '+text);b.click();};
+   const set=(label,value)=>{const wrapper=[...host.querySelectorAll('label')].find(l=>l.textContent.trim().startsWith(label)),input=wrapper?.querySelector('input');if(!input)throw Error('Missing field '+label);Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}));};
+   let micCalls=0;Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:async()=>{micCalls++;throw Error('Prohibited');}});
+   const base='/@fs/${data}/',raw=await (await fetch(base+'violin-mov2-first90.wav')).blob();
+   const upload=async file=>{const input=host.querySelector('input[type=file]'),d=new DataTransfer();d.items.add(file);input.files=d.files;input.dispatchEvent(new Event('change',{bubbles:true}));await wait(()=>!input.disabled);};
+   await wait(()=>host.querySelector('button'));click('小提琴逐弦');await wait(()=>host.querySelector('.tone-main'));click('新增一次測量');await wait(()=>host.querySelector('input[type=file]'));
+   await upload(new File([raw],'real-Bach-90.wav'));await wait(()=>host.textContent.includes('real-Bach-90.wav —'));set('穩定長音起點','10');set('終點','11');await new Promise(r=>setTimeout(r,30));
+   click('建議穩定長音區段');await wait(()=>[...host.querySelectorAll('button')].some(b=>b.textContent==='取消分析'));click('取消分析');await wait(()=>host.textContent.includes('已取消分析'));
+   if((await history('list')).length!==0)throw Error('Cancel wrote history');
+   click('建議穩定長音區段');await wait(()=>host.textContent.includes('有效音高覆蓋'));const accepted=host.querySelector('[role=status]').textContent;
+   click('分析並保存');await wait(()=>host.textContent.includes('已儲存於本機'));if((await history('list')).length!==1)throw Error('Retry save');
+   const audio=new AudioContext(),decoded=await audio.decodeAudioData(await raw.arrayBuffer());await audio.close();
+   const samples=decoded.getChannelData(0).slice(Math.round(61.4*decoded.sampleRate),Math.round(62.4*decoded.sampleRate)),rate=decoded.sampleRate;
+   const wav=new ArrayBuffer(44+samples.length*2),view=new DataView(wav),str=(offset,text)=>[...text].forEach((c,i)=>view.setUint8(offset+i,c.charCodeAt(0)));str(0,'RIFF');view.setUint32(4,wav.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,samples.length*2,true);samples.forEach((v,i)=>view.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,v))*32767),true));
+   await upload(new File([wav],'real-Bach-cross-note.wav'));await wait(()=>host.textContent.includes('real-Bach-cross-note.wav —'));const before=[...host.querySelectorAll('input[type=number]')].map(i=>i.value);
+   click('建議穩定長音區段');await wait(()=>host.textContent.includes('找不到可靠的一秒單音長音'));const rejected=host.querySelector('[role=status]').textContent;
+   if(JSON.stringify([...host.querySelectorAll('input[type=number]')].map(i=>i.value))!==JSON.stringify(before))throw Error('Failed suggestion changed manual selection');
+   set('終點','.5');await new Promise(r=>setTimeout(r,30));click('分析並保存');await wait(()=>host.textContent.includes('已儲存於本機'));if((await history('list')).length!==2)throw Error('Manual save after reject');
+   await upload(new File(['bad'],'invalid.wav'));await wait(()=>host.textContent.includes('匯入失敗'));await upload(new File([raw],'real-Bach-90.wav'));await wait(()=>host.textContent.includes('real-Bach-90.wav —'));
+   click('分析並保存');await wait(()=>[...host.querySelectorAll('button')].some(b=>b.textContent==='取消分析'));click('取消分析');await wait(()=>host.textContent.includes('已取消分析'));if((await history('list')).length!==2)throw Error('Cancelled save wrote history');
+   click('返回比較');await wait(()=>!host.querySelector('.tone-capture'));ui.unmount();
+   window.scoreArranger={engine:{omrWorkflow:window.qaOmr}};
+   const {OMRWorkspace}=await import('/components/OMRWorkspace.tsx');const omr=createRoot(host);let confirmed=0;
+   omr.render(React.createElement(OMRWorkspace,{pdfPath:'${data}/violin-first4.pdf',onConfirm:()=>confirmed++,onCancel:()=>{}}));
+   await wait(()=>host.textContent.includes('疑似同一小提琴跨系統被拆成聲部'),2000);
+   const warning=host.querySelector('.omr-issue').textContent;
+   click('匯入選取結果');await wait(()=>host.textContent.includes('請先核對'));if(confirmed)throw Error('Unacknowledged import');
+   click('用此引擎重讀');await wait(()=>host.textContent.includes('停止辨識'));await wait(()=>host.querySelector('.omr-progress').textContent.includes('辨識第 1 頁'),2000);click('停止辨識');await wait(()=>!host.querySelector('progress'),2000);
+   const cancelled=host.textContent.includes('已取消');
+   click('用此引擎重讀');await wait(()=>host.querySelector('progress'));await wait(()=>!host.querySelector('progress'),6000);
+   await wait(()=>host.textContent.includes('疑似同一小提琴跨系統被拆成聲部'));
+   const options=[...host.querySelector('select[aria-label="辨識候選"]').options].map(o=>o.textContent);
+   if(options.length<3 || !options.some(o=>o.includes('已取消')))throw Error('Retry did not preserve cancelled/old candidates');
+   if(micCalls)throw Error('Mic accessed');window.__fixes={accepted,rejected,warning,cancelled,omrCandidates:options,history:2,micCalls};return window.__fixes;
+  })()`);
+  fs.writeFileSync(path.join(report,'omr-ui.png'),(await win.webContents.capturePage()).toPNG());
+  win.reload();await new Promise(resolve=>win.webContents.once('did-finish-load',resolve));
+  const reloaded=await win.webContents.executeJavaScript(`import('/timbre/storage.ts').then(async({history})=>(await history('list')).map(r=>({filename:r.filename,size:r.original.size})))`);
+  if(reloaded.length!==2)throw Error('History reload');result.reloaded=reloaded;result.operations=operations;result.testBridge='test-only IPC to actual Python RPC; not the built production preload';
+  fs.writeFileSync(path.join(report,'ui-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+  win.destroy();cleanup();app.quit();
+ }catch(error){console.error(error);win?.destroy();cleanup();app.exit(1);}
+});

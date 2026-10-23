@@ -4,10 +4,10 @@ from __future__ import annotations
 from typing import Any
 
 from core.omr_jobs import cancel_job, job_status
-from .documents import load_document, prepare_document, preview_page, select_candidate
+from .documents import prepare_document, preview_page, select_candidate
 from .engines import list_engines
 from .workflow import (candidate_xml, compare_candidates, finalize_document,
-                       start_document, import_edit, editable_copy, assembly_plan)
+                       start_document, import_edit, editable_copy, assembly_plan, reviewed_document)
 
 
 def handle_omr_workflow(params: dict[str, Any]) -> Any:
@@ -16,7 +16,8 @@ def handle_omr_workflow(params: dict[str, Any]) -> Any:
     if operation == "engines":
         return list_engines()
     if operation == "prepare":
-        return prepare_document(data["path"])
+        document = prepare_document(data["path"])
+        return reviewed_document(document["document_id"])
     if operation == "start":
         return {"job_id": start_document(data)}
     if operation == "status":
@@ -27,7 +28,7 @@ def handle_omr_workflow(params: dict[str, Any]) -> Any:
     if operation == "cancel":
         return {"cancelled": cancel_job(data["job_id"])}
     if operation == "document":
-        return load_document(data["document_id"])
+        return reviewed_document(data["document_id"])
     if operation == "preview":
         return preview_page(data["document_id"], data["page"])
     if operation == "candidate":

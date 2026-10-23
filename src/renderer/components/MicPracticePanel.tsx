@@ -6,8 +6,8 @@ import { OnlineScoreFollower } from "../utils/onlineFollower";
  * - monitor (現況): 開麥克風 → 顯示音高 + cents 偏差 + 5 秒 pitch trail.
  * - follow (0.1.54): 軟體找你拉到第幾小節, 同步 highlight 在 score 上.
  *
- * 設計選擇 (避免博士論文等級複雜度): 不做 onset / DTW, 純看 pitch 序列
- * 對位 — 細節見 utils/scoreFollower.ts.
+ * 單音跟譜以起音與音高序列送入 OnlineScoreFollower；單純反覆可選擇展開。
+ * 複雜結尾退回單次並提示，不支援一般多樂器混合音對位。
  *
  * 為什麼留 monitor: 練習前空拉 / 調音 / 試錄音, 不一定有改編譜.
  */
@@ -22,7 +22,7 @@ import {
 	type MelodyPitch,
 	deviationSemitones,
 	expectedMidiForMeasure,
-	extractMelodyPitches,
+	prepareFollowMelody,
 } from "../utils/scoreFollower";
 import { useSessionStore } from "../stores/sessionStore";
 import {
@@ -47,7 +47,7 @@ const SHOW_MIDI_MAX = 93;
 
 // follow 模式 — 每 250ms 重算對位
 const FOLLOW_INTERVAL_MS = 250;
-// 取最近 8 個 sample (~270ms @ 30Hz) 做 sliding window 匹配
+// 每次消耗尚未處理的樣本；舊時間戳由 follower 去重。
 
 // 信心度低於此值不更新 highlight, 避免抖動
 const FOLLOW_CONFIDENCE_THRESHOLD = 0.6;
@@ -58,11 +58,12 @@ export function MicPracticePanel({ onClose }: Props) {
 	const sourcePath = useSessionStore((s) => s.sourcePath);
 	const setHighlightedMeasure = useSessionStore((s) => s.setHighlightedMeasure);
 
-	// 從 arrangement 抽出旋律序列 (只在 arrangement 變動時重算)
-	const melody = useMemo<MelodyPitch[]>(
-		() => extractMelodyPitches(arrangement),
-		[arrangement],
+	const [followRepeats, setFollowRepeats] = useState(true);
+	const followPlan = useMemo(
+		() => prepareFollowMelody(arrangement, followRepeats),
+		[arrangement, followRepeats],
 	);
+	const melody = followPlan.melody;
 	const canFollow = melody.length > 0;
 
 	const [mode, setMode] = useState<Mode>("monitor");
@@ -304,6 +305,18 @@ export function MicPracticePanel({ onClose }: Props) {
 					>
 						{t("micPractice.intro")}
 					</p>
+					{canFollow && (
+						<label>
+							<input
+								type="checkbox"
+								checked={followRepeats}
+								disabled={state === "listening" || state === "requesting"}
+								onChange={(event) => setFollowRepeats(event.target.checked)}
+							/>{" "}
+							依單純反覆記號跟譜（不勾選則按譜面一次）
+						</label>
+					)}
+					{followPlan.warning && <p role="status">{followPlan.warning}</p>}
 
 					{state === "idle" && (
 						<button

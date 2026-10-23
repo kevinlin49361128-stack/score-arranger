@@ -89,6 +89,13 @@ export function TimbreWorkspace({
 		player = useRef<AudioContext | null>(null),
 		mounted = useRef(true),
 		loading = useRef(false);
+	const analysisTask = useRef<AbortController | null>(null);
+	function cancelAnalysis() {
+		if (!analysisTask.current) return;
+		analysisTask.current?.abort();
+		analysisTask.current = null;
+		setBusy(false);
+	}
 	useEffect(() => {
 		mounted.current = true;
 		repository("list")
@@ -96,6 +103,7 @@ export function TimbreWorkspace({
 			.catch((e) => setMessage(`無法讀取歷史：${String(e)}`));
 		return () => {
 			mounted.current = false;
+			analysisTask.current?.abort();
 			if (recorder.current?.state === "recording") recorder.current.stop();
 			stream.current?.getTracks().forEach((t) => {
 				t.stop();
@@ -198,21 +206,42 @@ export function TimbreWorkspace({
 			setBusy(false);
 		}
 	}
-  async function suggest() {
-    if(!file || busy || recording)return;
-    setBusy(true);
-    try {
-      const result=await suggestBackground(file.samples,file.rate);
-      if(!mounted.current)return;
-      setStart(result.start);setEnd(result.end);
-      const cents=result.hz?1200*Math.log2(result.hz/pitchHz(pitch)):null;
-      setMessage(`已選取建議的一秒穩定區段，請試聽並確認。${result.hz?`估計基頻 ${result.hz.toFixed(1)} Hz。`:"基頻不明確。"}${cents!==null && Math.abs(cents)>80?"與標記音高有明顯差異，請核對八度、按音與泛音；不自動改標記。":""}`);
-    }catch(error){setMessage(String(error));}finally{setBusy(false);}
-  }
+	async function suggest() {
+		if (!file || busy || recording) return;
+		setBusy(true);
+		const task = new AbortController();
+		analysisTask.current = task;
+		try {
+			const result = await suggestBackground(
+				file.samples,
+				file.rate,
+				task.signal,
+			);
+			if (!mounted.current || task.signal.aborted) return;
+			setStart(result.start);
+			setEnd(result.end);
+			const cents = result.hz
+				? 1200 * Math.log2(result.hz / pitchHz(pitch))
+				: null;
+			setMessage(
+				`已選取建議的一秒穩定區段，請試聽並確認。估計基頻 ${result.hz.toFixed(1)} Hz；有效音高覆蓋 ${(result.coverage * 100).toFixed(0)}%，音高寬度 ${result.spreadCents.toFixed(0)} cents（非音準評分）。${cents !== null && Math.abs(cents) > 80 ? "與標記音高有明顯差異，請核對八度、按音與泛音；不自動改標記。" : ""}`,
+			);
+		} catch (error) {
+			if (!task.signal.aborted && mounted.current) setMessage(String(error));
+		} finally {
+			if (analysisTask.current === task) {
+				analysisTask.current = null;
+				setBusy(false);
+			}
+		}
+	}
 
 	async function save() {
 		if (!file || busy || recording) return;
 		setBusy(true);
+		const task = new AbortController();
+		analysisTask.current = task;
+		let committing = false;
 		try {
 			const measurement: Measurement = {
 				id: crypto.randomUUID(),
@@ -227,17 +256,33 @@ export function TimbreWorkspace({
 				notes,
 				filename: file.name,
 				original: file.blob,
-				metrics: await analyzeBackground(file.samples, file.rate, start, end, pitchHz(pitch)),
+				metrics: await analyzeBackground(
+					file.samples,
+					file.rate,
+					start,
+					end,
+					pitchHz(pitch),
+					task.signal,
+				),
 			};
+			if (task.signal.aborted || !mounted.current) return;
+			// Once the local transaction begins, cancellation is no longer offered.
+			committing = true;
+			analysisTask.current = null;
+			setMessage("分析完成，正在保存於本機");
 			await repository("put", measurement);
 			setRecords(await repository("list"));
 			if (!a) setA(measurement.id);
 			else setB(measurement.id);
 			setMessage("測量與未正規化原始檔已儲存於本機");
 		} catch (e) {
-			setMessage(`儲存失敗：${String(e)}`);
+			if (!task.signal.aborted && mounted.current)
+				setMessage(`儲存失敗：${String(e)}`);
 		} finally {
-			setBusy(false);
+			if (analysisTask.current === task || committing) {
+				analysisTask.current = null;
+				setBusy(false);
+			}
 		}
 	}
 	const selected = [
@@ -831,6 +876,7 @@ export function TimbreWorkspace({
 									<button
 										onClick={() => {
 											captureAllowed.current = false;
+											if (analysisTask.current) cancelAnalysis();
 											if (recorder.current?.state === "recording")
 												recorder.current.stop();
 											setCaptureOpen(false);
@@ -959,7 +1005,24 @@ export function TimbreWorkspace({
 									)}
 									{file && (
 										<div className="tone-file">
-                    <button disabled={busy || recording} onClick={()=>void suggest()}>建議穩定長音區段</button>
+											{busy && analysisTask.current && (
+												<button
+													onClick={() => {
+														if (analysisTask.current) {
+															cancelAnalysis();
+															setMessage("已取消分析，原選區與歷史未變更");
+														}
+													}}
+												>
+													取消分析
+												</button>
+											)}
+											<button
+												disabled={busy || recording}
+												onClick={() => void suggest()}
+											>
+												建議穩定長音區段
+											</button>
 											<p>
 												{file.name} —{" "}
 												{(file.samples.length / file.rate).toFixed(2)} 秒

@@ -17,7 +17,32 @@ from .documents import (append_candidate, document_dir, load_document, materiali
 from .engines import engine_info, transcribe_page
 from .quality import compare_scores, file_hash, inspect_score, read_score_xml, part_identity
 
-PIPELINE_VERSION = "1"
+PIPELINE_VERSION = "2"  # refreshed quality checks; preserve old candidates on retry
+
+
+def reviewed_document(document_id: str) -> dict[str, Any]:
+    """Recheck older candidates for display, without rewriting stored history."""
+    document = load_document(document_id)
+    for page in document["pages"]:
+        for candidate in page["candidates"]:
+            if candidate["state"] not in {"ready", "partial"}:
+                continue
+            qualities = []
+            for path in candidate["musicxml_paths"]:
+                quality = inspect_score(path)
+                serialized = quality.to_dict()
+                for part in serialized["parts"]:
+                    part.pop("events", None)
+                qualities.append(serialized)
+                for issue in quality.to_dict()["issues"]:
+                    if issue not in candidate["issues"]:
+                        candidate["issues"].append(issue)
+                if quality.state == "failed":
+                    candidate["state"] = "failed"
+            candidate["quality"] = qualities
+            if candidate["issues"] and candidate["state"] == "ready":
+                candidate["state"] = "partial"
+    return document
 
 
 def start_document(params: dict[str, Any]) -> str:
