@@ -1,0 +1,14 @@
+# Release API fixed at v0.3.0; no devices/model extras.
+pymatchmaker==0.3.0
+Cython==3.0.8
+numpy==1.26.4
+scipy==1.13.1
+librosa==0.11.0
+pandas==2.2.3
+partitura==1.9.0
+progressbar2==4.5.0
+python-hiddenmarkov==0.1.4
+matplotlib==3.9.4
+parangonar==3.4.0
+mido==1.3.3
+pyfluidsynth==1.3.4
