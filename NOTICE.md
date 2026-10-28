@@ -84,19 +84,44 @@ This means:
 
 ---
 
-## 2. Audio samples (runtime download, not bundled)
+## 2. Audio samples and PDF resources
+
+### 2.1 Core samples — bundled in the app (since 0.1.119)
+
+`scripts/fetch-bundled-samples.mjs` downloads the core samples at build time
+into `build/samples/`, and `electron-builder` ships them under
+`Contents/Resources/samples/` so playback needs no network. They are served
+to the renderer through the `sa-samples://` scheme.
 
 | Sample set | License | Attribution | License URL |
 |------------|---------|-------------|-------------|
 | Salamander Grand Piano (v3) | **CC-BY 3.0 Unported** | © Alexander Holm — <https://sfzinstruments.github.io/pianos/salamander> | <https://creativecommons.org/licenses/by/3.0/> |
-| tonejs-instruments | varies (see [repo](https://github.com/nbrosowsky/tonejs-instruments)) — most samples derive from VSCO 2 (CC0) and Salamander (CC-BY 3.0) | © Nicholas Brosowsky and individual sample authors | mixed (see per-sample README in repo) |
-
-Both sample sets are fetched on-demand from their official CDNs (`tonejs.github.io`,
-`nbrosowsky.github.io`); they are **not bundled** with Score Arranger.
+| tonejs-instruments (violin, cello, flute, clarinet, nylon guitar, harp) | varies (see [repo](https://github.com/nbrosowsky/tonejs-instruments)) — most samples derive from VSCO 2 (CC0) and Salamander (CC-BY 3.0) | © Nicholas Brosowsky and individual sample authors | mixed (see per-sample README in repo) |
+| Harpsichord (gleitz/midi-js-soundfonts, FluidR3-derived) | **To be verified** — the FluidR3 license text has not been checked against this repository | gleitz / FluidR3 authors | — |
 
 The CC-BY 3.0 license for Salamander Grand Piano requires attribution
 whenever the samples are used to produce derivative works. The on-screen
 attribution in the About dialog satisfies this requirement.
+
+### 2.2 Optional sample layers — runtime download, not bundled
+
+The VSCO 2 articulation layers (violin / viola / cello sustain and
+staccato) are fetched lazily online after first launch; they are not part of
+the installer. VSCO 2 is released under CC0.
+
+### 2.3 PDF.js resources — bundled (`samples/pdfjs/`)
+
+Used by PDF import to decode pages (PDF.js is Apache-2.0). The resources carry
+their own license files, which are shipped next to them:
+
+| Resource | License file | License |
+|----------|--------------|---------|
+| `standard_fonts/` Liberation fonts | `LICENSE_LIBERATION` | SIL Open Font License 1.1 |
+| `standard_fonts/` Foxit fonts | `LICENSE_FOXIT` | BSD-style (PDFium Authors) |
+| `wasm/` OpenJPEG decoder | `LICENSE_OPENJPEG` | BSD 2-Clause |
+| `wasm/` JBIG2 decoder | `LICENSE_JBIG2` | BSD-style (PDFium Authors) |
+| `wasm/` qcms colour management | `LICENSE_QCMS` | MIT |
+| `cmaps/` | — | Apache-2.0 (PDF.js) |
 
 ---
 
@@ -190,6 +215,28 @@ If you plan to **commercially distribute** arrangements derived from these
 sample scores, you should either (a) substitute your own MusicXML encoding
 of the public-domain work, or (b) verify the specific encoding's license
 with the original encoder.
+
+### 3.1 Standalone MIDI library (`data/classical-midi-20261023/`, not bundled)
+
+40 MIDI files from the Mutopia Project, kept in the repository as an
+isolated data set. **It is not covered by this project's GPL-3.0 license and
+is not shipped in the installer or loaded by the app's repertoire dialog.**
+Per-file attribution and license URLs are in
+`data/classical-midi-20261023/ATTRIBUTION.md` and `manifest.json`.
+
+| License | Files |
+|---------|-------|
+| CC BY-SA 3.0 | 32 |
+| Public Domain | 7 |
+| CC BY 4.0 | 1 |
+
+CC BY-SA 3.0 is **not** one of the licenses CC designates as one-way
+compatible with GPL-3.0 (only BY-SA 4.0 is). Verbatim redistribution needs
+attribution and the license link; adaptations (importing and arranging the
+files, then redistributing the result) must stay under BY-SA. Before bundling
+any of these files, either use only the 7 Public Domain files and the CC BY
+4.0 file, or comply with the BY-SA terms per file. The manifest's
+`product_redistribution` flag is a working note, not a legal conclusion.
 
 ---
 
