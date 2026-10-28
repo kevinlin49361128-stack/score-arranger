@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "updated_local_date": "2026-10-23",
+  "timezone": "Asia/Taipei",
+  "status": "design_complete; implementation and full-pipeline verification pending",
+  "spec": "accompaniment-spec.md",
+  "scope": "design only; no new product features, microphone, models, output sound, uploads or packaging",
+  "existing_execution_report": "matchmaker-probe-20261023/test-plan-execution.json",
+  "test_policy": {
+    "shadow_fixture_only": true,
+    "seed": 20261023,
+    "closed_loop_profile_enabled": false,
+    "performance_hop_ms": 33.333333333333336,
+    "initial_queue_capacity_hops": 3,
+    "coast_ms_fixture": 400,
+    "reacquire_observations_fixture": 4,
+    "parameter_note": "These are explicit synthetic/shadow fixture policies, not validated live parameters. Performance targets must be reported as targets until measured."
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "module": "ScoreCompiler",
+      "title": "quarter 與拍號",
+      "fixtures": [
+        "3/8：三個 1/2 quarter 音；6/8：六個 1/2 quarter 音；中途換拍號"
+      ],
+      "assertions": [
+        "兩小節長度分別為 3/2、3 quarters，拍號分組不改 quarter 單位。",
+        "IR 有理數可精確 round-trip；即時浮點結果為有限值。",
+        "原始 MusicXML／IR hash 不變。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_run: no complete meter compiler tests"
+    },
+    {
+      "id": "C02",
+      "module": "ScoreCompiler",
+      "title": "弱起、重複小節號與 ID",
+      "fixtures": [
+        "1/2 quarter 弱起、兩個同 label 分割小節、缺少或重複的 XML note ID"
+      ],
+      "assertions": [
+        "弱起 notatedQuarter=-1/2、traversalQuarter=0；下一完整小節 traversalQuarter=1/2。",
+        "同 label 不同 ordinal 有不同來源鍵；同 revision 重載鍵穩定。",
+        "重複 visit 保留 source link 並有不同 occurrenceId；原譜改動會換 source revision。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "partial: two fixtures retain ordinal mapping; full SourceMap/pickup contract pending"
+    },
+    {
+      "id": "C03",
+      "module": "ScoreCompiler",
+      "title": "反覆與不支援路線",
+      "fixtures": [
+        "A/B 兩小節的兩次簡單反覆；volta／D.C.／D.S. 未完整 route；失效或超界跳躍"
+      ],
+      "assertions": [
+        "A-B-A-B 的 traversalQuarter 單調；同來源的 visit IDs 唯一。",
+        "不支援、不完整或無界 route 回傳 unsupported_route 並禁用伴奏。",
+        "不靜默刪除反覆、不用單次 fallback 通過伴奏 gate。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "partial: simple repeats positive and complex-ending diagnostic; no general route compiler"
+    },
+    {
+      "id": "C04",
+      "module": "ScoreCompiler",
+      "title": "tie、雙音、休止與 fermata",
+      "fixtures": [
+        "兩個各 1/2 quarter 的 tie；MIDI [69,76] 雙音；trill、rest、fermata"
+      ],
+      "assertions": [
+        "tie 只產生一次 attack，總 release 於 1 quarter，所有 source links 保留。",
+        "雙音保留完整 pitch set；不只抽頂音。",
+        "rest／fermata 為獨立語意；fermata 要明確解除，trill 不直接觸發 seek。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_run: tie/double-stop/trill/rest/fermata semantics"
+    },
+    {
+      "id": "T01",
+      "module": "FrameEnvelope/Queue",
+      "title": "背壓、亂序與 gap",
+      "fixtures": [
+        "正常、重送、亂序、缺 chunk、舊 epoch；producer 連續超過 consumer 容量"
+      ],
+      "assertions": [
+        "重送／亂序／舊 epoch 以 reason 拒絕，不產生位置或排程副作用。",
+        "同時檢查 queue item 與來源時間上限；超載丟最舊未處理 chunk。",
+        "保留真實來源 index 與 gap，沖掉特徵重疊區，進入需要 resync 的安全狀態。",
+        "不壓縮時間、不造假靜音、不無限累積 backlog。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "partial_pass: sample/sequence/epoch/gap contracts; no asynchronous IPC queue"
+    },
+    {
+      "id": "T02",
+      "module": "ClockBridge",
+      "title": "context reset 與 drift",
+      "fixtures": [
+        "64-bit sample index；sample-rate／AudioContext 重開；可控 clock offset／drift"
+      ],
+      "assertions": [
+        "所有輸入樣本 index 保持整數，JS wire 使用 decimal string／BigInt，沒有 32-bit wrap。",
+        "context／rate 重啟使 epoch 改變，舊 estimate／callback 被拒絕。",
+        "時鐘換算帶 uncertainty／有效期限，超界 hold。",
+        "wall clock／perf_counter／audio time 不經 bridge 不可直接相減或排程。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "partial_pass: explicit reset/large indices; no clock drift/AudioContext bridge"
+    },
+    {
+      "id": "F01",
+      "module": "ConfidenceManager",
+      "title": "錯漏音、次諧波與重捕獲",
+      "fixtures": [
+        "錯音、漏音、額外音、單 frame 八度／次諧波；間歇低品質後恢復"
+      ],
+      "assertions": [
+        "孤立錯誤或位置跳躍不能觸發 seek／reanchor。",
+        "ambiguous 可短暫 coast，超時轉 hold；重捕獲須達 policy 指定連續證據。",
+        "支持集破裂會清候選計數；未達門檻不排 NoteOn。",
+        "無替代路徑／信心資料時標 null，不冒稱校準機率。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_run: no comprehensive wrong/missing/extra-note suite"
+    },
+    {
+      "id": "F02",
+      "module": "TempoPhaseEstimator",
+      "title": "速度、phase 與停止",
+      "fixtures": [
+        "已知 quarter/time 的固定速、漸變速、phase step、plateau、突然停止"
+      ],
+      "assertions": [
+        "速度與 phase 分開記錄；單點 phase innovation 不令速度翻倍／減半。",
+        "速度為有限正值且受 policy 速度／加速度界限限制；plateau 不當作零速度樣本。",
+        "缺訊 uncertainty 增長，超限 hold；所有數值誤差均附合成真值與分母。",
+        "記錄 estimator 誤差而不以合成結果宣稱真錄音或硬體表現。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_run: no controlled tempo/phase or abrupt-stop tests"
+    },
+    {
+      "id": "F03",
+      "module": "ConfidenceManager/StateMachine",
+      "title": "休止、fermata 與失訊",
+      "fixtures": [
+        "已知 violin rest、伴奏持續；fermata；同位置的實際 capture gap"
+      ],
+      "assertions": [
+        "已知且仍在可信範圍的休止可 expected_silence，有界預測。",
+        "capture gap 不假裝為譜面休止。",
+        "跨休止邊界的不確定預測或 fermata 進 hold，不按舊 tempo 穿過。",
+        "復歸首版重 count-in，舊 epoch 清理完成前不開新事件。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_run: no rest/fermata confidence state machine"
+    },
+    {
+      "id": "S01",
+      "module": "Scheduler",
+      "title": "修訂與 commit fence",
+      "fixtures": [
+        "fake clock；planned event 的速度修訂；commit fence 前後取消；已錯過 attack"
+      ],
+      "assertions": [
+        "只修訂 planned，revision 單調；相同鍵與 revision 的重送冪等。",
+        "committed 不假裝可一般撤回；需要停播時走 epoch bus 靜音與 cleanup。",
+        "已錯過 attack 不一次補放，回報 coordinator hold／reanchor。",
+        "每個事件記決策、commit 時刻與 clock domain。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_implemented"
+    },
+    {
+      "id": "S02",
+      "module": "Ledger/Coordinator",
+      "title": "stop、seek、重複操作與 crash",
+      "fixtures": [
+        "兩次 stop、兩次 seek、child crash、noteOff 失敗；舊 callback 在新 epoch 到達"
+      ],
+      "assertions": [
+        "先封鎖舊 dispatch／靜音舊 epoch bus，再清 queue、release／dispose 舊 handles。",
+        "cleanup 冪等，新 epoch 必須等待舊 epoch cleanup acknowledgement。",
+        "舊 callback 即使被呼叫也不能向 backend 發出新的 NoteOn。",
+        "fault 不自動重播；保留 fault reason 與 ledger。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_implemented"
+    },
+    {
+      "id": "S03",
+      "module": "SynthAdapter/Ledger",
+      "title": "同音重疊與 tie chain",
+      "fixtures": [
+        "兩個相同 MIDI 音高、不同 eventId／handle，release 時刻不同；tie chain"
+      ],
+      "assertions": [
+        "第一個 handle noteOff 不終止第二個同音 handle。",
+        "tie 一次 attack，最末 duration 才 release；來源鏈可追溯。",
+        "缺 epoch bus／逐音 handle／可靠 cleanup 的 backend 不得選入發聲版。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "not_implemented"
+    },
+    {
+      "id": "P01",
+      "module": "ShadowPipeline",
+      "title": "因果檔案重播",
+      "fixtures": [
+        "合法真錄音固定來源／區間、score-only reference；同前綴且不同未來的兩個輸入"
+      ],
+      "assertions": [
+        "performance 每次只取當時已可用 chunk；reference 可預讀已知譜。",
+        "更改未來尾端不改既有前綴輸出，保存 prefix 比較分母。",
+        "alignment 只在 pass 後評分；source／config／code／reference hashes 固定。",
+        "保存錯誤／不支援路線結果，不以啟動成功宣稱跟譜通過。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "pass_causal_processing; alignment diagnostic has recorded limitations"
+    },
+    {
+      "id": "P02",
+      "module": "ShadowPipeline",
+      "title": "1× 完成時刻、queue 與故障",
+      "fixtures": [
+        "同來源 1× source clock；負載尖峰、gap、超載與 child reset 注入"
+      ],
+      "assertions": [
+        "記 available／dispatch／feature done／follower done／IPC receive／commit，各帶時鐘域。",
+        "評分只取當時實際完成的 estimate；p50／p95／max、deadline miss 與分母全部保留。",
+        "queue 延遲、CPU、特徵窗與硬體延遲分開；超期結果不能繼續提交新發聲事件。",
+        "不把單程序 sleep 重播稱為 AudioWorklet／IPC／真 mic 驗收。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "pass_single_process_1x_completion; 1/3598 deadline misses; IPC and mic untested"
+    },
+    {
+      "id": "P03",
+      "module": "K423Validation",
+      "title": "核對短段與後續硬體 gate",
+      "fixtures": [
+        "合法、版本可對應的 K423 violin／viola 譜與真錄音；人工錨點、時間不確定範圍與校勘記錄"
+      ],
+      "assertions": [
+        "缺相對應素材／人工錨點時標 blocked，不以 Bach、Canon 3 或合成 MIDI 替代。",
+        "僅在人工作答層級可支持的範圍報 quarter／起音／音高／漏音指標，附分母。",
+        "真 mic shadow 與耳機閉迴路需後續授權、硬體延遲與 cleanup 測試。",
+        "不得由離線／合成成績宣稱使用者小提琴弦間平衡或現場伴奏已通過。"
+      ],
+      "design_status": "specified",
+      "full_pipeline_execution": "pending",
+      "previous_evidence": "blocked: no verified K423 fixture/anchors"
+    }
+  ],
+  "completion_rule": "All 15 designs have fixtures, assertions and evidence boundaries. This does not change pending tests into passes."
+}

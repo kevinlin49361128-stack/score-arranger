@@ -1,0 +1,97 @@
+{
+  "onset_ablation": [
+    {
+      "case": "demo-fast",
+      "frames": 359,
+      "state_counts": {
+        "countin": 3,
+        "tracking": 356
+      },
+      "failure": null,
+      "input_sha256": "4fc89a8f809cc6a6c18eb790efb607846ab532939a44e1678bc3493708e0a203",
+      "first_safety_stop": null,
+      "causal_method": "one saved causal raw frame at a time, no timing labels",
+      "limitation": "Raw path transitions have no independent acoustic-onset verification; diagnostic only.",
+      "silent_commits": 20,
+      "active_handles_after_stop": [],
+      "raw_quarter_mae": 0.15858881065385036,
+      "refined_quarter_mae": 0.004886510022907003,
+      "exact_synthetic_truth_frames": 359,
+      "prediction_abs_error_seconds": {
+        "count": 20,
+        "mean": 0.0022306922222363633,
+        "max": 0.03545164287153968
+      }
+    },
+    {
+      "case": "bach-mov2-fast",
+      "frames": 1799,
+      "state_counts": {
+        "countin": 14,
+        "hold": 1785
+      },
+      "failure": "raw_path_skipped_or_reversed_event",
+      "input_sha256": "6e6c3c28b51981de0d88a16c0a2af6979745f38e47dcf7c71a4a07b21221a591",
+      "first_safety_stop": 0.5333333333333333,
+      "causal_method": "one saved causal raw frame at a time, no timing labels",
+      "limitation": "Raw path transitions have no independent acoustic-onset verification; diagnostic only.",
+      "silent_commits": 0,
+      "active_handles_after_stop": []
+    }
+  ],
+  "start_gate": {
+    "source_sha256": "857ce3d3143074ae9822fd2a082d9225c08a101d18dd60b9b8b209141bc292ab",
+    "source_duration_seconds": 60,
+    "frames": 1779,
+    "armed_source_center": 0.7,
+    "armed_decision_available": 0.7666666666666667,
+    "state_counts": {
+      "raw": {
+        "countin": 3,
+        "tracking": 1776
+      },
+      "note_boundary": {
+        "countin": 3,
+        "tracking": 1768,
+        "coast": 8
+      }
+    },
+    "first_safety_stop": {
+      "raw": null,
+      "note_boundary": null
+    },
+    "note_boundary_failure": null,
+    "network_attempts": [],
+    "read_alignment": false,
+    "microphone": false,
+    "actual_output": false,
+    "limitation": "Pitch start only. No ongoing spectral/onset/alternative-path confidence; not a live follower."
+  },
+  "estimated_label_diagnostics": {
+    "method": "Same saved baseline sample times; latest causally available frame. Estimated labels, not manual truth or accuracy.",
+    "verified_ordered_pitch_and_measure_correspondence": 246,
+    "sample_points": 51,
+    "results": {
+      "before_raw": {
+        "exact_estimated_note_index_matches": 33,
+        "mean_absolute_note_index_difference": 0.6078431372549019,
+        "mean_quarter_distance_to_estimated_interval": 0.08758159011018042
+      },
+      "after_raw": {
+        "exact_estimated_note_index_matches": 34,
+        "mean_absolute_note_index_difference": 0.3333333333333333,
+        "mean_quarter_distance_to_estimated_interval": 0.021568504034304152
+      },
+      "after_note_boundary": {
+        "exact_estimated_note_index_matches": 34,
+        "mean_absolute_note_index_difference": 0.3333333333333333,
+        "mean_quarter_distance_to_estimated_interval": 0.01691424004920658
+      }
+    }
+  },
+  "tests": {
+    "passed": 7,
+    "total": 7
+  },
+  "product_default_changed": false
+}

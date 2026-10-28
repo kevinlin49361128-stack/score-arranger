@@ -1,0 +1,21 @@
+const {app,BrowserWindow,session}=require('electron');const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/sequence-shadow-20261025/ui-final2.json');
+app.setPath('userData',fs.mkdtempSync(path.join(os.tmpdir(),'score-shadow-')));app.commandLine.appendSwitch('mute-audio');
+let win;const results=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
+app.whenReady().then(async()=>{try{
+ session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));session.defaultSession.setPermissionCheckHandler(()=>false);
+ session.defaultSession.webRequest.onBeforeRequest((d,cb)=>{const u=new URL(d.url);cb({cancel:!['127.0.0.1','localhost'].includes(u.hostname)&&!['blob:','data:','file:','devtools:'].includes(u.protocol)});});
+ win=new BrowserWindow({show:false,webPreferences:{contextIsolation:true,backgroundThrottling:false}});win.webContents.setAudioMuted(true);const run=s=>win.webContents.executeJavaScript(s,true);
+ await win.loadURL('http://127.0.0.1:5173/@fs/'+root+'/scripts/accompaniment-qa/index.html');for(let i=0;i<100&&!await run('Boolean(window.accompanimentQa)');i++)await wait(100);
+ await wait(800);
+ await run(`window.shadowHelpers={click(t){const b=[...document.querySelectorAll('button')].find(x=>x.textContent===t);if(!b||b.disabled)throw Error('button '+t);b.click();},set(label,value){const e=document.querySelector('[aria-label="'+label+'"]');Object.getOwnPropertyDescriptor(e.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype,'value').set.call(e,value);e.dispatchEvent(new Event('change',{bubbles:true}));e.dispatchEvent(new Event('input',{bubbles:true}));},async file(file){const e=document.querySelector('[aria-label="驗證錄音"]');const dt=new DataTransfer();dt.items.add(file);e.files=dt.files;e.dispatchEvent(new Event('change',{bubbles:true}));}};shadowHelpers.click('載入示範');`);await wait(300);
+ const initial=await run(`(()=>{const p=document.querySelector('[aria-label="多候選靜音檔案驗證"]');return {exists:!!p,enabled:p?.querySelector('input').checked};})()`);if(!initial.exists||initial.enabled)throw Error('default-off missing');results.push({case:'default-off',pass:true});
+ await run(`document.querySelector('[aria-label="多候選靜音檔案驗證"] input').click()`);await wait(100);
+ await run(`shadowHelpers.file(new File(['bad'],'bad.wav',{type:'audio/wav'}))`);await wait(100);await run(`shadowHelpers.click('開始靜音驗證')`);await wait(500);results.push({case:'invalid-file',text:await run(`document.querySelector('[aria-label="多候選靜音檔案驗證"]').innerText`)});
+ await run(`(async()=>shadowHelpers.file(await accompanimentQa.makeWav(8)))()`);await wait(100);await run(`shadowHelpers.click('開始靜音驗證')`);await wait(1200);await run(`shadowHelpers.click('停止靜音驗證')`);await wait(200);results.push({case:'cancel',text:await run(`document.querySelector('[aria-label="多候選靜音檔案驗證"] [role=status]').textContent`)});
+ await run(`shadowHelpers.click('開始靜音驗證')`);await wait(9300);await run(`shadowHelpers.click('匯出本次診斷')`);await wait(200);
+ const first=await run(`accompanimentQa.downloads.filter(d=>d.name==='靜音跟奏驗證.json').at(-1)`);if(!first)throw Error('no export');const report=JSON.parse(first.text);if(report.frames<50||!report.trace.length||report.events.length<2)throw Error('pipeline insufficient');results.push({case:'decode-follow-schedule-retry',pass:true,report});
+ await run(`shadowHelpers.set('驗證手動定位','1');shadowHelpers.set('驗證錄音起點','0.5')`);await wait(100);await run(`shadowHelpers.click('開始靜音驗證')`);await wait(1500);await run(`shadowHelpers.click('停止靜音驗證')`);results.push({case:'manual-seek-stop',pass:true,result:await run(`document.querySelector('[aria-label="靜音驗證結果"]').textContent`)});
+ const safety=await run(`({microphone:accompanimentQa.microphone(),scheduledAudio:accompanimentQa.audioEvents.filter(e=>e.method==='schedule').length})`);if(safety.microphone.calls||safety.scheduledAudio)throw Error('unexpected audio/device');results.push({case:'no-device-no-synthesis',pass:true,safety});
+ fs.writeFileSync(out,JSON.stringify({passed:true,results},null,2));
+ }catch(e){fs.writeFileSync(out,JSON.stringify({passed:false,error:String(e),body:win?await win.webContents.executeJavaScript('document.body.innerText'):null,results},null,2));process.exitCode=1;}finally{win?.destroy();app.quit();}});
