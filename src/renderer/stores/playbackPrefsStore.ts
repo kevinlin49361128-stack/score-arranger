@@ -1,3 +1,4 @@
+import { TUNING_REQUEST } from "./tuningGuard";
 /**
  * playbackPrefsStore — 全域播放音色偏好 (取樣 / 弦樂自然化)
  *
@@ -50,7 +51,7 @@ function load(): PlaybackPrefs {
     humanizeStrings = localStorage.getItem(KEY_HUMANIZE) === "1";
     physicalStrings = localStorage.getItem(KEY_PHYSICAL) === "1";
     const tun = localStorage.getItem(KEY_TUNING);
-    if (tun !== null) tuningHz = clampTuning(parseFloat(tun));
+    if (tun !== null) tuningHz = clampTuning(tun.trim() ? Number(tun) : NaN);
   } catch {
     /* localStorage 不可用 → 用預設 */
   }
@@ -108,9 +109,10 @@ export function setPhysicalStrings(on: boolean): void {
   emit();
 }
 
-export function setTuningHz(hz: number): void {
+export function setTuningHz(hz: number): boolean {
   const next = clampTuning(hz);
-  if (state.tuningHz === next) return;
+  if (state.tuningHz === next) return true;
+  if (typeof window !== "undefined" && !window.dispatchEvent(new Event(TUNING_REQUEST, { cancelable: true }))) return false;
   state = { ...state, tuningHz: next };
   try {
     localStorage.setItem(KEY_TUNING, String(next));
@@ -118,6 +120,7 @@ export function setTuningHz(hz: number): void {
     /* ignore */
   }
   emit();
+  return true;
 }
 
 /** React hook — 訂閱播放偏好, 任一播放器/設定改動 → 全部重繪。 */

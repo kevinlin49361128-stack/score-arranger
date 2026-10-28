@@ -223,7 +223,7 @@ export function RepertoireDialog({ onClose }: Props) {
           />
           <span style={{ fontSize: 11, color: "var(--fg-muted)" }}>
             {t("repertoire.results", {
-              filtered: filtered.length, total: REPERTOIRE.length,
+              filtered: filtered.length, total: allEntries.length,
             })}
           </span>
           {activeFilterCount > 0 && (
@@ -572,6 +572,7 @@ function toggle<T>(
 
 /** "String Quartet" → "stringQuartet" (給 i18n key 用) */
 function slugifyKey(s: string): string {
+  if (s.toLowerCase() === "12-tone") return "12-tone";
   return s
     .replace(/[\s+]+/g, " ")
     .trim()

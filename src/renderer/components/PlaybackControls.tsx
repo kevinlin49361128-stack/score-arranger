@@ -1,3 +1,4 @@
+import { useTuningGuard } from "../stores/tuningGuard";
 /**
  * PlaybackControls — 播放 / 暫停 / 停止 + 跟隨游標 + 進度條
  *
@@ -87,6 +88,7 @@ export function PlaybackControls(
   const humanizeRef = useRef(humanizeStrings);
   // 調音基準 A4 — 排程時讀 ref 拿當下值 (播放中改不影響已排程音)。
   const tuningHzRef = useRef(tuningHz);
+  useTuningGuard(() => state !== "idle");
   /** 範圍循環: loopStart/End 為 measure number (1-based), null = 不 loop */
   const [loopStart, setLoopStart] = useState<number | null>(null);
   const [loopEnd, setLoopEnd] = useState<number | null>(null);
@@ -303,6 +305,7 @@ export function PlaybackControls(
   const {
     ensureInstruments,
     disposeInstruments,
+    silenceInstruments,
     violinFilterRef,
     celloFilterRef,
     vscoBankRef,
@@ -317,12 +320,16 @@ export function PlaybackControls(
   // 「有聲音沒游標 / 有游標沒聲音」這類錯亂。ref 是同步的, 能擋住連點
   // (button disabled 依賴 re-render, 來不及擋住極快的第二下)。
   const playStartingRef = useRef(false);
+  const playbackGenerationRef = useRef(0);
 
   const scheduledIdsRef = useRef<number[]>([]);
   const rafIdRef = useRef<number | null>(null);
   const totalDurationRef = useRef<number>(0);
   /** 預計算的 measure 邊界時間表 (秒),index 0 = 第 1 小節起始 */
   const measureStartsRef = useRef<number[]>([]);
+  const sourceSecondsRef=useRef<(seconds:number)=>number>(()=>0);
+  const noteMidiRef=useRef<Midi|null>(null);
+  const sourceStartsRef=useRef<number[]>([]);
   /** 0.1.64 F3: 選段加速時 measureStarts 只含區段 → 還原真實小節號的 offset */
   const measureNumberOffsetRef = useRef<number>(0);
   /** 0.1.64 F3: 選段加速練習進行中 (rAF seek-loop 改由 per-pass restart 接管) */
@@ -348,6 +355,7 @@ export function PlaybackControls(
 
   useEffect(() => {
     return () => {
+      playbackGenerationRef.current++;
       stopAllScheduled();
       cancelRaf();
       disposeInstruments();
@@ -403,6 +411,7 @@ export function PlaybackControls(
   };
 
   const cancelRaf = () => {
+    useSessionStore.getState().setPlaybackRelativeQuarter(null);
     if (rafIdRef.current != null) {
       cancelAnimationFrame(rafIdRef.current);
       rafIdRef.current = null;
@@ -554,7 +563,7 @@ export function PlaybackControls(
       const progress = total > 0 ? Math.min(1, seconds / total) : 0;
       setPlaybackProgress(progress);
 
-      const measure = findMeasureAt(seconds);
+      let measure = findMeasureAt(seconds);
 
       // === 範圍循環 ===
       const lStart = loopStartRef.current;
@@ -572,10 +581,17 @@ export function PlaybackControls(
         if (seconds >= loopEndSec) {
           const loopStartSec = starts[startIdx] ?? 0;
           Tone.Transport.seconds = loopStartSec;
+          measure = findMeasureAt(loopStartSec);
           prevMeasure = -1;
         }
       }
 
+      const midi=noteMidiRef.current;
+      const sourceSeconds=sourceSecondsRef.current(Tone.Transport.seconds);
+      const sourceStart=sourceStartsRef.current[measure-1];
+      const relative=midi&&sourceStart!==undefined&&sourceSeconds>=sourceStart
+        ? (midi.header.secondsToTicks(sourceSeconds)-midi.header.secondsToTicks(sourceStart))/midi.header.ppq : null;
+      useSessionStore.getState().setPlaybackRelativeQuarter(relative);
       if (measure !== prevMeasure) {
         setPlaybackMeasure(measure);
         prevMeasure = measure;
@@ -608,6 +624,7 @@ export function PlaybackControls(
     }
 
     playStartingRef.current = true;
+    const playbackGeneration = ++playbackGenerationRef.current;
     setState("loading");
     setError(null);
     setActiveSide(side);
@@ -620,6 +637,7 @@ export function PlaybackControls(
             sourcePath ?? undefined,
           )
         : await window.scoreArranger.engine.toMidi();
+      if (playbackGeneration !== playbackGenerationRef.current) return;
       if (!res.ok || !res.data) {
         setError(res.error ?? t("playback.error.getMidiFailed"));
         setState("idle");
@@ -631,7 +649,9 @@ export function PlaybackControls(
       const midi = new Midi(midiBytes);
 
       await Tone.start();
+      if (playbackGeneration !== playbackGenerationRef.current) return;
       const router = await ensureInstruments();
+      if (playbackGeneration !== playbackGenerationRef.current) return;
 
       stopAllScheduled();
       Tone.Transport.position = 0;
@@ -650,6 +670,7 @@ export function PlaybackControls(
       } catch {
         /* listNavigation 失敗 → 假設無起拍 */
       }
+      if (playbackGeneration !== playbackGenerationRef.current) return;
       // 慢速練習 — 把所有時間軸 ×(1/rate). 注意要在 scheduling 跟 measure
       // starts 同時套用, 不然播放游標位置會跟聲音脫節。
       const stretch = 1 / playbackRate;
@@ -668,6 +689,9 @@ export function PlaybackControls(
       const countInBeats = countInBars > 0 ? countInBars * firstNumer : 0;
       const countInOffset = countInBeats * beatSec;
 
+      noteMidiRef.current=midi;
+      sourceStartsRef.current=computeMeasureStarts(midi,pickupQuarters);
+      sourceSecondsRef.current=(seconds)=>(seconds-countInOffset)/stretch;
       measureStartsRef.current = computeMeasureStarts(midi, pickupQuarters)
         .map((s) => s * stretch + countInOffset);
 
@@ -721,7 +745,7 @@ export function PlaybackControls(
           beatGrid, metroSoundId, trackPlayable, velGain,
           measureNumberOffsetRef, measureStartsRef, metronomeEnabledRef,
           metronomeVoiceRef, scheduledIdsRef, totalDurationRef, accelActiveRef,
-          drillRunRef,
+          drillRunRef, sourceSecondsRef,
         });
         startTracking();
         setState("playing");
@@ -761,10 +785,11 @@ export function PlaybackControls(
       startTracking();
       setState("playing");
     } catch (e) {
+      if (playbackGeneration !== playbackGenerationRef.current) return;
       setError(e instanceof Error ? e.message : String(e));
       setState("idle");
     } finally {
-      playStartingRef.current = false;
+      if (playbackGeneration === playbackGenerationRef.current) playStartingRef.current = false;
     }
   };
 
@@ -783,6 +808,8 @@ export function PlaybackControls(
   };
 
   const handleStop = () => {
+    playbackGenerationRef.current++;
+    playStartingRef.current = false;
     stopAllScheduled();
     cancelRaf();
     setPlaybackSyncBoth(false);
@@ -791,6 +818,15 @@ export function PlaybackControls(
     setState("idle");
     setActiveSide(null);
   };
+
+  // Hidden score panes remain mounted. Relinquish playback before another audio workspace starts.
+  const workspaceStopRef = useRef(() => { handleStop(); silenceInstruments(); });
+  workspaceStopRef.current = () => { handleStop(); silenceInstruments(); };
+  useEffect(() => {
+    const stop = () => workspaceStopRef.current();
+    window.addEventListener("sa:stop-score-playback", stop);
+    return () => window.removeEventListener("sa:stop-score-playback", stop);
+  }, []);
 
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
     if (state === "idle" || state === "loading") return;
@@ -1023,7 +1059,7 @@ export function PlaybackControls(
             <span aria-hidden style={{ fontWeight: 600 }}>A=</span>
             <select
               value={tuningHz}
-              onChange={(e) => setTuningHz(parseFloat(e.target.value))}
+              onChange={(e) => { if (!setTuningHz(Number(e.target.value))) window.alert("請先停止播放、收音或分析，再切換標準音。"); }}
               disabled={state !== "idle"}
               style={{
                 fontSize: 11,

@@ -48,6 +48,13 @@ export function useInstrumentEngine({
   const vibRateLfoRef = useRef<Tone.LFO | null>(null);
   /** 全局 reverb — 讓所有樂器有些空間感, 不再像乾的合成 sample. */
   const reverbRef = useRef<Tone.Reverb | null>(null);
+  // Each hook owns an output fence. Retiring this graph cannot silence another
+  // player's Tone context or the independent accompaniment AudioContext.
+  const outputRef = useRef<Tone.Gain | null>(null);
+  const graphGenerationRef = useRef(0);
+  const pendingEnsureRef = useRef<Promise<InstrumentRouter> | null>(null);
+  const pendingWaitsRef = useRef(new Set<() => void>());
+  const corePendingRef = useRef<Tone.Sampler[]>([]);
   /** 0.1.61: master brickwall limiter — 接在 reverb 之後、destination 之前.
    * 大鍵琴提升音量後 (見下) 密集和弦可能逼近 0dBFS; -1dB 限制器當保險,
    * 透明地擋住削波尖峰, 不影響一般段落。 */
@@ -82,26 +89,41 @@ export function useInstrumentEngine({
   const sampleLoadFailedRef = useRef(false);
 
   // 載入樂器
-  const ensureInstruments = async (): Promise<InstrumentRouter> => {
+  const initializeInstruments = async (generation: number): Promise<InstrumentRouter> => {
+    const current = () => generation === graphGenerationRef.current;
+    const assertCurrent = () => {
+      if (!current()) throw Error("已取消樂器準備");
+    };
+    const awaitCurrent = <T,>(promise: PromiseLike<T>): Promise<T> => new Promise((resolve, reject) => {
+      const waiters = pendingWaitsRef.current;
+      const cancelled = () => { waiters.delete(cancelled); reject(Error("已取消樂器準備")); };
+      if (!current()) { cancelled(); return; }
+      waiters.add(cancelled);
+      void Promise.resolve(promise).then((value) => {
+        waiters.delete(cancelled);
+        if (current()) resolve(value); else cancelled();
+      }, (error) => { waiters.delete(cancelled); reject(error); });
+    });
     // === 全局 reverb master bus ===
     // 所有樂器都先 connect 進 reverb, reverb → limiter → destination.
     // wet=0.12 讓房間感不會蓋掉旋律. decay=1.4 對應小室內樂的空間.
-    if (!limiterRef.current) {
-      limiterRef.current = new Tone.Limiter(-1).toDestination();
-    }
+    if (!outputRef.current) outputRef.current = new Tone.Gain(1).toDestination();
+    if (!limiterRef.current) limiterRef.current = new Tone.Limiter(-1).connect(outputRef.current);
     if (!reverbRef.current) {
       // 0.1.96 A2: 略放大房間 (decay 1.4→1.9) + preDelay 22ms 讓直達音與殘響分離,
       //   更接近小型音樂廳而非乾錄音室; wet 仍保守 (0.13) 避免蓋掉旋律清晰度.
       //   (真正的錄製廳堂 IR convolution 需外掛 IR 音檔, 列為 A2 後續資產升級.)
       const rv = new Tone.Reverb({ decay: 1.9, preDelay: 0.022, wet: 0.13 });
+      // Publish ownership before awaiting: stop/unmount must dispose pending IRs.
+      reverbRef.current = rv;
       rv.connect(limiterRef.current);
       // Tone.Reverb 用 async generate impulse response; 等它 ready 再返回
       try {
-        await rv.ready;
+        await awaitCurrent(rv.ready);
       } catch {
         /* ignore */
       }
-      reverbRef.current = rv;
+      assertCurrent();
     }
     const bus = reverbRef.current as Tone.Reverb;
 
@@ -185,10 +207,11 @@ export function useInstrumentEngine({
         workletsAreReady?: () => Promise<void>;
       };
       try {
-        await ctx.workletsAreReady?.();
+        await awaitCurrent(Promise.resolve(ctx.workletsAreReady?.()));
       } catch {
         /* 理論上 CSP 修好後不會走到; 失敗也不擋其餘樂器播放 */
       }
+      assertCurrent();
     }
     // Harpsichord 退路: Karplus-Strong 撥弦合成 (Tone.PluckSynth pool).
     // 取樣載入失敗或使用者關閉取樣時使用; 取樣可用時改用下方 Sampler.
@@ -223,6 +246,9 @@ export function useInstrumentEngine({
           onload: () => settle(),
           onerror: () => settle(),
         });
+        // Includes both core and background VSCO samplers. A cancellation can
+        // happen before they are selected into an instrument ref or bank.
+        corePendingRef.current.push(sampler);
         sampler.connect(bus);
         sampler.volume.value = volume;
         // 逾時保險: 20 秒還沒結算就放行 (避免 await 永遠卡死)
@@ -234,9 +260,10 @@ export function useInstrumentEngine({
       // QA harness 量同一份, 這裡改值會被 audio-qa 的 baseline 漂移斷言抓到。
       // 核心取樣優先用「隨 app 散布」的本地檔 (sa-samples://) — 零網路依賴、
       // 離線可用、不受 CDN 影響; 無本地取樣 (dev 未跑 fetch 腳本) 退回 CDN。
-      const localRoot = await window.scoreArranger.engine
+      const localRoot = await awaitCurrent(window.scoreArranger.engine
         .samplesLocalRoot()
-        .catch(() => null);
+        .catch(() => null));
+      assertCurrent();
       const fromCfg = (k: SamplerCfgKey) => {
         const c = SAMPLER_CONFIGS[k];
         return buildSampler(
@@ -257,7 +284,8 @@ export function useInstrumentEngine({
       const all = [
         piano, violin, cello, flute, clarinet, guitar, harp, harpsichord,
       ];
-      await Promise.all(all.map((x) => x.ready));
+      await awaitCurrent(Promise.all(all.map((x) => x.ready)));
+      assertCurrent();
 
       // 逐一結算: 真的載入完成 (.loaded) 才用取樣器, 否則回退該樂器合成器。
       pianoRef.current = piano.sampler.loaded
@@ -354,11 +382,15 @@ export function useInstrumentEngine({
         }
         vscoBankRef.current[key] = bank;
       };
-      void Promise.all(vscoAll.map((x) => x.ready)).then(() => {
+      void awaitCurrent(Promise.all(vscoAll.map((x) => x.ready))).then(() => {
+        if (!current()) return; // Disposed samplers must never re-enter a new bank.
         settleVsco("violin", vscoBuilds.violin, violinChainIn);
         // viola 共用 violin 的亮度/定位鏈 (v1 — 專屬鏈列為後續)
         settleVsco("viola", vscoBuilds.viola, violinChainIn);
         settleVsco("cello", vscoBuilds.cello, celloChainIn);
+      }).catch(() => {
+        // Background articulation is optional. If its graph was retired its
+        // nodes are already disposed; otherwise retain the core fallback.
       });
       fluteRef.current = flute.sampler.loaded
         ? flute.sampler
@@ -427,6 +459,7 @@ export function useInstrumentEngine({
         return "piano";
       },
       get: (key) => {
+        assertCurrent();
         if (key === "violin" || key === "viola") {
           // viola 無 nbrosowsky 取樣 → 底色退回 violin (與舊版行為一致);
           // VSCO viola bank 載入時由 schedule loop 覆蓋成真中提琴取樣。
@@ -451,35 +484,53 @@ export function useInstrumentEngine({
     };
   };
 
+  const ensureInstruments = (): Promise<InstrumentRouter> => {
+    if (pendingEnsureRef.current) return pendingEnsureRef.current;
+    const generation = graphGenerationRef.current;
+    const pending = initializeInstruments(generation).catch((error) => {
+      if (generation === graphGenerationRef.current) disposeInstruments();
+      throw error;
+    });
+    pendingEnsureRef.current = pending;
+    const settled = () => {
+      // An old completion must not clear a newer generation's in-flight work.
+      if (pendingEnsureRef.current === pending) pendingEnsureRef.current = null;
+    };
+    void pending.then(settled, settled);
+    return pending;
+  };
+
   const disposeInstruments = () => {
-      pianoRef.current?.dispose?.();
-      violinRef.current?.dispose?.();
-      celloRef.current?.dispose?.();
-      fluteRef.current?.dispose?.();
-      clarinetRef.current?.dispose?.();
-      guitarRef.current?.dispose?.();
-      harpRef.current?.dispose?.();
-      harpsichordRef.current?.dispose?.();
-      harpsichordFallbackRef.current?.dispose?.();
-      fallbackRef.current?.dispose?.();
-      violinFallbackRef.current?.dispose?.();
-      violinPhysicalRef.current?.dispose();
-      celloPhysicalRef.current?.dispose();
-      reverbRef.current?.dispose?.();
-      limiterRef.current?.dispose?.();
-      stringVibratoRef.current?.dispose?.();
-      violinFilterRef.current?.dispose?.();
-      celloFilterRef.current?.dispose?.();
-      violinPannerRef.current?.dispose?.();
-      celloPannerRef.current?.dispose?.();
-      for (const s of vscoPendingRef.current) s.dispose?.();
-      vscoPendingRef.current = [];
-      for (const bank of Object.values(vscoBankRef.current)) {
-        for (const artic of [bank.sustain, bank.staccato]) {
-          artic?.soft.dispose?.();
-          artic?.loud.dispose?.();
-        }
+      graphGenerationRef.current++;
+      pendingEnsureRef.current = null;
+      const pendingWaits = pendingWaitsRef.current;
+      pendingWaitsRef.current = new Set();
+      for (const cancel of [...pendingWaits]) cancel();
+      // Silence already-triggered envelopes/reverb BEFORE clearing references.
+      // Never reconnect this retired bus: a later ensure creates a fresh graph.
+      if (outputRef.current) {
+        outputRef.current.gain.value = 0;
+        outputRef.current.disconnect();
       }
+      // Aliased fallback refs and already-published samplers refer to the same
+      // nodes. Dispose each once; one faulty node must not abort remaining cleanup.
+      const owned = new Set([
+        pianoRef.current, violinRef.current, celloRef.current, fluteRef.current,
+        clarinetRef.current, guitarRef.current, harpRef.current, harpsichordRef.current,
+        harpsichordFallbackRef.current, fallbackRef.current, violinFallbackRef.current,
+        violinPhysicalRef.current, celloPhysicalRef.current, reverbRef.current,
+        limiterRef.current, outputRef.current, stringVibratoRef.current,
+        violinFilterRef.current, celloFilterRef.current, violinPannerRef.current,
+        celloPannerRef.current, vibDepthLfoRef.current, vibRateLfoRef.current,
+        ...corePendingRef.current, ...vscoPendingRef.current,
+        ...Object.values(vscoBankRef.current).flatMap((bank) =>
+          [bank.sustain.soft, bank.sustain.loud, bank.staccato?.soft, bank.staccato?.loud]),
+      ]);
+      for (const node of owned) {
+        try { node?.dispose(); } catch { /* The disconnected output is already silent. */ }
+      }
+      corePendingRef.current = [];
+      vscoPendingRef.current = [];
       vscoBankRef.current = {};
       pianoRef.current = null;
       violinRef.current = null;
@@ -496,20 +547,23 @@ export function useInstrumentEngine({
       celloPhysicalRef.current = null;
       reverbRef.current = null;
       limiterRef.current = null;
+      outputRef.current = null;
       violinFilterRef.current = null;
       celloFilterRef.current = null;
       violinPannerRef.current = null;
       celloPannerRef.current = null;
-      vibDepthLfoRef.current?.dispose();
       vibDepthLfoRef.current = null;
-      vibRateLfoRef.current?.dispose();
       vibRateLfoRef.current = null;
       stringVibratoRef.current = null;
+      samplesLoadedRef.current = false;
+      sampleLoadFailedRef.current = false;
   };
 
   return {
     ensureInstruments,
     disposeInstruments,
+    // Workspace handoff retires its audio graph, including pending initialization.
+    silenceInstruments: disposeInstruments,
     violinFilterRef,
     celloFilterRef,
     vscoBankRef,

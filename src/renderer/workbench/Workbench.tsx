@@ -14,6 +14,7 @@ import { PlaybackControls } from "../components/PlaybackControls";
 import { ExportMenu } from "../components/ExportMenu";
 import { ZoomControls } from "../components/ZoomControls";
 import { TimbreWorkspace } from "../timbre/TimbreWorkspace";
+import { AccompanimentWorkspace } from "../accompaniment/AccompanimentWorkspace";
 import "./workbench.css";
 export type ScoreView = "compare" | "target" | "source";
 interface WorkspaceOptions {
@@ -29,7 +30,7 @@ export function useWorkbench() {
 	return value;
 }
 export function Workbench({ children }: { children: ReactNode }) {
-	const [workspace, setWorkspace] = useState<"score" | "timbre">("score"),
+	const [workspace, setWorkspace] = useState<"score" | "timbre" | "accompaniment">("score"),
 		[drawer, setDrawer] = useState(false),
 		[view, setView] = useState<ScoreView>("compare"),
 		[syncScroll, setSyncScroll] = useState(true),
@@ -64,7 +65,11 @@ export function Workbench({ children }: { children: ReactNode }) {
 		window.addEventListener("keydown", key);
 		return () => window.removeEventListener("keydown", key);
 	}, []);
-	function switchWorkspace(next: "score" | "timbre") {
+	function switchWorkspace(next: "score" | "timbre" | "accompaniment") {
+		if (next !== "score") {
+			window.dispatchEvent(new CustomEvent("sa:stop-score-playback"));
+			setMetronomeOpen(false);
+		}
 		setPractice(false);
 		setWorkspace(next);
 	}
@@ -92,6 +97,12 @@ export function Workbench({ children }: { children: ReactNode }) {
 							onClick={() => switchWorkspace("timbre")}
 						>
 							音色分析
+						</button>
+						<button
+							aria-current={workspace === "accompaniment" ? "page" : undefined}
+							onClick={() => switchWorkspace("accompaniment")}
+						>
+							自動伴奏
 						</button>
 						<div className="workbench-practice">
 							<button
@@ -193,6 +204,12 @@ export function Workbench({ children }: { children: ReactNode }) {
 						<TimbreWorkspace
 							embedded
 							active={workspace === "timbre"}
+							onReturnToScore={() => switchWorkspace("score")}
+						/>
+					</div>
+					<div className="workbench-tone-stage" hidden={workspace !== "accompaniment"}>
+						<AccompanimentWorkspace
+							active={workspace === "accompaniment"}
 							onReturnToScore={() => switchWorkspace("score")}
 						/>
 					</div>

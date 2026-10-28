@@ -151,7 +151,7 @@ def clear_parse_cache() -> None:
 # 依內容 sha256 當 key — 與路徑/mtime 無關, 複製/搬移後仍命中。
 # 不相容 (IR 改版 / Python 升級) → 載入失敗時當 miss + 刪除, 不致命。
 # 安全: 只載入本程式自己寫的快取檔; cache dir 為使用者私有, 與既有信任模型一致。
-_PARSE_CACHE_VERSION = 3  # MIDI pitches are sounding; invalidate previously transposed IR.
+_PARSE_CACHE_VERSION = 4  # Recover opening sound@tempo; retain old cache files without reusing stale tempo.
 _PARSE_CACHE_BYTES_CAP = 200 * 1024 * 1024  # 200MB, 超過依 mtime LRU 淘汰
 _DISK_CACHE_DIR: Optional[Path] = None  # 測試可覆寫
 

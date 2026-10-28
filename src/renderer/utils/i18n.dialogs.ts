@@ -969,12 +969,12 @@ export const DIALOG_STRINGS: BiDict = {
   },
   "onboard.step1.hint": {
     "zh-TW":
-      "以下 5 首都已內建, 不需下載. 之後也可以從工具列「匯入」載入自己的譜.",
+      "以下範例都已內建, 不需下載. 之後也可以從工具列「匯入」載入自己的譜.",
     en:
-      "All five below are built in — no download needed. You can also load "
+      "All samples below are built in — no download needed. You can also load "
       + "your own score later via \"Import\" in the toolbar.",
     ja:
-      "以下の 5 曲はいずれも内蔵されており、ダウンロードは不要です。"
+      "以下のサンプルはいずれも内蔵されており、ダウンロードは不要です。"
       + "ご自身の楽譜は、後でツールバーの「インポート」から読み込めます。",
   },
 

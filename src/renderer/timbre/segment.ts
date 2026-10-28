@@ -15,18 +15,20 @@ const quantile = (sorted: number[], fraction: number): number => {
 		hi = Math.ceil(position);
 	return sorted[lo] + (sorted[hi] - sorted[lo]) * (position - lo);
 };
-/** Conservative one-second, single-pitch candidates. Rejection preserves manual selection. */
+/** Conservative single-pitch candidates (default one second). Rejection preserves manual selection. */
 export function suggestSegment(
 	samples: Float32Array,
 	rate: number,
+	windowSeconds = 1,
 ): SegmentSuggestion {
 	if (
 		!Number.isFinite(rate) ||
 		rate < 1000 ||
-		samples.length < rate ||
+		!Number.isFinite(windowSeconds) || windowSeconds < 0.75 || windowSeconds > 1 ||
+		samples.length < Math.ceil(rate * windowSeconds) ||
 		samples.some((v) => !Number.isFinite(v))
 	)
-		throw Error("請提供至少一秒的有效錄音");
+		throw Error(`請提供至少 ${windowSeconds} 秒的有效錄音`);
 	const step = Math.floor(rate / 10),
 		levels: number[] = [];
 	for (let i = 0; i + step <= samples.length; i += step) {
@@ -34,9 +36,10 @@ export function suggestSegment(
 		for (let j = i; j < i + step; j++) sum += samples[j] ** 2;
 		levels.push(Math.sqrt(sum / step));
 	}
+	const levelCount = Math.floor(windowSeconds * 10);
 	const means = Array.from(
-		{ length: Math.max(0, levels.length - 9) },
-		(_, i) => levels.slice(i, i + 10).reduce((a, b) => a + b) / 10,
+		{ length: Math.max(0, levels.length - levelCount + 1) },
+		(_, i) => levels.slice(i, i + levelCount).reduce((a, b) => a + b) / levelCount,
 	);
 	// A relative gate on sustained level, not a calibrated noise floor.
 	const floor = Math.max(
@@ -46,7 +49,7 @@ export function suggestSegment(
 	let size = 256;
 	while (size < rate * 0.12 && size < 16384) size *= 2;
 	if (size > samples.length)
-		throw Error("找不到可靠的一秒單音長音，請手動選區或重錄穩定長音");
+		throw Error("找不到可靠的單音長音區段，請手動選區或重錄穩定長音");
 	const detector = PitchDetector.forFloat32Array(size);
 	// Cache overlapping frames once; all checks stay in the background Worker.
 	const pitches: { hz: number; clarity: number }[] = [];
@@ -61,7 +64,7 @@ export function suggestSegment(
 		);
 		pitches.push({ hz, clarity });
 	}
-	const frameCount = Math.floor((rate - size) / step) + 1;
+	const frameCount = Math.floor((rate * windowSeconds - size) / step) + 1;
 	let best: SegmentSuggestion | null = null,
 		bestCost = Infinity;
 	for (let i = 0; i < means.length; i++) {
@@ -81,8 +84,8 @@ export function suggestSegment(
 		if (spread > 75 || logs.some((value) => Math.abs(value - center) > 70))
 			continue;
 		const variance =
-			levels.slice(i, i + 10).reduce((sum, v) => sum + (v - mean) ** 2, 0) /
-			(10 * mean * mean);
+			levels.slice(i, i + levelCount).reduce((sum, v) => sum + (v - mean) ** 2, 0) /
+			(levelCount * mean * mean);
 		if (variance > 0.25) continue;
 		const cost = variance + spread / 750 + (1 - coverage);
 		if (cost >= bestCost) continue;
@@ -90,7 +93,7 @@ export function suggestSegment(
 		const start = (i * step) / rate;
 		best = {
 			start,
-			end: start + 1,
+			end: start + windowSeconds,
 			hz: 2 ** (center / 1200),
 			clarity: valid.reduce((sum, p) => sum + p.clarity, 0) / valid.length,
 			coverage,
@@ -99,7 +102,7 @@ export function suggestSegment(
 	}
 	if (!best)
 		throw Error(
-			"找不到可靠的一秒單音長音：可能跨音、信心不足或電平不穩定。請手動選區或重錄，原選區未變更",
+			"找不到可靠的單音長音區段：可能跨音、信心不足或電平不穩定。請手動選區或重錄，原選區未變更",
 		);
 	return best;
 }

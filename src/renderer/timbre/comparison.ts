@@ -23,15 +23,15 @@ export function groupKey(r: Measurement): string {
 			] as const
 		).map((k) => r.profile[k]),
 		r.string,
-		normalizedPitch(r.pitch),
+		normalizedPitch(r.pitch, r.tuningHz),
 		r.dynamic,
 		r.technique,
 		r.notes,
 	]);
 }
-function normalizedPitch(pitch: string): number | string {
+function normalizedPitch(pitch: string, a4 = 440): number | string {
 	try {
-		return Math.round(pitchHz(pitch) * 1000) / 1000;
+		return Math.round(pitchHz(pitch, a4) * 1000) / 1000;
 	} catch {
 		return pitch;
 	}
@@ -53,7 +53,7 @@ export function warnings(
 ): string[] {
 	const result: string[] = [];
 	if (a.id === b.id) result.push("目前選了同一次測量，請選兩次不同測量。");
-	if (normalizedPitch(a.pitch) !== normalizedPitch(b.pitch))
+	if (normalizedPitch(a.pitch,a.tuningHz) !== normalizedPitch(b.pitch,b.tuningHz))
 		result.push("音高不同：僅供觀察，請優先比較同音高。");
 	if (a.profile.instrument !== b.profile.instrument)
 		result.push("琴的設定檔不同，無法直接歸因於琴弦差異。");

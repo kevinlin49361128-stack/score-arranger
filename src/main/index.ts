@@ -84,6 +84,19 @@ import {
 } from "./llm";
 
 const isDev = !app.isPackaged;
+// Explicit local acceptance mode: never shares the installed application's data.
+const isolatedAcceptance = process.env.SCORE_ARRANGER_ACCEPTANCE === "1";
+const isolatedRehearsal = process.env.SCORE_ARRANGER_REHEARSAL === "1" && !isolatedAcceptance;
+const isolatedLocal = isolatedAcceptance || isolatedRehearsal;
+const acceptanceTitle = isolatedAcceptance
+  ? "Score Arranger — QA 驗收（強制靜音）"
+  : "Score Arranger — 正常伴奏版（獨立資料／可出聲）";
+if (isolatedAcceptance) {
+  app.setPath("userData", join(app.getPath("appData"), "Score Arranger Acceptance"));
+  app.commandLine.appendSwitch("mute-audio");
+} else if (isolatedRehearsal) {
+  app.setPath("userData", join(app.getPath("appData"), "Score Arranger Rehearsal"));
+}
 
 // ── 隨 app 散布的核心取樣 (sa-samples:// scheme) ──
 // 為何自訂 scheme 而非 file://: Chromium 的 fetch() 不支援 file: scheme,
@@ -127,7 +140,7 @@ async function createWindow(): Promise<BrowserWindow> {
   const win = new BrowserWindow({
     width: 1400,
     height: 900,
-    title: "Score Arranger",
+    title: isolatedLocal ? acceptanceTitle : "Score Arranger",
     webPreferences: {
       // 編譯後 preload.js 與 index.js 在同一目錄 (dist/main/main/)
       preload: resolve(__dirname, "preload.js"),
@@ -138,6 +151,25 @@ async function createWindow(): Promise<BrowserWindow> {
       sandbox: true,
     },
   });
+
+  if (isolatedLocal) {
+    win.webContents.setAudioMuted(isolatedAcceptance);
+    win.on("page-title-updated", (event) => {
+      event.preventDefault();
+      win.setTitle(acceptanceTitle);
+    });
+    win.webContents.on("did-finish-load", () => win.setTitle(acceptanceTitle));
+  }
+
+  if (isolatedRehearsal) {
+    // Local signal-chain diagnostics only; no audio samples or user data.
+    win.webContents.on("audio-state-changed", (event) => {
+      console.info("[rehearsal-audio]", JSON.stringify({
+        audible: event.audible,
+        muted: win.webContents.isAudioMuted(),
+      }));
+    });
+  }
 
   // 安全: window.open / target=_blank → 一律阻止繼承 webPreferences, 改用
   // shell.openExternal 把連結交給系統瀏覽器 (跳脫 app sandbox).
@@ -730,9 +762,12 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler(
     (_wc, permission, callback) => {
       // 只准 media (mic + camera, 我們其實只用 mic). 其他一律拒.
-      callback(permission === "media");
+      callback(!isolatedLocal && permission === "media");
     },
   );
+  if (isolatedLocal) {
+    session.defaultSession.setPermissionCheckHandler(() => false);
+  }
   registerSamplesProtocol();
   registerIpcHandlers();
   const win = await createWindow();
@@ -753,7 +788,7 @@ app.whenReady().then(async () => {
  * dev mode (npm run dev) 跳過 — 沒打包不會有正確 channel.
  */
 function setupAutoUpdater(win: BrowserWindow): void {
-  if (isDev) return;
+  if (isDev || isolatedLocal) return;
   // 延後 import 避免 dev mode 也載入 (electron-updater 會抓 app.isPackaged)
   let autoUpdater: any;
   try {

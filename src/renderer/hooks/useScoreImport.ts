@@ -26,7 +26,6 @@ export function useScoreImport({ amtEngine, setOmrPdfPath }: {
    */
   const finishImportFromScorePath = async (scorePath: string) => {
     try {
-      setSourcePath(scorePath);
       setLoading(true, tr("toolbar.loading.scoreSize"));
       // 大譜偵測: >800 measures 自動切前 200 小節預覽 (改編仍走完整譜).
       let maxMeasures: number | undefined;
@@ -55,7 +54,17 @@ export function useScoreImport({ amtEngine, setOmrPdfPath }: {
         scorePath, maxMeasures, 1,
       );
       if (xmlRes.ok && xmlRes.data) {
+        // Only publish a new source after successful conversion. A failed
+        // import must not advertise readiness or replace the current score.
+        setSourcePath(scorePath);
         setSourceMusicXML(xmlRes.data);
+        setAnalysis(null);
+        setArrangement(null);
+        setTargetMusicXML(null);
+        useSessionStore.getState().setArrangementIssues([]);
+        useSessionStore.getState().setHistoryFlags(false, false);
+        setError(null);
+        setMode("setup");
         if (maxMeasures && totalMeasures > maxMeasures) {
           useSessionStore.getState().setSourceSlice({
             startMeasure: 1,
@@ -80,7 +89,6 @@ export function useScoreImport({ amtEngine, setOmrPdfPath }: {
   const runImport = async (path: string) => {
     try {
       setError(null);
-      setMode("setup");
       if (!activeTabId && tabs.length === 0) {
         newTab();
       }

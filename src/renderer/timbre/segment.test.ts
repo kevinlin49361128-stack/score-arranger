@@ -99,3 +99,19 @@ it("不因背景低電平更平穩就略過較響的長音", () => {
 	expect(result.start).toBeGreaterThanOrEqual(2);
 	expect(result.hz).toBeCloseTo(440, 0);
 });
+
+it("短錄音可明確選用 0.8 秒分析窗，四條空弦均不越界", () => {
+ for (const hz of [195.997718, 293.664768, 440, 659.255114]) {
+  const samples = tone(0.96, () => hz, () => 0.2, 48000);
+  expect(() => suggestSegment(samples, 48000)).toThrow();
+  const result = suggestSegment(samples, 48000, 0.8);
+  expect(result.end - result.start).toBeCloseTo(0.8);
+  expect(result.end).toBeLessThanOrEqual(samples.length / 48000);
+  expect(Math.abs(1200 * Math.log2(result.hz / hz))).toBeLessThan(5);
+ }
+});
+it("短分析窗仍拒絕靜音、跨音及無效視窗", () => {
+ expect(() => suggestSegment(new Float32Array(48000), 48000, 0.8)).toThrow();
+ expect(() => suggestSegment(tone(0.96, t => t < 0.45 ? 440 : 659), 16000, 0.8)).toThrow();
+ for (const window of [0, 0.5, 2, NaN]) expect(() => suggestSegment(tone(1, () => 440), 16000, window)).toThrow();
+});

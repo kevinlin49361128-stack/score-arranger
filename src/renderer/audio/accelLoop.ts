@@ -5,6 +5,7 @@ import type { InstrumentRouter } from "./playbackSupport";
 
 export interface AccelLoopOptions {
   midi: Midi;
+  sourceSecondsRef?: {current:(seconds:number)=>number};
   router: InstrumentRouter;
   /** 未縮放的各小節起始秒 (computeMeasureStarts 的結果) */
   unstretched: number[];
@@ -39,7 +40,7 @@ export function startAccelLoop({
   loopAccelStep, loopAccelMax, beatGrid, metroSoundId, trackPlayable, velGain,
   measureNumberOffsetRef, measureStartsRef, metronomeEnabledRef,
   metronomeVoiceRef, scheduledIdsRef, totalDurationRef, accelActiveRef,
-  drillRunRef,
+  drillRunRef, sourceSecondsRef,
 }: AccelLoopOptions): void {
   const sIdx = Math.max(0, loopStart - 1);
   const regionStartSec = unstretched[sIdx] ?? 0;
@@ -65,7 +66,8 @@ export function startAccelLoop({
   const maxBpm = Math.max(curBpm, loopAccelMax);
 
   const playPass = () => {
-    const st = baseBpm / curBpm; // = 1 / rate
+    const st = baseBpm / curBpm;
+    if(sourceSecondsRef)sourceSecondsRef.current=seconds=>regionStartSec+seconds/st; // = 1 / rate
     Tone.Transport.pause();
     Tone.Transport.cancel(0);
     scheduledIdsRef.current = [];

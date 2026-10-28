@@ -75,7 +75,8 @@ describe("scheduleTracks", () => {
     const baroque = setup({ tuningHz: 415 });
     scheduleTracks(baroque.options);
     scheduled[0].cb(0);
-    expect(baroque.played[0].pitch as number).toBeCloseTo(440 * 415 / 440, 5);
+    expect(baroque.played[0].pitch as number).toBeCloseTo(415, 5);
+    const orchestra=setup({tuningHz:442}); scheduleTracks(orchestra.options); scheduled[0].cb(0); expect(orchestra.played[0].pitch).toBeCloseTo(442,5);
   });
 
   it("velocity 乘上聲部增益並以 1 為上限", () => {

@@ -323,6 +323,7 @@ export interface ExportFileResult {
 }
 
 export interface LoadProjectResult {
+  tempo?: ScoreTempo;
   source_path: string;
   arrangement: {
     arrangement_id: string;

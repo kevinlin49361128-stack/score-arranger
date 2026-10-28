@@ -37,10 +37,11 @@ export function MeasureEditor(
   /** 當前選定事件 (用於鍵盤 ↑/↓ 轉調) */
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [showLLM, setShowLLM] = useState(false);
+  const arrangement = useSessionStore((s) => s.arrangement);
 
   // MIDI 輸入: 按外接鍵盤 → 修改 selected event 的音高為該鍵
   const midiState = useMidiInput((midi) => {
-    if (measure == null || !selectedKey) return;
+    if (measure == null || !arrangement || !selectedKey || busyKey) return;
     const ev = events.find(
       (x) => `${x.part_id}-${x.voice_id}-${x.event_index}` === selectedKey,
     );
@@ -55,7 +56,7 @@ export function MeasureEditor(
     const semitones = midi - curMidi;
     if (semitones === 0) return;
     doEdit(ev, "transpose", { semitones });
-  });
+  }, measure != null && !!arrangement);
   const setTargetMusicXML = useSessionStore((s) => s.setTargetMusicXML);
   const setArrangementIssues = useSessionStore(
     (s) => s.setArrangementIssues,
@@ -63,7 +64,6 @@ export function MeasureEditor(
   const setHistoryFlags = useSessionStore((s) => s.setHistoryFlags);
   const setGlobalLoading = useSessionStore((s) => s.setLoading);
   const setError = useSessionStore((s) => s.setError);
-  const arrangement = useSessionStore((s) => s.arrangement);
 
   const fetchEvents = async (m: number) => {
     setLoading(true);
@@ -310,7 +310,7 @@ export function MeasureEditor(
           🤖
         </button>
         <button
-          onClick={onClose}
+          onClick={() => { midiState.disable(); onClose(); }}
           style={{
             padding: "4px 10px",
             border: "1px solid var(--button-border)",
@@ -324,6 +324,26 @@ export function MeasureEditor(
           {t("measureEdit.close")}
         </button>
       </header>
+      <div style={{ padding: "8px 14px", borderBottom: "1px solid var(--border)", fontSize: 12 }}>
+        <button
+          type="button"
+          style={sm}
+          onClick={() => {
+            if (midiState.enabled || midiState.connecting) midiState.disable();
+            else void midiState.enable();
+          }}
+        >
+          {t(midiState.connecting ? "measureEdit.midiCancel" : midiState.enabled ? "measureEdit.midiDisable" : "measureEdit.midiEnable")}
+        </button>
+        <span role="status" style={{ display: "block", marginTop: 4 }}>
+          {midiState.connecting ? t("measureEdit.midiConnecting") : midiState.enabled
+            ? midiState.devices.length > 0
+              ? t("measureEdit.midiTooltip", { devices: midiState.devices.join(", ") })
+              : t("measureEdit.midiNoDevices")
+            : t("measureEdit.midiInactive")}
+        </span>
+        {midiState.error && <div role="alert" style={{ marginTop: 4 }}>{midiState.error}</div>}
+      </div>
       <div style={{ flex: 1, overflow: "auto" }}>
         {loading && (
           <div style={{ padding: 16, color: "var(--fg-tertiary)", fontSize: 13 }}>

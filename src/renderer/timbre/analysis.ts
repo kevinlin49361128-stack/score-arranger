@@ -1,3 +1,4 @@
+import { safeTuning } from "../utils/tuning";
 /** Local, uncalibrated recording-chain measurements. Never normalize source samples. */
 export interface Metrics {
 	rms: number;
@@ -14,14 +15,14 @@ export interface Metrics {
 export function dbfs(value: number): number | null {
 	return value > 0 ? 20 * Math.log10(value) : null;
 }
-export function pitchHz(pitch: string): number {
+export function pitchHz(pitch: string, a4 = 440): number {
 	const match = /^([A-G])(#|b)?([0-8])$/.exec(pitch.trim());
 	if (!match) throw new Error("音高請填 C4、F#5 或 G5 等格式");
 	const semitone = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[
 		match[1] as "C"
 	];
 	return (
-		440 *
+		safeTuning(a4) *
 		2 **
 			(((Number(match[3]) + 1) * 12 +
 				semitone +
@@ -99,7 +100,7 @@ export function analyze(
 	if (samples.some((v) => Math.abs(v) >= 0.999))
 		warnings.push("原始錄音接近或已削波，請降低錄音增益");
 	if (rms < 0.0001) warnings.push("區段靜音或電平過低");
-	if (end - start < 1 - 1 / rate) warnings.push("區段少於一秒，建議錄製較長的穩定長音");
+	if (end - start < 1 - 1 / rate) warnings.push("區段少於一秒，頻譜與泛音估計可能較不穩定");
 	const levels: number[] = [];
 	for (
 		let i = 0;

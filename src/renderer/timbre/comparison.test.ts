@@ -93,3 +93,7 @@ describe("比較群組與換弦條件", () => {
 		expect(result).toContain("相同弦別");
 	});
 });
+
+it("舊記錄維持440，415同音名不混進同音高重測群組",()=>{
+ const legacy=take(), standard=take({tuningHz:440}),baroque=take({tuningHz:415});expect(groupKey(legacy)).toBe(groupKey(standard));expect(groupKey(legacy)).not.toBe(groupKey(baroque));expect(warnings(legacy,baroque,"strings").join()).toContain("音高不同");
+});

@@ -62,4 +62,5 @@ export const suggestBackground = (
 	samples: Float32Array,
 	rate: number,
 	signal?: AbortSignal,
-) => run<SegmentSuggestion>({ samples, rate, kind: "suggest" }, signal);
+	windowSeconds = 1,
+) => run<SegmentSuggestion>({ samples, rate, windowSeconds, kind: "suggest" }, signal);

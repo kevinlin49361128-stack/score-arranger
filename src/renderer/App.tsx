@@ -164,6 +164,7 @@ function ScoreWorkspace() {
   }) => {
     try {
       if (!useSessionStore.getState().activeTabId) newTab();
+      useSessionStore.getState().setEnsembleChoice({ target: config.ensemble, players: null });
       setSourcePath(config.corpusPath);
       setError(null);
       setMode("setup");

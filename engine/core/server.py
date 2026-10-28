@@ -2177,6 +2177,7 @@ def _method_load_project(params: dict[str, Any]) -> dict:
         },
         "target_musicxml": target_xml,
         "issues": _serialize_issues(new_issues),
+        "tempo": _serialize_tempo(target_score),
         # Track①: 把專案存的練習設定回吐, 前端寫回 localStorage 供 PlaybackControls 還原。
         "practice": project.get("practice") or {},
         # slice 4a: 排練筆記回吐, 前端寫回 rehearsalNotesStore。

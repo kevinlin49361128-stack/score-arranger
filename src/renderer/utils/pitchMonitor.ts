@@ -1,3 +1,5 @@
+import { frequencyMidi, midiHz } from "../utils/tuning";
+import { getPlaybackPrefs } from "../stores/playbackPrefsStore";
 /**
  * Explicit microphone lifecycle: AudioWorklet captures raw frames on the audio clock.
  * Pitchy estimates monophonic pitch on receipt (~30 Hz); no recording is persisted.
@@ -32,6 +34,7 @@ export interface PitchMonitorOptions {
 }
 
 export class PitchMonitor {
+ private readonly tuningHz = getPlaybackPrefs().tuningHz;
 	private generation = 0;
 	private startTask: Promise<void> | null = null;
 	private audioCtx: AudioContext | null = null;
@@ -122,7 +125,7 @@ export class PitchMonitor {
 					context.sampleRate,
 				);
 				const valid = clarity >= this.opts.minClarity && hz > 30 && hz < 4000;
-				const midi = valid ? Math.round(69 + 12 * Math.log2(hz / 440)) : null;
+				const midi = valid ? Math.round(frequencyMidi(hz, this.tuningHz)) : null;
 				const sample: PitchSample = {
 					t: origin + data.time * 1000,
 					hz: valid ? hz : null,
@@ -130,7 +133,7 @@ export class PitchMonitor {
 					cents:
 						midi === null
 							? null
-							: 1200 * Math.log2(hz / (440 * 2 ** ((midi - 69) / 12))),
+							: 1200 * Math.log2(hz / (midiHz(midi, this.tuningHz))),
 					clarity,
 					onset: data.onset,
 					rms: data.rms,

@@ -6,7 +6,7 @@ self.onmessage = (event: MessageEvent) => {
 		self.postMessage({
 			result:
 				kind === "suggest"
-					? suggestSegment(samples, rate)
+					? suggestSegment(samples, rate, event.data.windowSeconds)
 					: analyze(samples, rate, start, end, fundamental),
 		});
 	} catch (error) {

@@ -60,3 +60,12 @@ scripts/.build/
 # OMR 合成評估: PDF 與 Audiveris 工作目錄可由 omr_synth_eval.py 重產
 evaluation/omr-synth/*.pdf
 evaluation/omr-synth/*.audiveris/
+
+# Codex 實驗/驗收的可重產物與隔離環境
+experiments/*/artifacts/
+experiments/*/.venv/
+experiments/*/.cache/
+docs/*/isolated-profile/
+docs/**/backup/
+docs/**/*-backup/
+engine/build-pyi/

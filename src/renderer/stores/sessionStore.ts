@@ -1,3 +1,4 @@
+import { type EnsembleChoice, defaultEnsembleChoice, restoreEnsembleChoice } from "../utils/ensembleChoice";
 /**
  * Session Store — 整個改編 session 的狀態管理 (Zustand)
  *
@@ -48,6 +49,12 @@ export interface ArrangementVariant {
 
 /** 單一 Tab 快照 — 只記顯示用的核心狀態, server-side state 仍是單一 */
 export interface TabSnapshot {
+  /** In-memory derived state; disk restoration still uses the saved project. */
+  analysis?: AnalysisReport | null;
+  arrangement?: ArrangementResult | null;
+  arrangementIssues?: ArrangementIssue[];
+  mode?: AppMode;
+  ensembleChoice?: EnsembleChoice;
   id: string;
   label: string;
   sourcePath: string | null;
@@ -155,6 +162,7 @@ function saveZoom(z: number): void {
 }
 
 interface PersistedTab {
+  ensembleChoice?: EnsembleChoice;
   id: string;
   label: string;
   sourcePath: string | null;
@@ -173,6 +181,7 @@ function saveTabsToStorage(tabs: TabSnapshot[], activeId: string | null): void {
       label: t.label,
       sourcePath: t.sourcePath,
       variants: t.variants,
+      ensembleChoice: t.ensembleChoice,
     }));
     window.localStorage?.setItem(
       TABS_STORAGE_KEY,
@@ -202,6 +211,7 @@ function loadTabsFromStorage(): {
         sourcePath: p.sourcePath,
         sourceMusicXML: null, // lazy-load on switch
         targetMusicXML: null,
+        ensembleChoice: restoreEnsembleChoice(p.ensembleChoice),
         variants: p.variants, // slice 4b: 還原 A/B 版本
       })),
       activeId: parsed.activeId,
@@ -245,6 +255,8 @@ function deriveLabel(sourcePath: string | null): string {
 }
 
 interface SessionState {
+  ensembleChoice: EnsembleChoice;
+  setEnsembleChoice: (choice: EnsembleChoice) => void;
   // 來源檔案
   sourcePath: string | null;
   setSourcePath: (path: string | null) => void;
@@ -335,6 +347,8 @@ interface SessionState {
 
   // 播放中的當前小節 (即時更新, 不平滑捲動)
   playbackMeasure: number | null;
+  playbackRelativeQuarter: number | null;
+  setPlaybackRelativeQuarter: (q: number | null) => void;
   setPlaybackMeasure: (m: number | null) => void;
 
   // 哪邊面板正在播放 (互斥, Tone.Transport 是 singleton)
@@ -446,6 +460,12 @@ if (_initialTabs.activeId && typeof window !== "undefined") {
 }
 
 export const useSessionStore = create<SessionState>((set, get) => ({
+  ensembleChoice: restoreEnsembleChoice(_activeRestored?.ensembleChoice),
+  setEnsembleChoice: (choice) => {
+    const ensembleChoice = restoreEnsembleChoice(choice);
+    set((s) => ({ ensembleChoice, tabs: s.tabs.map((t) => t.id === s.activeTabId ? { ...t, ensembleChoice } : t) }));
+    saveTabsToStorage(get().tabs, get().activeTabId);
+  },
   sourcePath: _activeRestored?.sourcePath ?? null,
   setSourcePath: (path) => set({ sourcePath: path }),
 
@@ -522,7 +542,9 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   setPracticeHandFocus: (f) => set({ practiceHandFocus: f }),
 
   playbackMeasure: null,
-  setPlaybackMeasure: (m) => set({ playbackMeasure: m }),
+  playbackRelativeQuarter: null,
+  setPlaybackRelativeQuarter: (q) => set({playbackRelativeQuarter:q}),
+  setPlaybackMeasure: (m) => set({ playbackMeasure: m, ...(m===null?{playbackRelativeQuarter:null}:{}) }),
   activePlaybackSide: null,
   setActivePlaybackSide: (s) => set({ activePlaybackSide: s }),
   playbackSyncBoth: false,
@@ -545,6 +567,11 @@ export const useSessionStore = create<SessionState>((set, get) => ({
                   sourcePath: s.sourcePath,
                   sourceMusicXML: s.sourceMusicXML,
                   targetMusicXML: s.targetMusicXML,
+                  analysis: s.analysis,
+                  arrangement: s.arrangement,
+                  arrangementIssues: s.arrangementIssues,
+                  mode: s.mode,
+                  ensembleChoice: s.ensembleChoice,
                   label: deriveLabel(s.sourcePath),
                 }
               : t,
@@ -560,6 +587,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       return {
         tabs: [...updatedTabs, newTab],
         activeTabId: id,
+        ensembleChoice: defaultEnsembleChoice(),
         sourcePath: null,
         sourceMusicXML: null,
         targetMusicXML: null,
@@ -595,6 +623,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         return {
           tabs,
           activeTabId: null,
+          ensembleChoice: defaultEnsembleChoice(),
           sourcePath: null,
           sourceMusicXML: null,
           targetMusicXML: null,
@@ -609,12 +638,14 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       return {
         tabs,
         activeTabId: fallback.id,
+        ensembleChoice: restoreEnsembleChoice(fallback.ensembleChoice),
         sourcePath: fallback.sourcePath,
         sourceMusicXML: fallback.sourceMusicXML,
         targetMusicXML: fallback.targetMusicXML,
-        analysis: null,
-        arrangement: null,
-        arrangementIssues: [],
+        analysis: fallback.analysis ?? null,
+        arrangement: fallback.arrangement ?? null,
+        arrangementIssues: fallback.arrangementIssues ?? [],
+        mode: fallback.mode ?? (fallback.sourcePath ? "arrange" : "setup"),
         highlightedMeasure: null,
         playbackMeasure: null,
       };
@@ -633,6 +664,11 @@ export const useSessionStore = create<SessionState>((set, get) => ({
             sourcePath: s.sourcePath,
             sourceMusicXML: s.sourceMusicXML,
             targetMusicXML: s.targetMusicXML,
+                  analysis: s.analysis,
+                  arrangement: s.arrangement,
+                  arrangementIssues: s.arrangementIssues,
+                  mode: s.mode,
+                  ensembleChoice: s.ensembleChoice,
             label: deriveLabel(s.sourcePath),
           };
         }
@@ -643,18 +679,19 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       return {
         tabs: updatedTabs,
         activeTabId: id,
+        ensembleChoice: restoreEnsembleChoice(target.ensembleChoice),
         sourcePath: target.sourcePath,
         sourceMusicXML: target.sourceMusicXML,
         targetMusicXML: target.targetMusicXML,
-        // 切換 tab 後其他衍生狀態清空 (server 端的 session 有自己的 history)
-        analysis: null,
-        arrangement: null,
-        arrangementIssues: [],
+        // Restore the matching tab rather than displaying an empty issue list.
+        analysis: target.analysis ?? null,
+        arrangement: target.arrangement ?? null,
+        arrangementIssues: target.arrangementIssues ?? [],
         canUndo: false,
         canRedo: false,
         highlightedMeasure: null,
         playbackMeasure: null,
-        mode: target.sourcePath ? "arrange" : "setup",
+        mode: target.mode ?? (target.sourcePath ? "arrange" : "setup"),
       };
     });
     notifyActiveSession(id);
@@ -672,6 +709,11 @@ export const useSessionStore = create<SessionState>((set, get) => ({
                 sourcePath: s.sourcePath,
                 sourceMusicXML: s.sourceMusicXML,
                 targetMusicXML: s.targetMusicXML,
+                  analysis: s.analysis,
+                  arrangement: s.arrangement,
+                  arrangementIssues: s.arrangementIssues,
+                  mode: s.mode,
+                  ensembleChoice: s.ensembleChoice,
                 label: deriveLabel(s.sourcePath),
               }
             : t,

@@ -1060,6 +1060,24 @@ export const EDITING_STRINGS: BiDict = {
     en: "MIDI: {devices} connected — press a key to replace the selected pitch",
     ja: "MIDI: {devices} 接続済み — キーを押すと選択中の音高を置き換えます",
   },
+  "measureEdit.midiEnable": {
+    "zh-TW": "啟用 MIDI 輸入", en: "Enable MIDI input", ja: "MIDI 入力を有効にする",
+  },
+  "measureEdit.midiDisable": {
+    "zh-TW": "停用 MIDI 輸入", en: "Disable MIDI input", ja: "MIDI 入力を無効にする",
+  },
+  "measureEdit.midiCancel": {
+    "zh-TW": "取消 MIDI 連線", en: "Cancel MIDI connection", ja: "MIDI 接続をキャンセル",
+  },
+  "measureEdit.midiConnecting": {
+    "zh-TW": "等待 MIDI 權限回應…", en: "Waiting for MIDI permission…", ja: "MIDI の許可を待っています…",
+  },
+  "measureEdit.midiNoDevices": {
+    "zh-TW": "MIDI 已啟用，等待輸入裝置。", en: "MIDI enabled; waiting for an input device.", ja: "MIDI は有効です。入力機器を待っています。",
+  },
+  "measureEdit.midiInactive": {
+    "zh-TW": "按啟用才連線；關閉編輯器或離開工作區後會停用。", en: "Connect only when enabled; closing the editor or leaving the workspace disconnects MIDI.", ja: "有効にすると接続します。エディターを閉じるか作業画面を離れると切断します。",
+  },
   "measureEdit.llmTooltip": {
     "zh-TW": "用 Claude AI 問改編建議",
     en: "Ask Claude AI for arrangement suggestions",

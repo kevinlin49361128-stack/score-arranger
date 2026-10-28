@@ -1,3 +1,5 @@
+import {bindCursorPages} from '../utils/cursorPages';
+import {seekNotationCursor} from '../utils/scoreCursor';
 /**
  * ScoreViewer — OSMD 樂譜渲染元件
  *
@@ -138,6 +140,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
     forwardedRef,
   ) {
     useLocale();
+    const playbackRelativeQuarter=useSessionStore(s=>s.playbackRelativeQuarter);
     /** 0.1.90: 哪個小節的 issue 氣泡開著 (null = 全關) */
     const [openIssueMeasure, setOpenIssueMeasure] = useState<number | null>(
       null,
@@ -190,6 +193,12 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
     const selectedMeasureRef = useRef(highlightedMeasure);
     selectedMeasureRef.current = highlightedMeasure;
 
+    const [layoutRevision, setLayoutRevision] = useState(0);
+    const rendered = () => {
+      const display=osmdRef.current;
+      if(display)bindCursorPages(display);
+      setLayoutRevision(value=>value+1);
+    };
     useImperativeHandle(forwardedRef, () => containerRef.current!, []);
 
     useEffect(() => {
@@ -202,9 +211,9 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
     },[syncScroll]);
     // The integrated workbench resizes panes without resizing the window.
     useEffect(()=>{
-      const container=containerRef.current;if(!paper||!container)return;
+      const container=containerRef.current;if(!container)return;
       let previous=0,frame=0;
-      const observer=new ResizeObserver(()=>{const width=container.clientWidth;if(width<20||Math.abs(width-previous)<1)return;previous=width;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{try{if(loadedXmlRef.current){osmdRef.current?.render();setFlashBox(null);recomputeOverlayBoxes();const measure=selectedMeasureRef.current;if(measure!=null)setSelectedBox(getMeasureBox(measure));}}catch{/* render effect reports content errors */}});});
+      const observer=new ResizeObserver(()=>{const width=container.clientWidth;if(width<20||Math.abs(width-previous)<1)return;previous=width;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{try{if(loadedXmlRef.current){osmdRef.current?.render();rendered();setFlashBox(null);recomputeOverlayBoxes();const measure=selectedMeasureRef.current;if(measure!=null)setSelectedBox(getMeasureBox(measure));}}catch{/* render effect reports content errors */}});});
       observer.observe(container);return()=>{observer.disconnect();cancelAnimationFrame(frame);};
     },[paper,zoom]);
     // 初始化 OSMD
@@ -213,7 +222,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       if (osmdRef.current) return;
       const colors = theme === "dark" ? DARK_COLORS : LIGHT_COLORS;
       osmdRef.current = new OpenSheetMusicDisplay(osmdContainerRef.current, {
-        autoResize: true,
+        autoResize: false,
         backend: "svg",
         drawTitle: !paper,
         drawComposer: !paper,
@@ -278,6 +287,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
           // load() 會將縮放重設為 1，必須在載入後套用並通知排版引擎。
           osmd.Zoom = isHuge ? Math.min(zoom, 0.4) : zoom;
           osmd.render();
+          rendered();
           if (cancelled) return;
           const cursor = (osmd as unknown as {
             cursor?: { hide: () => void; reset: () => void };
@@ -430,6 +440,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       if (musicXmlContent) {
         try {
           osmd.render();
+          rendered();
         } catch {
           /* ignore */
         }
@@ -883,7 +894,16 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
       // behavior=smooth → 平順滑動跟隨, 不再瞬間跳動。
       scrollToMeasure(xmlMeasure, "smooth", false);
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [playbackMeasure, zoom]);
+    }, [playbackMeasure, layoutRevision]);
+
+    useEffect(()=>{
+      const c=osmdRef.current?.cursor;if(!c)return;
+      c.CursorOptions={type:1,color:'#008fce',alpha:.85,follow:false};
+      c.cursorElement.style.zIndex='10';
+      c.cursorElement.setAttribute('aria-label','逐音位置游標');
+      seekNotationCursor(c,(playbackMeasure??0)-1,playbackRelativeQuarter??0,
+        playbackMeasure!=null&&playbackRelativeQuarter!=null);
+    },[playbackMeasure,playbackRelativeQuarter,layoutRevision]);
 
     /** 點擊 OSMD 容器 → 透過 MeasureList 的 bounding box 找出對應小節。
      *
@@ -1106,7 +1126,7 @@ export const ScoreViewer = forwardRef<HTMLDivElement, ScoreViewerProps>(
             {label}
             {playbackMeasure != null && (
               <span style={{ marginLeft: 8, color: "var(--accent)" }}>
-                ▶ m.{playbackMeasure}
+                播放位置 m.{playbackMeasure} · {playbackRelativeQuarter==null ? "暫停" : `${(playbackRelativeQuarter+1).toFixed(2)} 拍`}
               </span>
             )}
             {playbackMeasure == null && highlightedMeasure != null && (

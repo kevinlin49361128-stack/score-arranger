@@ -1,9 +1,22 @@
+import { readSessions } from "./sessions";
+import { createMeasurementIdentity } from "./measurementIdentity";
+import { createBatchSaver } from "./saveBatch";
+import { SessionComparison } from "./SessionComparison";
+import { readComparisonSelection, reconcileComparisonSelection, writeComparisonSelection } from "./comparisonSelection";
+import { getPlaybackPrefs, usePlaybackPrefs } from "../stores/playbackPrefsStore";
+import { useTuningGuard } from "../stores/tuningGuard";
+import { TuningControl } from "../components/TuningControl";
+import { ReferenceLibrary } from "./ReferenceLibrary";
+import { InterpretationPanel } from "./InterpretationPanel";
 import { analyzeBackground, suggestBackground } from "./backgroundAnalysis";
 import { useEffect, useRef, useState } from "react";
 import { matchGain, pitchHz } from "./analysis";
 import { history, type Measurement, type Profile } from "./storage";
 import "./timbre.css";
 import { Spectrum, Harmonics, Ranges } from "./Charts";
+import { TimbreMicrophone, type TimbreMicrophoneState, type TimbreLiveSample, type TimbreCaptureInfo, type TimbreRecording } from "./liveMicrophone";
+import { LiveMicrophonePanel } from "./LiveMicrophonePanel";
+import { HandsFreeGate, OpenStringsGate, handsFreeIdle, openStringPlan, type HandsFreeView } from "./handsFree";
 import {
 	formatLevel,
 	groupKey,
@@ -13,6 +26,16 @@ import {
 	warnings,
 	type ComparisonMode,
 } from "./comparison";
+interface AutoCaptureRun {
+	gate: HandsFreeGate | OpenStringsGate | null;
+	target: number;
+	timer: ReturnType<typeof setInterval> | null;
+	finishing: boolean;
+	plan: { string: string; pitch: string }[];
+	index: number;
+	drafts: Measurement[];
+	settings: Pick<Measurement, "tuningHz" | "profile" | "sessionLabel" | "stage" | "dynamic" | "technique" | "notes">;
+}
 const defaults: Profile = {
 	instrument: "Plaman Edrev 2017",
 	strings: "Pirastro 原版綠 Evah（全套）",
@@ -52,6 +75,11 @@ export function TimbreWorkspace({
 	embedded?: boolean;
 	active?: boolean;
 } = {}) {
+	const [savedComparison] = useState(() => readComparisonSelection(localStorage));
+	const measurementIdentity = useRef(createMeasurementIdentity());
+	const [historyLoaded,setHistoryLoaded] = useState(false);
+ const [historyError,setHistoryError] = useState("");
+	const [references, setReferences] = useState<Measurement[]>([]);
 	const [open, setOpen] = useState(false),
 		[profile, setProfile] = useState<Profile>(defaults);
 	const [string, setString] = useState("E"),
@@ -60,19 +88,32 @@ export function TimbreWorkspace({
 		[technique, setTechnique] = useState("穩定長弓"),
 		[notes, setNotes] = useState("");
 	const [file, setFile] = useState<{
+		tuningHz: number;
 		blob: Blob;
 		name: string;
 		samples: Float32Array;
 		rate: number;
+		capture?: TimbreCaptureInfo;
 	} | null>(null);
 	const [start, setStart] = useState(0),
 		[end, setEnd] = useState(0),
 		[records, setRecords] = useState<Measurement[]>([]);
-	const [a, setA] = useState(""),
-		[b, setB] = useState(""),
+	const [a, setA] = useState(savedComparison.a),
+		[b, setB] = useState(savedComparison.b),
 		[message, setMessage] = useState(""),
-		[busy, setBusy] = useState(false),
-		[recording, setRecording] = useState(false);
+		[busy, setBusy] = useState(false);
+	const [micState, setMicState] = useState<TimbreMicrophoneState>({ status: "off", recording: false });
+	const [liveSample, setLiveSample] = useState<TimbreLiveSample | null>(null), [micMessage, setMicMessage] = useState("");
+	const { tuningHz } = usePlaybackPrefs();
+	useTuningGuard(() => micState.status !== "off" || busy || !!autoRun.current || !!playing);
+	const recording = micState.recording;
+	const [handsFree, setHandsFree] = useState<HandsFreeView>(handsFreeIdle);
+	const autoRun = useRef<AutoCaptureRun | null>(null);
+	const [batchDrafts, setBatchDrafts] = useState<Measurement[]>([]), [batchMode, setBatchMode] = useState(false);
+	const [batchSaved, setBatchSaved] = useState(false);
+ const batchSaver=useRef<ReturnType<typeof createBatchSaver>|null>(null);
+ if(!batchSaver.current)batchSaver.current=createBatchSaver(repository,localStorage);
+	const autoActive = ["arming", "countdown", "waiting", "recording", "processing"].includes(handsFree.phase);
 	const [mode, setMode] = useState<ComparisonMode>("strings");
 	const [sessionLabel, setSessionLabel] = useState("");
 	const [stage, setStage] =
@@ -82,13 +123,13 @@ export function TimbreWorkspace({
 	const [matched, setMatched] = useState(false);
 	const [playing, setPlaying] = useState("");
 	const workspaceRef = useRef<HTMLElement>(null),
-		captureAllowed = useRef(false),
 		playbackSerial = useRef(0);
-	const recorder = useRef<MediaRecorder | null>(null),
-		stream = useRef<MediaStream | null>(null),
+	const microphone = useRef<TimbreMicrophone | null>(null),
 		player = useRef<AudioContext | null>(null),
-		mounted = useRef(true),
-		loading = useRef(false);
+		decoder = useRef<AudioContext | null>(null),
+		mounted = useRef(true);
+	const loadGeneration = useRef(0), visible = useRef(false);
+	visible.current = open && (!embedded || active);
 	const analysisTask = useRef<AbortController | null>(null);
 	function cancelAnalysis() {
 		if (!analysisTask.current) return;
@@ -99,112 +140,240 @@ export function TimbreWorkspace({
 	useEffect(() => {
 		mounted.current = true;
 		repository("list")
-			.then(setRecords)
-			.catch((e) => setMessage(`無法讀取歷史：${String(e)}`));
+			.then(rows => {
+				if(!mounted.current)return;
+				setRecords(rows);
+				setA(previous => rows.some(row=>row.id===previous)?previous:"");
+				setB(previous => rows.some(row=>row.id===previous)?previous:"");
+				setHistoryLoaded(true);
+                setHistoryError("");
+			})
+			.catch((e) => { if(mounted.current){setHistoryError(`無法讀取歷史：${String(e)}`);setMessage(`無法讀取歷史：${String(e)}`);} });
 		return () => {
 			mounted.current = false;
+			if (autoRun.current?.timer) clearInterval(autoRun.current.timer);
+			autoRun.current = null;
 			analysisTask.current?.abort();
-			if (recorder.current?.state === "recording") recorder.current.stop();
-			stream.current?.getTracks().forEach((t) => {
-				t.stop();
-			});
+			loadGeneration.current++;
+			void microphone.current?.dispose();
+			microphone.current = null;
+			if (decoder.current && decoder.current.state !== "closed") void decoder.current.close();
 			player.current &&
 				player.current.state !== "closed" &&
 				void player.current.close();
 		};
 	}, [repository]);
-	async function load(blob: Blob, name: string) {
-		if (loading.current) return;
-		loading.current = true;
+	useEffect(()=>{
+		if(!historyLoaded)return;
+		const selection=reconcileComparisonSelection({a,b,mode},records.map(row=>row.id));
+		if(!writeComparisonSelection(localStorage,selection))setMessage("比較選擇無法保存；測量紀錄不受影響，重開後請重新選擇 A/B。");
+	},[historyLoaded,a,b,mode,records]);
+	async function load(blob: Blob, name: string, capture?: TimbreCaptureInfo, autoTarget?: number) {
+		const token = ++loadGeneration.current;
+		if (autoTarget === undefined) setHandsFree(handsFreeIdle);
 		setBusy(true);
-		setFile(null);
 		const context = new AudioContext();
+		if (decoder.current && decoder.current.state !== "closed") void decoder.current.close();
+		decoder.current = context;
 		try {
 			if (!blob.size || blob.size > 100 * 1024 * 1024)
 				throw new Error("請選擇非空且小於 100 MB 的音訊");
 			const buffer = await context.decodeAudioData(await blob.arrayBuffer());
 			if (buffer.duration < 0.1 || buffer.duration > 180)
 				throw new Error("請匯入 0.1 至 180 秒的逐弦長音");
-			if (!mounted.current) return;
+			if (!mounted.current || !visible.current || token !== loadGeneration.current) return;
+			let suggestion: { start: number; end: number } | undefined;
+			if (autoTarget !== undefined) {
+				const task = new AbortController();
+				analysisTask.current = task;
+				try {
+					const result = await suggestBackground(buffer.getChannelData(0), buffer.sampleRate, task.signal, 0.8);
+					if (Math.abs(1200 * Math.log2(result.hz / autoTarget)) > 65) throw Error("錄音後複核的音高與標記不符，請重試");
+					suggestion = result;
+				} finally { if (analysisTask.current === task) analysisTask.current = null; }
+				if (!mounted.current || !visible.current || token !== loadGeneration.current) return;
+				setHandsFree(previous => ({ ...previous, phase: "ready", progress: 1, message: "完成，可以放下琴。麥克風已關閉；已選穩定區段，請確認後保存。" }));
+			}
+			setBatchMode(false);
 			setFile({
+                tuningHz: capture?.tuningHz ?? getPlaybackPrefs().tuningHz,
 				blob,
 				name,
 				samples: buffer.getChannelData(0).slice(),
 				rate: buffer.sampleRate,
+				capture,
 			});
-			setStart(buffer.duration > 2 ? 0.5 : 0);
-			setEnd(buffer.duration > 2 ? buffer.duration - 0.5 : buffer.duration);
+			if (capture?.deviceLabel) setProfile(previous => ({ ...previous, microphone: previous.microphone || capture.deviceLabel }));
+			setStart(suggestion?.start ?? (buffer.duration > 2 ? 0.5 : 0));
+			setEnd(suggestion?.end ?? (buffer.duration > 2 ? buffer.duration - 0.5 : buffer.duration));
 			setMessage(
 				`已載入 ${buffer.duration.toFixed(2)} 秒；分析第一聲道，請確認穩定區段。原始檔保留所有聲道。`,
 			);
 		} catch (e) {
-			if (mounted.current) setMessage(`匯入失敗：${String(e)}`);
+			if (mounted.current && token === loadGeneration.current) {
+				setMessage(`匯入失敗：${String(e)}。${file ? `目前仍保留「${file.name}」；保存將使用此舊檔，請確認或重新選檔。` : "尚未載入錄音，請重新選檔。"}`);
+				if (autoTarget !== undefined) setHandsFree(previous => ({ ...previous, phase: "error", message: `自動錄製未通過區段複核：${String(e)}。原有檔案未變更，請重新開始。` }));
+			}
 		} finally {
-			await context.close();
-			loading.current = false;
-			if (mounted.current) setBusy(false);
+			if (context.state !== "closed") await context.close();
+			if (decoder.current === context) decoder.current = null;
+			if (mounted.current && token === loadGeneration.current) setBusy(false);
 		}
 	}
-	async function record() {
+	async function enableMicrophone() {
+		if (busy || !visible.current) return;
 		stopPlayback();
-		captureAllowed.current = true;
-		if (recording || busy) return;
+		window.dispatchEvent(new CustomEvent("sa:stop-score-playback"));
+		setMicMessage("");
+		if (!microphone.current) microphone.current = new TimbreMicrophone({
+			onState: state => { if (mounted.current) {
+				setMicState(state);
+				if (state.status === "off") { setLiveSample(null); if (autoRun.current) endAuto("error", "收音已中斷，請檢查裝置後重新開始。"); }
+			} },
+			onSample: sample => { if (mounted.current && visible.current) { setLiveSample(sample); advanceAuto(sample); } },
+			onRecording: take => { if (mounted.current && visible.current) {
+				const run = autoRun.current;
+				if (run?.finishing && run.plan.length > 1) {
+					void acceptBatchRecording(take, run);
+				} else if (run?.finishing) {
+					if (run.timer) clearInterval(run.timer);
+					autoRun.current = null;
+					void microphone.current?.disable();
+					setMicMessage("免手錄音完成，已關閉麥克風。");
+					void load(take.blob, take.name, take.capture, run.target);
+				} else {
+					setMicMessage("錄音已停止；麥克風仍開啟，可繼續監看或關閉。");
+					void load(take.blob, take.name, take.capture);
+				}
+			} },
+			onError: error => { if (mounted.current && visible.current) {
+				setMicMessage(error.message);
+				if (autoRun.current) { endAuto("error", error.message); void microphone.current?.disable(); }
+			} },
+		});
+		try {
+			await microphone.current.enable();
+		} catch (e) { if (mounted.current && visible.current && !(e instanceof Error && e.name === "AbortError")) setMicMessage(e instanceof Error ? e.message : String(e)); }
+	}
+	function disableMicrophone() {
+		if (autoRun.current || handsFree.phase === "processing") { stopCapture(); return; }
+		void microphone.current?.disable();
+		setMicMessage(recording ? "已取消這段錄音並關閉麥克風；既有檔案與歷史未變更。" : "麥克風已關閉。");
+	}
+	function endAuto(phase: HandsFreeView["phase"], message: string) {
+		if (autoRun.current?.timer) clearInterval(autoRun.current.timer);
+		autoRun.current = null;
+		if (mounted.current) setHandsFree(previous => ({ ...previous, phase, message, progress: 0 }));
+	}
+	function advanceAuto(sample?: TimbreLiveSample) {
+		const run = autoRun.current;
+		if (!run?.gate || run.finishing) return;
+		const step = run.gate.step(performance.now(), sample);
+		setHandsFree(step.view);
+		if (run.gate instanceof OpenStringsGate && run.gate.currentItem) {
+			const item = run.gate.currentItem;
+			run.plan[run.index] = { ...item };
+			run.target = pitchHz(item.pitch, run.settings.tuningHz);
+			setString(item.string); setPitch(item.pitch);
+		}
+		try {
+			if (step.action === "start") microphone.current?.startRecording();
+			if (step.action === "discard") microphone.current?.discardRecording();
+			if (step.action === "finish") { run.finishing = true; void microphone.current?.stopRecording(); }
+			if (step.action === "timeout") { endAuto("timeout", step.view.message); void microphone.current?.disable(); }
+		} catch (error) {
+			endAuto("error", `無法自動錄製：${String(error)}`);
+			void microphone.current?.disable();
+		}
+	}
+	async function acceptBatchRecording(take: TimbreRecording, run: AutoCaptureRun) {
+		const task = new AbortController();
+		analysisTask.current = task;
+		const context = new AudioContext();
+		decoder.current = context;
+		try {
+			const buffer = await context.decodeAudioData(await take.blob.arrayBuffer());
+			const samples = buffer.getChannelData(0).slice();
+			const segment = await suggestBackground(samples, buffer.sampleRate, task.signal, 0.8);
+			if (Math.abs(1200 * Math.log2(segment.hz / run.target)) > 65) throw Error("錄音後複核音高不符");
+			const metrics = await analyzeBackground(samples, buffer.sampleRate, segment.start, segment.end, run.target, task.signal);
+			if (autoRun.current !== run || task.signal.aborted || !visible.current || !mounted.current) return;
+			const item = run.plan[run.index];
+			const measurement: Measurement = {
+                tuningHz: run.settings.tuningHz,
+				...run.settings, profile: { ...run.settings.profile, microphone: run.settings.profile.microphone || take.capture.deviceLabel },
+				id: crypto.randomUUID(), created: new Date().toISOString(), ...item,
+				filename: take.name, original: take.blob, capture: take.capture, metrics,
+			};
+			run.drafts.push(measurement);
+			setBatchDrafts([...run.drafts]);
+			run.index++;
+			if (run.index === run.plan.length) {
+				if (run.timer) clearInterval(run.timer);
+				autoRun.current = null;
+				void microphone.current?.disable();
+				setMicMessage("四條弦已錄完，麥克風已關閉。");
+				setHandsFree(previous => ({ ...previous, phase: "ready", progress: 1, message: "四條弦完成，可以放下琴；確認下方四份結果後一次保存。" }));
+			} else {
+				run.gate = new OpenStringsGate(performance.now(), 0, run.drafts.map(draft => draft.string));
+				run.finishing = false;
+				advanceAuto();
+			}
+		} catch (error) {
+			if (autoRun.current === run && !task.signal.aborted) {
+				endAuto("error", `本弦未通過複核：${String(error)}。已完成片段保留在本次視窗，可先保存。`);
+				void microphone.current?.disable();
+			}
+		} finally {
+			if (analysisTask.current === task) analysisTask.current = null;
+			if (decoder.current === context) decoder.current = null;
+			if (context.state !== "closed") await context.close();
+		}
+	}
+	async function saveBatch() {
+		if (busy || autoRun.current || !batchDrafts.length || batchSaved) return;
 		setBusy(true);
 		try {
-			const media = await navigator.mediaDevices.getUserMedia({
-				audio: {
-					echoCancellation: false,
-					noiseSuppression: false,
-					autoGainControl: false,
-				},
-				video: false,
-			});
-			if (!mounted.current || !captureAllowed.current) {
-				media.getTracks().forEach((t) => {
-					t.stop();
-				});
-				return;
-			}
-			stream.current = media;
-			const rec = new MediaRecorder(media),
-				chunks: Blob[] = [];
-			recorder.current = rec;
-			rec.ondataavailable = (event) => {
-				if (event.data.size) chunks.push(event.data);
-			};
-			rec.onerror = () => {
-				media.getTracks().forEach((t) => {
-					t.stop();
-				});
-				setRecording(false);
-				setMessage("錄音失敗，請改用匯入音訊");
-			};
-			rec.onstop = () => {
-				media.getTracks().forEach((t) => {
-					t.stop();
-				});
-				if (mounted.current) {
-					setRecording(false);
-					void load(
-						new Blob(chunks, { type: rec.mimeType }),
-						`逐弦錄音-${Date.now()}.${rec.mimeType.includes("mp4") ? "mp4" : "webm"}`,
-					);
-				}
-			};
-			rec.start();
-			setRecording(true);
-			setMessage("錄音中；請拉穩定長音，完成後按停止。最長 180 秒。");
-			setTimeout(() => {
-				if (rec.state === "recording") rec.stop();
-			}, 180000);
-		} catch (e) {
-			stream.current?.getTracks().forEach((t) => {
-				t.stop();
-			});
-			setMessage(`無法開始錄音：${String(e)}`);
-		} finally {
-			setBusy(false);
-		}
+            const rows=await batchSaver.current!(batchDrafts);
+            setRecords(rows);
+            setBatchSaved(true);
+			// Four strings are one session, never an automatic cross-string A/B.
+            setMode("strings");
+			setMessage(`已一次保存 ${batchDrafts.length} 條弦的測量與原始錄音`);
+		} catch (error) { setMessage(`保存失敗，可重試：${String(error)}`); }
+		finally { if (mounted.current) setBusy(false); }
+	}
+	async function startHandsFree(batch = false) {
+		if (busy || recording || autoRun.current) return;
+		let target: number;
+		try { target = pitchHz(batch ? openStringPlan[0].pitch : pitch, tuningHz); new HandsFreeGate(target, 0); }
+		catch (error) { setHandsFree({ ...handsFreeIdle, phase: "error", message: String(error) }); return; }
+		const run: AutoCaptureRun = {
+			gate: null, target, timer: null, finishing: false,
+			plan: batch ? openStringPlan.map(item => ({ ...item })) : [{ string, pitch }], index: 0, drafts: [],
+			settings: { tuningHz: getPlaybackPrefs().tuningHz, profile: { ...profile }, sessionLabel: sessionLabel || (batch ? `四弦巡測 ${new Date().toLocaleString("zh-TW")}` : ""), stage, dynamic, technique, notes },
+		};
+		setBatchMode(batch); setBatchDrafts([]); setBatchSaved(false); setMessage("");
+		if (batch) { setString(run.plan[0].string); setPitch(run.plan[0].pitch); }
+		autoRun.current = run;
+		setHandsFree({ ...handsFreeIdle, phase: "arming", message: "正在啟用麥克風；授權完成後才開始倒數" });
+		await enableMicrophone();
+		if (autoRun.current !== run || !visible.current || microphone.current?.state.status !== "live") return;
+		run.gate = batch ? new OpenStringsGate(performance.now()) : new HandsFreeGate(target, performance.now());
+		advanceAuto();
+		run.timer = setInterval(() => advanceAuto(), 100);
+	}
+	function record() {
+		if (busy || recording || micState.status !== "live") return;
+		stopPlayback();
+		try {
+			microphone.current?.startRecording();
+			setMicMessage("錄音中；請拉穩定長音，完成後按停止錄音。最長 180 秒。");
+		} catch (e) { setMicMessage(e instanceof Error ? e.message : String(e)); }
+	}
+	async function stopRecording() {
+		try { await microphone.current?.stopRecording(); }
+		catch (e) { if (mounted.current) setMicMessage(e instanceof Error ? e.message : String(e)); }
 	}
 	async function suggest() {
 		if (!file || busy || recording) return;
@@ -221,7 +390,7 @@ export function TimbreWorkspace({
 			setStart(result.start);
 			setEnd(result.end);
 			const cents = result.hz
-				? 1200 * Math.log2(result.hz / pitchHz(pitch))
+				? 1200 * Math.log2(result.hz / pitchHz(pitch, file?.tuningHz ?? tuningHz))
 				: null;
 			setMessage(
 				`已選取建議的一秒穩定區段，請試聽並確認。估計基頻 ${result.hz.toFixed(1)} Hz；有效音高覆蓋 ${(result.coverage * 100).toFixed(0)}%，音高寬度 ${result.spreadCents.toFixed(0)} cents（非音準評分）。${cents !== null && Math.abs(cents) > 80 ? "與標記音高有明顯差異，請核對八度、按音與泛音；不自動改標記。" : ""}`,
@@ -244,8 +413,8 @@ export function TimbreWorkspace({
 		let committing = false;
 		try {
 			const measurement: Measurement = {
-				id: crypto.randomUUID(),
-				created: new Date().toISOString(),
+                tuningHz: file.tuningHz,
+				...measurementIdentity.current(file, JSON.stringify({profile,sessionLabel,stage,string,pitch,dynamic,technique,notes,start,end,tuningHz:file.tuningHz})),
 				profile: { ...profile },
 				sessionLabel,
 				stage,
@@ -256,12 +425,13 @@ export function TimbreWorkspace({
 				notes,
 				filename: file.name,
 				original: file.blob,
+				capture: file.capture,
 				metrics: await analyzeBackground(
 					file.samples,
 					file.rate,
 					start,
 					end,
-					pitchHz(pitch),
+					pitchHz(pitch, file?.tuningHz ?? tuningHz),
 					task.signal,
 				),
 			};
@@ -285,9 +455,10 @@ export function TimbreWorkspace({
 			}
 		}
 	}
+	const availableRecords = [...records, ...references];
 	const selected = [
-		records.find((r) => r.id === a),
-		records.find((r) => r.id === b),
+		availableRecords.find((r) => r.id === a),
+		availableRecords.find((r) => r.id === b),
 	].filter((r): r is Measurement => !!r);
 	async function play(record: Measurement, matched: boolean) {
 		const token = ++playbackSerial.current;
@@ -332,8 +503,8 @@ export function TimbreWorkspace({
 		}
 	}
 	const slots = [
-		records.find((r) => r.id === a),
-		records.find((r) => r.id === b),
+		availableRecords.find((r) => r.id === a),
+		availableRecords.find((r) => r.id === b),
 	];
 	const groups = repeatGroups(records);
 	const selectedGroups = slots.map((r) =>
@@ -356,9 +527,23 @@ export function TimbreWorkspace({
 			void player.current.close();
 		setPlaying("");
 	}
+	function stopCapture() {
+		if (autoRun.current) endAuto("cancelled", "已取消免手測量並關閉收音；原有檔案與歷史保留。");
+		else setHandsFree(previous => previous.phase === "processing" ? { ...previous, phase: "cancelled", message: "已取消區段複核；原有檔案與歷史保留。" } : previous);
+		loadGeneration.current++;
+		cancelAnalysis();
+		if (decoder.current && decoder.current.state !== "closed") void decoder.current.close();
+		decoder.current = null;
+		if (microphone.current?.state.status !== "off" && microphone.current) setMicMessage("麥克風已關閉；未完成的錄音已取消。");
+		void microphone.current?.disable();
+		setBusy(false);
+	}
+	function closeCapture() {
+		stopCapture();
+		setCaptureOpen(false);
+	}
 	function close() {
-		captureAllowed.current = false;
-		if (recorder.current?.state === "recording") recorder.current.stop();
+		stopCapture();
 		stopPlayback();
 		setOpen(false);
 		if (embedded) onReturnToScore?.();
@@ -367,11 +552,17 @@ export function TimbreWorkspace({
 		if (!embedded) return;
 		setOpen(active);
 		if (!active) {
-			captureAllowed.current = false;
-			if (recorder.current?.state === "recording") recorder.current.stop();
+			stopCapture();
 			stopPlayback();
 		}
 	}, [embedded, active]);
+	useEffect(() => {
+		const hide = () => { if (document.hidden) { stopCapture(); stopPlayback(); } };
+		const leave = () => { stopCapture(); stopPlayback(); };
+		document.addEventListener("visibilitychange", hide);
+		window.addEventListener("pagehide", leave);
+		return () => { document.removeEventListener("visibilitychange", hide); window.removeEventListener("pagehide", leave); };
+	}, []);
 
 	useEffect(() => {
 		if (!embedded || !active) return;
@@ -386,6 +577,7 @@ export function TimbreWorkspace({
 	}
 	function setComparisonMode(value: ComparisonMode) {
 		stopPlayback();
+		if(value === "change") { if(references.some(r=>r.id===a))setA(""); if(references.some(r=>r.id===b))setB(""); }
 		setMode(value);
 	}
 	useEffect(() => {
@@ -404,11 +596,10 @@ export function TimbreWorkspace({
 		const keydown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") {
 				event.preventDefault();
-				captureAllowed.current = false;
-				if (recorder.current?.state === "recording") recorder.current.stop();
+				stopCapture();
 				stopPlayback();
 				if (captureOpen) setCaptureOpen(false);
-				else setOpen(false);
+				else close();
 			}
 			if (event.key !== "Tab") return;
 			const elements = controls(),
@@ -442,7 +633,8 @@ export function TimbreWorkspace({
 				[
 					JSON.stringify(
 						{
-							schemaVersion: 1,
+							schemaVersion: 2,
+                            sessions: readSessions(localStorage),
 							measurements: records.map(({ original: _original, ...r }) => r),
 						},
 						null,
@@ -453,6 +645,13 @@ export function TimbreWorkspace({
 			),
 			"timbre-measurements.json",
 		);
+	const livePanel = (inCapture: boolean) => <><TuningControl/>{file&&<p>本次已載入錄音的分析基準：A4 = {file.tuningHz} Hz；更換基準請重新匯入錄音。</p>}<LiveMicrophonePanel
+		state={micState} sample={liveSample} message={micMessage} targetPitch={pitch}
+		busy={busy || autoActive} captureOpen={inCapture} manualLocked={autoActive}
+		onEnable={() => void enableMicrophone()} onDisable={disableMicrophone}
+		onRecord={record} onStopRecord={() => void stopRecording()}
+		onOpenCapture={() => setCaptureOpen(true)}
+	/></>;
 	return (
 		<>
 			<button
@@ -482,12 +681,7 @@ export function TimbreWorkspace({
 						>
 							新增一次測量
 						</button>
-						<button
-							onClick={() => {
-								close();
-								onReturnToScore?.();
-							}}
-						>
+						<button onClick={close}>
 							返回樂譜工作區
 						</button>
 					</header>
@@ -495,7 +689,7 @@ export function TimbreWorkspace({
 						<aside className="tone-sidebar" aria-label="測量紀錄">
 							<div className="tone-sidebar-heading">
 								<h2>測量紀錄</h2>
-								<span>{records.length} 次</span>
+								<span>{historyError ? "讀取失敗" : `${records.length} 次`}</span>
 							</div>
 							<label className="tone-search">
 								搜尋紀錄
@@ -505,7 +699,8 @@ export function TimbreWorkspace({
 									placeholder="日期、弦別、琴弦配置…"
 								/>
 							</label>
-							{!records.length && (
+							{historyError && <p role="alert">{historyError}</p>}
+                            {!historyError && !records.length && (
 								<div className="tone-empty-side">
 									還沒有測量紀錄。<p>先匯入一段長音，或主動開始逐弦錄音。</p>
 								</div>
@@ -517,7 +712,7 @@ export function TimbreWorkspace({
 										<small>{rows.length} 次重測</small>
 									</div>
 									<h3>
-										{rows[0].sessionLabel || rows[0].created.slice(0, 10)}
+										單筆採樣／未自動歸組 · {rows[0].sessionLabel || rows[0].created.slice(0, 10)}
 									</h3>
 									<p>{rows[0].profile.strings}</p>
 									{rows
@@ -530,7 +725,7 @@ export function TimbreWorkspace({
 											>
 												<div>
 													<strong>
-														{r.string}弦 {r.pitch} · {r.dynamic}
+														{r.string}弦 {r.pitch} · {r.dynamic} · A4 {r.tuningHz ?? 440} Hz
 													</strong>
 													<small>
 														{new Date(r.created).toLocaleString("zh-TW")} ·{" "}
@@ -583,17 +778,20 @@ export function TimbreWorkspace({
 										不同弦・同音高
 									</button>
 									<button
-										aria-pressed={mode === "change"}
-										onClick={() => setComparisonMode("change")}
+										aria-controls="four-string-sessions"
+										onClick={() => { stopPlayback(); setMode("strings"); const section=document.getElementById("four-string-sessions"); section?.scrollIntoView({block:"start"}); section?.focus({preventScroll:true}); }}
 									>
-										換弦前後
+										前往兩次四弦測試
 									</button>
 								</fieldset>
 							</div>
 							<p className="tone-muted">
 								琴＋演奏者＋房間＋錄音鏈。同音高、同條件比較，讓數據為聽感提供參考。
 							</p>
-							<div className="tone-source-row">
+							<div id="four-string-sessions" tabIndex={-1}><SessionComparison records={records} onPair={(first,second)=>{stopPlayback();setMode("strings");setA(first);setB(second);requestAnimationFrame(()=>{const target=document.getElementById("single-pair-sources");target?.scrollIntoView({block:"start"});target?.focus({preventScroll:true});});}}/></div>
+{!captureOpen && livePanel(false)}
+                            {!captureOpen && <ReferenceLibrary disabled={busy || recording || autoActive || micState.status !== "off"} onAdd={row=>{stopPlayback();setReferences(previous=>[...previous.filter(r=>r.id!==row.id),row]);setMode("strings");setB(row.id);}}/>}
+							<div id="single-pair-sources" className="tone-source-row" tabIndex={-1}>
 								{[0, 1].map((i) => (
 									<label
 										className={`tone-source source-${i ? "b" : "a"}`}
@@ -637,7 +835,7 @@ export function TimbreWorkspace({
 																{groupTitle(rows[0])}（{rows.length}次）
 															</option>
 														))
-													: records.map((r) => (
+													: availableRecords.map((r) => (
 															<option key={r.id} value={r.id}>
 																{groupTitle(r)} ·{" "}
 																{new Date(r.created).toLocaleTimeString(
@@ -672,7 +870,7 @@ export function TimbreWorkspace({
 									))}
 								</div>
 							)}
-							<details className="tone-conditions">
+							<InterpretationPanel a={slots[0]} b={slots[1]} records={records} mode={mode}/><details className="tone-conditions">
 								<summary>
 									錄音條件與測量明細{" "}
 									{slots.some(Boolean) ? "（展開核對）" : "／量測方法"}
@@ -821,12 +1019,12 @@ export function TimbreWorkspace({
 					</div>
 					<footer className="tone-transport">
 						<div className="tone-listen">
-							<strong>A/B 試聽</strong>
+							<strong>單筆 A/B 試聽（非整組四弦）</strong>
 							{slots.map((r, i) => (
 								<button
 									key={i}
 									className={`tone-play source-${i ? "b" : "a"}`}
-									disabled={!r || recording || (matched && !matchingAvailable)}
+									disabled={!r || micState.status !== "off" || (matched && !matchingAvailable)}
 									aria-pressed={!!r && playing === r.id}
 									onClick={() => r && void play(r, matched)}
 								>
@@ -874,18 +1072,25 @@ export function TimbreWorkspace({
 										<h2 id="tone-capture-title">新增一次測量</h2>
 									</div>
 									<button
-										onClick={() => {
-											captureAllowed.current = false;
-											if (analysisTask.current) cancelAnalysis();
-											if (recorder.current?.state === "recording")
-												recorder.current.stop();
-											setCaptureOpen(false);
-										}}
+										onClick={closeCapture}
 									>
 										返回比較
 									</button>
 								</header>
 								<div className="tone-capture-body">
+									<section className={`tone-handsfree phase-${handsFree.phase}`} aria-label="免手操作測量">
+										<h2>{batchMode ? `四弦自動辨識 · 已完成 ${batchDrafts.length}/4${handsFree.phase === "recording" ? ` · 正在錄 ${string} 弦` : ""}` : `免手操作測量 · ${string} 弦 ${pitch}`}</h2>
+										<p>{batchMode ? "任意順序拉 G／D／A／E 空弦，每弦約 1 秒。首次準備 5 秒；完成一條後自行換弦，不需按鍵或等待固定倒數。" : "按一次開始 → 5 秒準備 → 拉約 1 秒單音 → 自動停止。若中斷會重試，最多等待 60 秒；成功後再確認保存。"}</p>
+										<p className="tone-handsfree-instruction" role="status">{handsFree.message}</p>
+										{handsFree.phase === "countdown" && <output className="tone-handsfree-count" aria-live="off" aria-label="準備倒數">{handsFree.seconds}</output>}
+										{["waiting", "recording"].includes(handsFree.phase) && <progress aria-label="長音擷取進度" value={handsFree.progress} max={1} />}
+										{autoActive ? <button onClick={stopCapture}>取消免手測量</button> : <div className="tone-live-actions"><button className="tone-primary" disabled={busy || recording} onClick={() => void startHandsFree(true)}>開始四弦自動巡測</button><button disabled={busy || recording} onClick={() => void startHandsFree()}>開始免手測量</button></div>}
+										<p className="tone-caption">四弦巡測自動辨識空弦 G3／D4／A4／E5，不限順序、已完成不重錄。請勿按音或拉雙音；相同音高的按音無法判定實際弦別。音高不同，頻譜差異不能直接判斷弦的好壞；同音高比較請使用單弦測量。</p>
+										{batchDrafts.length > 0 && <fieldset aria-label="本次四弦錄音結果"><ul>{batchDrafts.map(draft => <li key={draft.id}>{draft.string} 弦 {draft.pitch} · {draft.metrics.rmsDbfs?.toFixed(1) ?? "−∞"} dBFS · 已取得穩定區段</li>)}</ul><button disabled={autoActive || busy || batchSaved} onClick={() => void saveBatch()}>{batchSaved ? "本批已保存" : `一次保存 ${batchDrafts.length} 條弦測量`}</button><p>這些片段尚在記憶體；重新開始巡測會替換未保存的本批片段。</p></fieldset>}
+										<p className="tone-caption">先在下方設定弦別、音高與錄音條件。辨識音高後立即錄一秒，不另等穩定期；弦別由你設定。請盡量不揉弦，畫面亮起「完成」後即可停弓。</p>
+									</section>
+									{livePanel(true)}
+									<fieldset className="tone-capture-fields" disabled={autoActive}>
 									<div className="tone-form-grid">
 										<label>
 											測量批次名稱
@@ -983,27 +1188,12 @@ export function TimbreWorkspace({
 											}}
 										/>
 									</label>
-									<div className="tone-capture-actions">
-										<button
-											className="tone-primary"
-											disabled={busy || recording}
-											onClick={() => void record()}
-										>
-											主動開始逐弦錄音
-										</button>
-										<button
-											disabled={!recording}
-											onClick={() => recorder.current?.stop()}
-										>
-											停止錄音
-										</button>
-									</div>
 									{recording && (
 										<p className="tone-warnings">
-											錄音中，請拉穩定長音。停止或離開錄音畫面即停止收音。
+										錄音中，請拉穩定長音。停止錄音後會載入片段；離開錄音畫面會關閉收音並取消未完成片段。
 										</p>
 									)}
-									{file && (
+									{file && !batchMode && (
 										<div className="tone-file">
 											{busy && analysisTask.current && (
 												<button
@@ -1057,6 +1247,7 @@ export function TimbreWorkspace({
 										</div>
 									)}
 									<p role="status">{message}</p>
+									</fieldset>
 								</div>
 							</section>
 						</div>

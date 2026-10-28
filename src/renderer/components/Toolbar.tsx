@@ -7,7 +7,7 @@ import {
 } from "react";
 import { AboutDialog } from "./AboutDialog";
 import { Coachmark } from "./Coachmark";
-import { CustomEnsembleDialog, type CustomPlayer } from "./CustomEnsembleDialog";
+import { CustomEnsembleDialog } from "./CustomEnsembleDialog";
 import { ExportMenu } from "./ExportMenu";
 import { HarmonyReadout } from "./HarmonyReadout";
 import { LLMSettingsDialog } from "./LLMSettingsDialog";
@@ -97,23 +97,12 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
   const [enableRepair, setEnableRepair] = useState(true);
   const [locale, setLocaleState] = useState(getLocale());
   useEffect(() => onLocaleChange(setLocaleState), []);
-  const [targetEnsemble, setTargetEnsemble] = useState<
-    | "violin_piano"
-    | "string_quartet"
-    | "piano_solo"
-    | "harpsichord_solo"
-    | "violin_harpsichord"
-    | "baroque_trio_sonata"
-    | "woodwind_quintet"
-    | "brass_quintet"
-    | "guitar_solo"
-    | "lute_solo"
-    | "harp_solo"
-    | "flute_guitar"
-    | "__custom__"
-  >("violin_piano");
+  const ensembleChoice = useSessionStore((s) => s.ensembleChoice);
+  const setEnsembleChoice = useSessionStore((s) => s.setEnsembleChoice);
+  const targetEnsemble = ensembleChoice.target;
+  const customPlayers = ensembleChoice.players;
+  const setTargetEnsemble = (target: string) => setEnsembleChoice({ target, players: null });
   const [customEnsembleOpen, setCustomEnsembleOpen] = useState(false);
-  const [customPlayers, setCustomPlayers] = useState<CustomPlayer[] | null>(null);
   const [skillLevel, setSkillLevel] = useState<
     "amateur" | "intermediate" | "professional"
   >("professional");
@@ -412,7 +401,7 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
           }}
           disabled={!sourcePath || isLoading}
           title={tr("toolbar.arrange.to", {
-            ensemble: tr(ENSEMBLE_LABEL_KEYS[targetEnsemble] ?? ""),
+            ensemble: ({ viola_piano: "中提琴＋鋼琴", cello_solo: "大提琴獨奏", cello_piano: "大提琴＋鋼琴", string_quintet: "弦樂五重奏", __custom__: "自訂編制" } as Record<string, string>)[targetEnsemble] ?? tr(ENSEMBLE_LABEL_KEYS[targetEnsemble] ?? ""),
           })}
         >
           {tr("toolbar.arrange")}
@@ -434,6 +423,10 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
           <option value="violin_piano">
             {tr("toolbar.ensembleOpt.violinPiano")}
           </option>
+          <option value="viola_piano">中提琴＋鋼琴</option>
+          <option value="cello_solo">大提琴獨奏</option>
+          <option value="cello_piano">大提琴＋鋼琴</option>
+          <option value="string_quintet">弦樂五重奏</option>
           <option value="string_quartet">
             {tr("toolbar.ensembleOpt.stringQuartet")}
           </option>
@@ -873,8 +866,7 @@ export function Toolbar({ workbench = false }: { workbench?: boolean } = {}) {
           initial={customPlayers ?? undefined}
           onCancel={() => setCustomEnsembleOpen(false)}
           onApply={(players) => {
-            setCustomPlayers(players);
-            setTargetEnsemble("__custom__");
+            setEnsembleChoice({ target: "__custom__", players });
             setCustomEnsembleOpen(false);
           }}
         />

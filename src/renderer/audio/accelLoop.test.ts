@@ -39,6 +39,7 @@ function setup(bpm = 100, accelMax = 120, step = 10) {
     ] }],
   };
   const refs = {
+    sourceSecondsRef: { current: (s:number)=>s },
     measureNumberOffsetRef: { current: 0 },
     measureStartsRef: { current: [] as number[] },
     metronomeEnabledRef: { current: false },
@@ -81,7 +82,15 @@ describe("startAccelLoop", () => {
     // 第二圈 bpm=110: st = 100/110, 第 2 個音起點縮短
     const second = transport.scheduled.slice(-2).map((s) => s.time);
     expect(second[1]).toBeCloseTo(2 * 100 / 110, 5);
+    expect(refs.sourceSecondsRef.current(second[1])).toBeCloseTo(2,8);
     vi.useRealTimers();
+  });
+
+  it("選段慢速游標換回來源秒，包含起始偏移",()=>{
+    const {options,refs}=setup();options.loopStart=2;options.loopEnd=3;options.playbackRate=.5;
+    startAccelLoop(options);
+    expect(refs.sourceSecondsRef.current(0)).toBe(2);
+    expect(refs.sourceSecondsRef.current(2)).toBe(3);
   });
 
   it("accelActiveRef 關閉後不再續圈", () => {

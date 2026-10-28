@@ -1,3 +1,4 @@
+import { ensembleFromPlayers } from "../utils/ensembleChoice";
 import {
   type ArrangementVariant,
   useSessionStore,
@@ -105,6 +106,7 @@ export function useProjectFile() {
         }
         setTargetMusicXML(res.data.target_musicxml);
         setArrangementIssues(res.data.issues);
+        useSessionStore.getState().setEnsembleChoice(ensembleFromPlayers(res.data.arrangement.players));
         setArrangement({
           arrangement_id: res.data.arrangement.arrangement_id,
           name: res.data.arrangement.name,
@@ -112,9 +114,11 @@ export function useProjectFile() {
           players: res.data.arrangement.players,
           assignments: res.data.arrangement.assignments,
           target_musicxml: res.data.target_musicxml,
+          tempo: res.data.tempo,
         });
         setHistoryFlags(false, false);
         setMode("arrange");
+        useSessionStore.getState().snapshotToTab();
       } else {
         setError(res.error ?? tr("toolbar.error.loadProjectFailed"));
       }

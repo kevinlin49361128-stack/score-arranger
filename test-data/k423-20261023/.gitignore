@@ -1,0 +1,3 @@
+# Local source files and visual inspection artifacts; do not bundle.
+*
+!.gitignore

@@ -1,3 +1,5 @@
+import { useTuningGuard } from "../stores/tuningGuard";
+import { TuningControl } from "./TuningControl";
 import { OnlineScoreFollower } from "../utils/onlineFollower";
 /**
  * MicPracticePanel — 0.1.35 Performance-Following / 0.1.54 H 跟拍
@@ -77,6 +79,7 @@ export function MicPracticePanel({ onClose }: Props) {
 		confidence: number;
 	}>({ measure: null, confidence: 0 });
 
+	useTuningGuard(()=>state === "requesting" || state === "listening");
 	const monitorRef = useRef<PitchMonitor | null>(null);
 	const trailRef = useRef<PitchSample[]>([]);
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -220,6 +223,14 @@ export function MicPracticePanel({ onClose }: Props) {
 	};
 
 	// unmount 清理
+	const workspaceStopRef = useRef(stop);
+	workspaceStopRef.current = stop;
+	useEffect(() => {
+		const stopCapture = () => { void workspaceStopRef.current().catch(() => {}); };
+		window.addEventListener("sa:stop-score-playback", stopCapture);
+		return () => window.removeEventListener("sa:stop-score-playback", stopCapture);
+	}, []);
+
 	useEffect(() => {
 		return () => {
 			stop().catch(() => {});
@@ -265,7 +276,8 @@ export function MicPracticePanel({ onClose }: Props) {
 					boxShadow: "0 12px 40px rgba(0,0,0,0.35)",
 				}}
 			>
-				<header
+				<TuningControl/>
+<header
 					style={{
 						padding: "12px 16px",
 						borderBottom: "1px solid var(--border)",

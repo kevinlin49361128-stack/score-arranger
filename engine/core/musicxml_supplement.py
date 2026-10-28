@@ -20,6 +20,7 @@ music21 的 MusicXML reader 會整個丟棄 `<wedge>` (漸強/漸弱) 與部分
 from __future__ import annotations
 
 import os
+import math
 import xml.etree.ElementTree as ET
 import zipfile
 from fractions import Fraction
@@ -55,10 +56,62 @@ def enrich_score(score: Score, path: str) -> None:
         return
 
     parts_xml = root.findall("part")
+    _restore_initial_sound_tempo(score, parts_xml)
     for pi, part_xml in enumerate(parts_xml):
         if pi >= len(score.parts):
             break
         _enrich_part(score, score.parts[pi], part_xml)
+
+
+def _restore_initial_sound_tempo(score: Score, parts_xml: list[ET.Element]) -> None:
+    """Recover an unambiguous opening playback tempo dropped by music21.
+
+    Only score time zero is supported here. Do not move a later direction to
+    the beginning, interpret textual tempo, or resolve conflicting part marks.
+    MusicXML sound@tempo is already quarter notes per minute.
+    """
+    candidates: list[float] = []
+    for part in parts_xml:
+        measure = part.find("measure")
+        if measure is None:
+            continue
+        cursor = 0
+        for child in measure:
+            if child.tag == "note" and child.find("chord") is None and child.find("grace") is None:
+                cursor += _int_text(child.findtext("duration"))
+            elif child.tag == "backup":
+                cursor -= _int_text(child.findtext("duration"))
+            elif child.tag == "forward":
+                cursor += _int_text(child.findtext("duration"))
+            elif child.tag in ("direction", "sound"):
+                sounds = [child] if child.tag == "sound" else child.findall("sound")
+                for sound in sounds:
+                    # sound offset overrides direction offset; repeat-specific
+                    # marks require occurrence-aware handling outside this fix.
+                    if sound.get("time-only") is not None:
+                        continue
+                    offset = sound.findtext("offset", child.findtext("offset", "0"))
+                    try:
+                        if cursor + float(offset) != 0:
+                            continue
+                    except (TypeError, ValueError):
+                        continue
+                    try:
+                        tempo = float(sound.get("tempo", ""))
+                    except ValueError:
+                        continue
+                    if math.isfinite(tempo) and tempo > 0:
+                        candidates.append(tempo)
+    if not candidates or any(abs(t - candidates[0]) > 1e-6 for t in candidates):
+        return
+    # Existing metronome marks must agree; a conflict is not silently resolved.
+    existing = [p.measures[0].tempo_bpm for p in score.parts if p.measures and p.measures[0].tempo_bpm is not None]
+    if any(abs(t - candidates[0]) > 1e-6 for t in existing):
+        return
+    score.default_tempo_bpm = candidates[0]
+    for part in score.parts:
+        if part.measures and part.measures[0].tempo_bpm is None:
+            part.measures[0].tempo_bpm = candidates[0]
 
 
 # ============================================================================
