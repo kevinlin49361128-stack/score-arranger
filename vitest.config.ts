@@ -17,5 +17,7 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     // 目前測純邏輯模組, 不需 DOM; 元件測試之後再加 jsdom。
     environment: "node",
+    // 跟奏序列測試是重型離線重播, 全並行時單檔可超過預設 5 秒而誤報逾時。
+    testTimeout: 30_000,
   },
 });

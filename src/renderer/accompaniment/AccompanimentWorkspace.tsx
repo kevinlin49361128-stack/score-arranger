@@ -1,4 +1,4 @@
-import { experimentalCursorVisible, experimentalPosition, type ExperimentalPosition } from "./experimentalPosition";
+import { experimentalCursorVisible, experimentalStatus, experimentalRecoveryHint, experimentalPosition, type ExperimentalPosition } from "./experimentalPosition";
 import {scorePositionVisible} from '../utils/scoreCursor';
 import { midiToName } from "../utils/pitchMonitor";
 import { SoundStartGate, soundStartTarget, soundStartJoin, waitForSoundStart, type StartStatus } from "./soundStart";
@@ -297,20 +297,26 @@ export function AccompanimentWorkspace({ active, onReturnToScore, createAudio = 
   const displayCountdown=experiment ? 0 : countdown;
   const quarter = displaySnapshot?.quarter ?? start;
   const cursorVisible=experiment ? experimentalCursorVisible(experiment) : !snapshot || scorePositionVisible(running,snapshot.status,countdown);
-  const positionLabel=experiment ? `${experiment.source==="file"?"檔案驗證":"現場觀察"} · 估測跟奏位置 · 信心 ${Math.round((displaySnapshot?.confidence??0)*100)}%（非正確率）${cursorVisible?"":" · 等待可靠定位／已停止"}` : `${MODE_NAMES[mode]} · ${displaySnapshot?.status==="coast"||displaySnapshot?.status==="recovering"||displaySnapshot?.status==="hold" ? "譜位未確認，保留最近位置" : (mode==="fixed" ? "播放位置（依樂譜時間，非聽音辨識）" : "跟奏估測位置（非逐音正確率）")}`;
+  const positionLabel=experiment ? `${experiment.source==="file"?"檔案驗證":"現場觀察"} · 估測跟奏位置 · 信心 ${Math.round((displaySnapshot?.confidence??0)*100)}%（非正確率） · ${experimentalStatus(experiment)}` : `${MODE_NAMES[mode]} · ${displaySnapshot?.reason==="stopped" ? "已停止，保留最後位置；可從設定起點重試" : displaySnapshot?.status==="ended" ? "已完成，保留最後位置" : displaySnapshot?.status==="coast"||displaySnapshot?.status==="recovering"||displaySnapshot?.status==="hold" ? "譜位未確認，保留最近位置" : (mode==="fixed" ? "播放位置（依樂譜時間，非聽音辨識）" : "跟奏估測位置（非逐音正確率）")}`;
   const playbackMeasure = rehearsalPosition(score?.measures, quarter, displaySnapshot?.status === "ended");
   const currentNote = score?.solo.find(n => n.quarter <= quarter && quarter < n.quarter + n.duration);
   const disabled = running || busy || sequenceMicBusy || sequenceFileBusy;
   useTuningGuard(()=>disabled);
   const rehearsalPanel = useRef<HTMLDivElement>(null);
+  const fileExperimentPanel=useRef<HTMLDivElement>(null),micExperimentPanel=useRef<HTMLDivElement>(null);
+  function showExperimentStart(){
+    setScoreFocus(false);
+    requestAnimationFrame(()=>{const panel=experiment?.source==='file'?fileExperimentPanel.current:micExperimentPanel.current;const control=panel?.querySelector<HTMLSelectElement>('select');control?.focus({preventScroll:true});control?.scrollIntoView({block:'nearest'});});
+  }
   const armText=arming ? ({opening:"正在請求收音…",quiet:"待命：請先安靜片刻，再奏起點音",ready:"待命：請奏起點音",matching:"正在確認起點音高…",triggered:"起奏已確認"})[arming] : "";
   const startLabel=soundStart ? "開啟麥克風待命" : mode==="mic" ? "啟動麥克風跟奏" : "";
   const startTarget=soundStartTarget(score,start,bpm);
   return <section className={`accompaniment-workspace${scoreFocus && score ? " acc-score-focus" : ""}`} aria-label="自動伴奏工作區">
     <div className="acc-fixed-controls"><header className="acc-heading"><div><span className="acc-eyebrow">合奏排練室</span><h1 title={name}>{xml ? name : "選一份樂譜，開始排練"}</h1><p>排練使用獨立樂譜副本；不會覆蓋樂譜工作區。</p></div><div className="acc-row">{score && <button aria-pressed={scoreFocus} onClick={()=>setScoreFocus(v=>!v)}>{scoreFocus ? "顯示設定" : "收起設定"}</button>}<button onClick={onReturnToScore}>回到樂譜</button></div></header>
     {score && <section className="acc-transport" aria-label="隨手排練控制">
-      <div className="acc-transport-position"><strong>第 {playbackMeasure?.label ?? "—"} 小節</strong><span>{experiment ? positionLabel : arming ? armText : countdown>0 ? `預備 ${countdown} 拍` : snapshot ? STATUS_NAMES[snapshot.status] : "準備開始"} · {MODE_NAMES[mode]} · {sound ? "伴奏發聲" : "靜音試跑"}</span></div>
-      <div className="acc-row"><button className="acc-primary" disabled={disabled} onClick={()=>void begin()}>{startLabel || (snapshot ? "從設定起點重試" : "開始看譜")}</button><button disabled={!running&&!busy&&!experiment?.busy} onClick={()=>experiment?.busy ? (experiment.source==="file"?fileStop.current():micStop.current()) : stop()}>{arming ? "取消待命" : "停止排練"}</button><button onClick={()=>{rehearsalPanel.current?.focus({preventScroll:true});}}>回譜架</button></div>
+      <div className="acc-transport-position"><strong>第 {playbackMeasure?.label ?? "—"} 小節</strong><span>{experiment ? positionLabel : arming ? armText : countdown>0 ? `預備 ${countdown} 拍` : snapshot ? STATUS_NAMES[snapshot.status] : "準備開始"} · {experiment ? (experiment.source==="mic"?"不播放伴奏、不錄音":"實驗檔案驗證") : `${MODE_NAMES[mode]} · ${sound ? "伴奏發聲" : "靜音試跑"}`}</span></div>
+      <div className="acc-row"><button className="acc-primary" disabled={disabled} onClick={()=>experiment?showExperimentStart():void begin()}>{experiment?"設定起點並重試":startLabel || (snapshot ? "從設定起點重試" : "開始看譜")}</button><button disabled={!running&&!busy&&!experiment?.busy} onClick={()=>experiment?.busy ? (experiment.source==="file"?fileStop.current():micStop.current()) : stop()}>{arming ? "取消待命" : "停止排練"}</button><button onClick={()=>{rehearsalPanel.current?.focus({preventScroll:true});}}>回譜架</button></div>
+      {experiment&&<p className="acc-caption" role="status">{experimentalRecoveryHint(experiment)}</p>}
     </section>}
     {soundStart && error && <p className="acc-error" role="alert">{error}</p>}
     {soundStart && notice && <p role="status">{notice}</p>}
@@ -350,8 +356,8 @@ export function AccompanimentWorkspace({ active, onReturnToScore, createAudio = 
           <label className="acc-check"><input type="checkbox" checked={sound} onChange={e => setSound(e.target.checked)} />發出伴奏聲音</label>
           <p className="acc-caption">{mode === "fixed" ? (recordTake ? "開始時將開啟麥克風，錄製琴聲與內部伴奏兩軌。" : soundStart ? "按待命才開啟麥克風；觸發或取消後關閉，不保存音訊。" : "固定速度排練不開啟麥克風；使用本機合成音源。") : mode === "demo" ? "這是程式生成的示範音訊，用於檢查流程，不是真實演奏。" : "跟奏屬測試功能：位置不確定會停止，需手動選擇起點重試。實體收音與 K423 尚待驗證。"}</p>
         </fieldset>
-        {score && <SequenceShadowPanel score={score} bpm={bpm} disabled={running||busy||sequenceMicBusy||!active} onBusyChange={setSequenceFileBusy} onPosition={filePosition} onStopReady={registerFileStop}/>}
-        {score && <SequenceMicPanel score={score} bpm={bpm} disabled={running||busy||sequenceFileBusy||!active} onBusyChange={setSequenceMicBusy} onPosition={micPosition} onStopReady={registerMicStop}/>}
+        {score && <div ref={fileExperimentPanel}><SequenceShadowPanel score={score} bpm={bpm} disabled={running||busy||sequenceMicBusy||!active} onBusyChange={setSequenceFileBusy} onPosition={filePosition} onStopReady={registerFileStop}/></div>}
+        {score && <div ref={micExperimentPanel}><SequenceMicPanel score={score} bpm={bpm} disabled={running||busy||sequenceFileBusy||!active} onBusyChange={setSequenceMicBusy} onPosition={micPosition} onStopReady={registerMicStop}/></div>}
         {score && <fieldset disabled={disabled}><PracticePanel score={score} value={practice} onChange={setPractice} start={start} onStart={setStart}/>
           <div className="acc-row"><button onClick={() => { try {
             const saved = { xml, solo, accompaniment, bpm, start, countIn, practice, mainNotesOnly, name };
@@ -379,9 +385,9 @@ export function AccompanimentWorkspace({ active, onReturnToScore, createAudio = 
           <div className="acc-actions"><button className="acc-primary" disabled={!score || disabled} onClick={() => void begin()}>{startLabel || "開始排練"}</button><button disabled={!running&&!busy} onClick={() => stop()}>停止</button></div>
         </div>
         {error || plan.error ? <div className="acc-error" role="alert"><p>{error || plan.error}</p>{fullSource && fullSource.measures >= 8 && excerptInfo.length === 0 && <button disabled={disabled} onClick={loadOpening}>先測試前 8 個譜面小節</button>}</div> : null}
-        {score && <div className="acc-timeline"><h2>聲部與行進位置</h2><p className="acc-caption">點選拍點會停止目前排練並設定新起點；{soundStart ? "起奏感應重新開始需再次按待命。" : "重新開始會重新計數預備拍。"}</p>
+        {score && <div className="acc-timeline"><h2>聲部與行進位置</h2><p className="acc-caption">{experiment ? "實驗跟奏請先停止，再按「設定起點並重試」選擇開始音；下方一般排練拍點不適用此模式。" : <>點選拍點會停止目前排練並設定新起點；{soundStart ? "起奏感應重新開始需再次按待命。" : "重新開始會重新計數預備拍。"}</>}</p>
           <svg viewBox="0 0 800 180" role="img" aria-label="主奏與伴奏音符時間軸"><text x="6" y="22">主奏</text><text x="6" y="108">伴奏</text>{[score.solo, score.accompaniment].map((notes, row) => notes.filter(n => n.pitches.length).map(n => <rect key={n.id} x={60 + n.quarter / score.duration * 728} y={row * 85 + 29 - (Math.min(90, n.pitches[0]) - 60) * 0.7} width={Math.max(2, n.duration / score.duration * 728 - 1)} height={9} fill={row ? "#f0bd55" : "#6dcfc8"}><title>{n.measure} 小節 · 展開順序 {n.occurrence + 1} · {n.pitches.join("/")}</title></rect>))}<line x1={60 + quarter / score.duration * 728} x2={60 + quarter / score.duration * 728} y1={0} y2={175} stroke="currentColor" strokeWidth={2} /></svg>
-          <input aria-label="重新定位拍點" type="range" min={0} max={Math.max(0, score.duration - 0.25)} step={0.25} value={start} onChange={e => { stop(); setStart(Number(e.target.value)); setSnapshot(null); }} />
+          <input aria-label="重新定位拍點" disabled={!!experiment} type="range" min={0} max={Math.max(0, score.duration - 0.25)} step={0.25} value={start} onChange={e => { stop(); setStart(Number(e.target.value)); setSnapshot(null); }} />
           <p className="acc-caption">從音符中途開始時，伴奏會重新起奏該音的剩餘長度。</p>
           {score.warnings.map(w => <p className="acc-caption" key={w}>{w}</p>)}
         </div>}
@@ -391,7 +397,7 @@ export function AccompanimentWorkspace({ active, onReturnToScore, createAudio = 
       </div>
       </aside>
       <main className="acc-score-pane" aria-label="固定樂譜區">
-        {score && <div ref={rehearsalPanel} tabIndex={-1} className="acc-live-score"><div className="acc-stand-position"><strong>第 {playbackMeasure?.label ?? "—"} 小節</strong><span>{positionLabel}</span></div><PagedRehearsalScore xml={xml} label="目前排練副本" sourceMeasureIndex={playbackMeasure?.sourceIndex ?? 0} relativeQuarter={playbackMeasure ? Math.max(0,quarter-playbackMeasure.quarter) : 0} cursorVisible={cursorVisible} followPosition={experiment ? cursorVisible : !snapshot || (displayRunning && displayCountdown===0 && (mode==="fixed" || displaySnapshot?.status==="tracking"))}/>
+        {score && <div ref={rehearsalPanel} tabIndex={-1} className="acc-live-score"><div className="acc-stand-position"><strong>第 {playbackMeasure?.label ?? "—"} 小節</strong><span>{positionLabel}</span></div><PagedRehearsalScore layoutLocked={disabled || arming!==null} xml={xml} label="目前排練副本" sourceMeasureIndex={playbackMeasure?.sourceIndex ?? 0} relativeQuarter={playbackMeasure ? Math.max(0,quarter-playbackMeasure.quarter) : 0} cursorVisible={cursorVisible} followPosition={experiment ? cursorVisible : !snapshot || (displayRunning && displayCountdown===0 && (mode==="fixed" || displaySnapshot?.status==="tracking"))}/>
         </div>}
         {!score && <div className="acc-score-empty">先在設定中載入樂譜並指定聲部；完成後在此翻頁看譜。</div>}
       </main>

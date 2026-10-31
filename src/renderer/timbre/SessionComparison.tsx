@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { warnings,formatLevel } from './comparison';
 import type { Measurement } from './storage';
 import { complete,comparisonIssues,pairSessions,readSessions,saveSession,sessionRows,strings,type TestSession } from './sessions';
+const sampleDate=(value:string)=>Number.isFinite(Date.parse(value))?new Date(value).toLocaleString('zh-TW'):'未知';
 export function SessionComparison({records,onPair}:{records:Measurement[];onPair:(a:string,b:string)=>void}) {
  const [error,setError]=useState('');
  const [sessions,setSessions]=useState<TestSession[]>(()=>{try{return readSessions(localStorage);}catch{return [];}});
@@ -31,7 +32,7 @@ export function SessionComparison({records,onPair}:{records:Measurement[];onPair
  {b&&<button disabled={!!draft} onClick={()=>newDraft(b)}>修訂 B／替換單弦（另存新版本）</button>}
  <h3>兩次測試前後比較</h3>{conditionIssues.map(issue=><p role="status" key={issue}>{issue}</p>)}
  {!full&&<p role="status">尚不能提供完整四弦總結：請選兩次不同、四弦齊全且各對音高與 A4 一致的測試。缺弦不可由其他弦替代。</p>}
- {pairs.map(p=><div key={p.string}><strong>{p.string} ↔ {p.string}</strong>{!p.a||!p.b?<p>缺少採樣，無法比較</p>:<><p>{p.a.pitch} / {p.b.pitch} · A4 {p.a.tuningHz??440}/{p.b.tuningHz??440} Hz · {p.compatible?'可檢視同弦':p.a.id===p.b.id?'沿用同一採樣，不是兩次錄製':'音高或標準音不同，不能直接比較'}</p>{warnings(p.a,p.b,'strings').map(w=><p key={w}>{w}</p>)}<p>音型／奏法：{p.a.technique} / {p.b.technique}；力度：{p.a.dynamic} / {p.b.dynamic}；位置：{p.a.profile.distance||'未知'} / {p.b.profile.distance||'未知'}；輸入：{p.a.profile.microphone||'未知'} / {p.b.profile.microphone||'未知'}；增益：{p.a.profile.gain||'未知'} / {p.b.profile.gain||'未知'}</p><p>RMS：{formatLevel(p.a.metrics.rmsDbfs)} → {formatLevel(p.b.metrics.rmsDbfs)} dBFS；頻譜重心：{p.a.metrics.centroidHz.toFixed(0)} → {p.b.metrics.centroidHz.toFixed(0)} Hz。僅描述差異，不代表改善；每弦一次採樣沒有重測信心。音高／音量波動及 cents 未保存在此舊指標中，無資料。</p><button disabled={!p.compatible||a?.id===b?.id} onClick={()=>onPair(p.a!.id,p.b!.id)}>檢視 {p.string} 同弦頻譜與 A/B 試聽</button></>}</div>)}
+ {pairs.map(p=><div key={p.string}><strong>{p.string} ↔ {p.string}</strong>{!p.a||!p.b?<p>缺少採樣，無法比較</p>:<><p>{p.a.pitch} / {p.b.pitch} · A4 {p.a.tuningHz??440}/{p.b.tuningHz??440} Hz · {p.compatible?'可檢視同弦':p.a.id===p.b.id?'沿用同一採樣，不是兩次錄製':'音高或標準音不同，不能直接比較'}</p>{warnings(p.a,p.b,'strings').map(w=><p key={w}>{w}</p>)}<p>採樣時間 A：{sampleDate(p.a.created)}；B：{sampleDate(p.b.created)}。換弦日期：{p.a.profile.changed||'未填'} / {p.b.profile.changed||'未填'}。</p><p>音型／奏法：{p.a.technique} / {p.b.technique}；力度：{p.a.dynamic} / {p.b.dynamic}；位置：{p.a.profile.distance||'未知'} / {p.b.profile.distance||'未知'}；輸入：{p.a.profile.microphone||'未知'} / {p.b.profile.microphone||'未知'}；增益：{p.a.profile.gain||'未知'} / {p.b.profile.gain||'未知'}</p><p>RMS：{formatLevel(p.a.metrics.rmsDbfs)} → {formatLevel(p.b.metrics.rmsDbfs)} dBFS；頻譜重心：{p.a.metrics.centroidHz.toFixed(0)} → {p.b.metrics.centroidHz.toFixed(0)} Hz。僅描述差異，不代表改善；每弦一次採樣沒有重測信心。音高／音量波動及 cents 未保存在此舊指標中，無資料。</p><button disabled={!p.compatible||a?.id===b?.id} onClick={()=>onPair(p.a!.id,p.b!.id)}>檢視 {p.string} 同弦頻譜與 A/B 試聽</button></>}</div>)}
  {full&&ca!==null&&cb!==null&&<><h3>四弦相對平衡變化</h3><p>各弦相對該次四弦平均 dBFS 的變化；非聲壓校準，也未消除運弓、房間和錄音條件影響。</p><ul>{pairs.map(p=><li key={p.string}>{p.string}：{((p.b!.metrics.rmsDbfs!-cb)-(p.a!.metrics.rmsDbfs!-ca)).toFixed(1)} dB</li>)}</ul></>}
  {error&&<p role="alert">{error}</p>}
  </section>;

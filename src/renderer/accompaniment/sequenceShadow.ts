@@ -46,7 +46,9 @@ export function sequenceEvidence(samples:Float32Array, a4 = 440):{evidence:numbe
  const reflect=(i:number)=>i<0?-i-1:i>=spectrum.length?2*spectrum.length-i-1:i;
  const whitened=spectrum.map((x,i)=>{const local=Array.from({length:31},(_,j)=>spectrum[reflect(i+j-15)]).sort((a,b)=>a-b);return Math.log1p(x/(local[15]+.02));});
  const peaks=whitened.map((x,i)=>Math.max(x,whitened[reflect(i-1)],whitened[reflect(i+1)]));
- const scores=Array.from({length:49},(_,i)=>{let sum=0;for(let h=1;h<=8;h++)sum+=peaks[Math.min(2048,Math.round(safeTuning(a4)*2**((i+48-69)/12)*h*4096/48000))]/Math.sqrt(h);return sum;});
+ // Avoid adjacent-note max-pool ambiguity in the low register without a longer window.
+ const readBin=(bin:number,midi:number)=>{if(midi>=60)return peaks[Math.min(2048,Math.round(bin))];const at=Math.min(2047,bin),lo=Math.floor(at),f=at-lo;return whitened[lo]*(1-f)+whitened[lo+1]*f;};
+ const scores=Array.from({length:49},(_,i)=>{let sum=0;for(let h=1;h<=8;h++)sum+=readBin(safeTuning(a4)*2**((i+48-69)/12)*h*4096/48000,i+48)/Math.sqrt(h);return sum;});
  const max=Math.max(...scores);return {evidence:scores.map(x=>Math.exp((x-max)*.7)),rms,shortRms};
 }
 interface Hypothesis {index:number;entered:number;cost:number;tempo:number}
@@ -86,14 +88,20 @@ export class SequenceShadowFollower {
   for(const h of this.beam)for(const jump of [0,1,2]){
    const index=h.index+jump;if(index>=this.notes.length)continue;const elapsed=t-h.entered;if(jump&&elapsed<.10)continue;
    let cost=h.cost-Math.log(Math.max(.015,evidence[this.notes[index].pitches[0]-48])),tempo=h.tempo,entered=h.entered;
-   if(jump){const expected=this.notes.slice(h.index,index).reduce((s,n)=>s+n.duration,0)*tempo;cost+=2+(jump===2?1.3:0)+Math.min(4,Math.abs(Math.log(Math.max(.08,elapsed)/Math.max(.08,expected))));
-    if(jump===1&&this.notes[index].pitches[0]===this.notes[h.index].pitches[0]){if(t-this.lastOnset>.10)continue;cost-=4;}
+   if(jump){const expected=this.notes.slice(h.index,index).reduce((s,n)=>s+n.duration,0)*tempo;// Reaching the later of two equal-pitch notes is not supported by pitch alone.
+    // A skipped occurrence needs the score-derived elapsed duration; do not
+    // create it early from the first occurrence's attack.
+    if(jump===2 && this.notes[index].pitches[0]===this.notes[index-1].pitches[0] && elapsed<expected)continue;
+    cost+=2+(jump===2?1.3:0)+Math.min(4,Math.abs(Math.log(Math.max(.08,elapsed)/Math.max(.08,expected))));
+    if(jump===1&&this.notes[index].pitches[0]===this.notes[h.index].pitches[0]){if(t-this.lastOnset>.10 || this.lastOnset<=h.entered)continue;cost-=4;}
     entered=t;if(jump===1)tempo=.8*tempo+.2*Math.min(1.5,Math.max(.20,elapsed/this.notes[h.index].duration));}
    if(!candidates.has(index)||cost<candidates.get(index)!.cost)candidates.set(index,{index,cost,tempo,entered});
   }
   this.beam=[...candidates.values()].sort((a,b)=>a.cost-b.cost).slice(0,12);const floor=this.beam[0].cost;for(const h of this.beam)h.cost-=floor;
   const best=this.beam[0],confidence=1-Math.exp(-(this.beam[1]?.cost??10));
   if(best.index===this.pending)this.confirmations++;else{this.pending=best.index;this.confirmations=1;}
+  // Reliable return to the authorized note retires an earlier transient proposal.
+  if(this.deferred!==-1 && best.index===this.cursor && this.confirmations>=3 && confidence>=.75){this.proposals.push({index:this.deferred,available:t,decision:"rollback"});this.deferred=-1;}
   // Keep the existing 80/20 tempo estimate. A very early score transition may
   // be a wrong/ornamental note, not a new tempo: retain the last authorized
   // anchor until it has persistent acoustic support. The beam may speculate.
@@ -149,8 +157,11 @@ export class SequenceShadowFollower {
   if(now-Math.max(this.startTime,this.lastAvailable)>.15)return this.hold("shadow_capture_timeout");
   if(this.silentSince!==null&&now-this.silentSince>8)return this.hold("shadow_manual_restart");
   if(this.current.status==="tracking"||this.current.status==="coast") {
-   const note=this.notes[this.pending];
-   if(note && this.pending<this.notes.length-1 && now>=this.current.anchorTime+note.duration*60/this.current.bpm) {
+   // The pending beam may already point to a different (even final) note.
+   // Expire the confirmed timing anchor, never borrow a candidate's duration
+   // or its final-note exemption before that candidate has been authorized.
+   const note=this.notes[this.cursor];
+   if(note && note.quarter===this.current.anchorQuarter && this.cursor<this.notes.length-1 && now>=this.current.anchorTime+note.duration*60/this.current.bpm) {
     const expired=now>=this.current.anchorTime+note.duration*60/this.current.bpm+.12;
     this.current={...this.current,status:expired?"recovering":"coast",reason:"shadow_next_attack_pending",confidence:expired?0:this.current.confidence};
    }

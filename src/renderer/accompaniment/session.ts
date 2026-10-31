@@ -132,7 +132,12 @@ export class AccompanimentSession {
     if(this.recovering && this.current.status === "coast") return this.snapshot;
     if(this.recovering && this.current.status === "tracking") {
       const projected=this.current.quarter + .04*this.current.bpm/60;
-      for(const note of this.options.score.accompaniment)if(note.quarter<projected){
+      const confirmedRecovery=this.options.evidenceGatedStarts?this.follower?.confirmedWindow?.():null;
+      // An extrapolated old anchor can cross the next onset during articulation.
+      // Do not permanently omit an event the evidence-gated follower has not
+      // reached yet. Its later confirmation must still be allowed to schedule it.
+      for(const note of this.options.score.accompaniment)if(note.quarter<projected &&
+        (!this.options.evidenceGatedStarts || (confirmedRecovery && note.quarter<confirmedRecovery.end))){
         if(this.options.reattackOnRecovery && !this.played.has(note.id) && note.quarter<=this.current.quarter && note.quarter+note.duration>projected){
           this.omitted.delete(note.id);this.reattacks.add(note.id);
         }else this.omitted.add(note.id);

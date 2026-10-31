@@ -1,3 +1,4 @@
+import {experimentalStatus} from './experimentalPosition';
 import { useTuningGuard } from "../stores/tuningGuard";
 import {useEffect,useRef,useState} from 'react';
 import {AccompanimentAudio} from './audio';
@@ -52,7 +53,7 @@ export function SequenceMicPanel({score,bpm,disabled,onBusyChange,onPosition,onS
   {enabled&&<><p>僅單音、C3–C7，無休止與延長記號；指定起點及接近的速度。自然定位仍未驗收，這不是已驗收的現場伴奏。按開始才請求麥克風；不錄製、不保存、不播放。</p>
    <label>開始音<select aria-label="觀察開始音" value={start} disabled={busy||disabled} onChange={e=>setStart(Number(e.target.value))}>{score.solo.map(n=><option key={n.id} value={n.quarter}>小節{n.measure} · 拍{n.quarter}</option>)}</select></label>
    <button disabled={busy||disabled} onClick={()=>void begin()}>開始麥克風觀察</button><button disabled={!busy} onClick={()=>stop()}>停止麥克風觀察</button>
-   <p role="status">{message}</p>{snapshot&&<output aria-label="麥克風觀察結果">拍 {snapshot.quarter.toFixed(2)} · 信心 {snapshot.confidence.toFixed(2)} · 幀 {snapshot.frames} · {snapshot.status==='hold'?'已暫停':snapshot.status==='ended'?'結束':'觀察中'}</output>}
+   <p role="status">{message}</p>{snapshot&&<output aria-label="麥克風觀察結果">拍 {snapshot.quarter.toFixed(2)} · 信心 {snapshot.confidence.toFixed(2)} · 幀 {snapshot.frames} · {experimentalStatus({source:'mic',snapshot,busy})}</output>}
   </>}
  </fieldset>;
 }

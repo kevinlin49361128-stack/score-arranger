@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {svgContentFits,clampPage,pageForMeasure,pageViewport,preservePageAnchor} from './scorePages';
+import {svgContentFits,clampPage,pageForMeasure,pageViewport,preservePageAnchor,fitExistingPage} from './scorePages';
 describe('page navigation uses source-measure mapping',()=>{
  it('moves backward correctly on a repeated visit to the same source measure',()=>{
   const pages=[0,0,1,1,2,2];const unfolded=[0,1,2,3,2,3,4,5];
@@ -47,4 +47,14 @@ it('compares scaled SVG content in CSS pixel space without concealing overflow',
  expect(svgContentFits({x:50,y:46.58,width:1470.23,height:789.67},view,1020,664)).toBe(true);
  expect(svgContentFits({x:50,y:46,width:1700,height:790},view,1020,664)).toBe(false);
  expect(svgContentFits({x:-10,y:0,width:100,height:100},view,1020,664)).toBe(false);
+});
+
+it('fits the complete existing page while audio owns the layout lock',()=>{
+ expect(fitExistingPage({width:1000,height:700},{width:700,height:600})).toBe(.7);
+ expect(fitExistingPage({width:1000,height:700},{width:1200,height:350})).toBe(.5);
+ expect(fitExistingPage({width:1000,height:700},{width:1400,height:900})).toBe(1);
+ for(const viewport of [{width:320,height:180},{width:800,height:500},{width:1000,height:900}]){
+  const scale=fitExistingPage({width:1000,height:700},viewport);
+  expect(1000*scale).toBeLessThanOrEqual(viewport.width);expect(700*scale).toBeLessThanOrEqual(viewport.height);
+ }
 });

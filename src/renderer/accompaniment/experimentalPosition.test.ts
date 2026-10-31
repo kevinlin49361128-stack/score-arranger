@@ -27,3 +27,14 @@ it("requires finite, confident evidence even if producer labels a state tracking
  for(const [quarter,confidence] of [[3,.2],[NaN,.9],[3,NaN]]) expect(experimentalCursorVisible({source:"file",busy:true,snapshot:{status:"tracking",quarter,confidence} as SessionSnapshot})).toBe(false);
  expect(experimentalCursorVisible({source:"mic",busy:true,snapshot:{status:"tracking",quarter:3,confidence:.8} as SessionSnapshot})).toBe(true);
 });
+
+import {experimentalStatus,experimentalRecoveryHint} from './experimentalPosition';
+it('active uncertain input is never described as stopped and has a recovery action',()=>{
+ const value={source:'mic' as const,busy:true,snapshot:{status:'recovering',quarter:2,confidence:0} as SessionSnapshot};
+ expect(experimentalStatus(value)).toContain('定位未確認');expect(experimentalStatus(value)).not.toContain('已停止');expect(experimentalRecoveryHint(value)).toContain('先停止');
+});
+it('stopped and opening input give distinct next steps',()=>{
+ expect(experimentalStatus({source:'mic',busy:true,snapshot:null})).toBe('準備輸入');
+ const value={source:'mic' as const,busy:false,snapshot:{status:'tracking',quarter:2,confidence:.9} as SessionSnapshot};
+ expect(experimentalStatus(value)).toContain('已停止');expect(experimentalRecoveryHint(value)).toContain('設定起點並重試');expect(experimentalCursorVisible(value)).toBe(false);
+});
