@@ -1,0 +1,5 @@
+# Round14 frozen diagnostic plan
+No product edits / fixed hold candidates. Compare current source at 3 A4 values.
+Development: same 32-bar soak PCM formula trimmed to first 8 notes; first-note180ms next-pitch intrusion .270-.450; clean counterpart. Different score from old A4 three-quarter-duration example (.1.23-.1.41 intrusion), so compare separately, never subtract uncalibrated Worklet context times.
+Pairs: intrusion returning to prior pitch vs legitimate advance at same time; common acoustic prefix up to intrusion end. Ornament55ms, same-note reentry with28ms gap; holdout intrusion onset .235 duration .145, and legitimate matching prefix. No tuning after results. Record beam, confirmations, proposal/authorization, scheduler voices and individual offline rendered onset. Timing in calibrated synthetic source clock. No physical mic/speaker.
+Future-frame data is only for generation and posthoc scoring. Follower receives PCM/static score/initial BPM only. 104.8ms historical interval has no tracing metadata: do not attribute to GC/OS/product without evidence. Inspect sample continuity and neighboring compute/gap values.

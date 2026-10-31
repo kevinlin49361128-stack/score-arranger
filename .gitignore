@@ -69,3 +69,7 @@ docs/*/isolated-profile/
 docs/**/backup/
 docs/**/*-backup/
 engine/build-pyi/
+
+# 瀏覽器/Electron 測試 profile (使用者資料, 不進版控)
+docs/**/profile/
+experiments/**/profile/
