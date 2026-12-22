@@ -23,12 +23,12 @@
 - **真錄音：1 個獨立樣本／60 秒**，John Garner 演奏 Bach BWV 1002 第 2 樂章；錄音 CC BY 3.0，對應 dataset 譜宣告 Public Domain。使用前輪保存、未正規化的 48 kHz 第一聲道 float32 PCM。fast、1×、重跑、未來替換控制均不算新樣本。
 - **第二份真譜**：BWV 1002 第 6 樂章，volta 未支援，於編譯階段拒絕；本輪不將它計入已處理錄音數。
 - **合成素材：12 秒**，本專案新建兩聲部短譜、單純反覆、20 個中提琴音符。performance 與 reference 使用相同簡單泛音 renderer，屬樂觀工程測例，不能當真琴準確率。
-- 原始 URL、作品、各別授權及 hash 見 [sources.json](sources.json)，完整前輪來源鏈仍保留在 [原來源報告](../real-classical-20261023/sources.json)。沒有本輪新下載。
+- 原始 URL、作品、各別授權及 hash 見 `sources.json`（僅留本機），完整前輪來源鏈仍保留在 原來源報告（僅留本機：`../real-classical-20261023/sources.json`）。沒有本輪新下載。
 - 音訊每次只讀到來源時鐘當下已可用的一包；已知譜可以預處理。alignment 在所有重播 pass 完成後才讀。MP3 編碼、殘響與演奏／譜版本差異仍存在。
 
 ## 修正前後與最終量化
 
-首次整合的失敗結果完整保存在 [validation-v1.json](validation-v1.json)：13／14 工程斷言通過。主迴圈等下一包音訊時也延後處理已完成結果，EOF 又先等 child 回收，造成額外等待。改為等待來源 deadline 期間即時消費結果、EOF 先排空結果並停止 coordinator 再回收 child。排程使用真正控制處理時刻，沒有把較早的 pipe 接收時間當成已完成決策。
+首次整合的失敗結果完整保存在 `validation-v1.json`（僅留本機）：13／14 工程斷言通過。主迴圈等下一包音訊時也延後處理已完成結果，EOF 又先等 child 回收，造成額外等待。改為等待來源 deadline 期間即時消費結果、EOF 先排空結果並停止 coordinator 再回收 child。排程使用真正控制處理時刻，沒有把較早的 pipe 接收時間當成已完成決策。
 
 | 相同 12 秒合成素材，1× | 首次整合 v1 | 最終 v2 |
 | --- | ---: | ---: |
@@ -39,7 +39,7 @@
 
 這是各一次本機檔案重播；系統負載未控制，不把全部差異都歸因於單一程式改動，也不是麥克風到喇叭延遲。
 
-最終完整結果在 [validation-v2.json](validation-v2.json)：
+最終完整結果在 `validation-v2.json`（僅留本機）：
 
 | 項目 | 實測結果 | 解讀 |
 | --- | --- | --- |
@@ -64,10 +64,10 @@
 - child crash、NaN PCM：結果為預期 `fault`，ledger 清空；不自動重播。
 - 1.4 秒取消：結果為 `cancelled`，沒有誤列為 fault；另開新 run 重試可完整提交 20 音。
 - 單元測試另覆蓋準備期間取消、同音獨立 handle、mute／noteOff／dispose 失敗、cleanup ack 後才換 epoch、拒絕舊 callback、可信期限縮短、無 frame 時 watchdog、q0 同步起奏拒絕。
-- **78／78 unittest** 通過，見 [unit-tests.log](unit-tests.log)。首次從專案根目錄執行未設 Python import path 曾得到 4 個載入錯誤；使用 README 指定工作目錄後執行，並以最終程式重新通過，沒有將載入失敗列為功能測試。
-- **142 個既有報告／輸入檔 hash 保持不變**，見 [preserved-files.json](preserved-files.json)。各 run 保存來源／route／feature／policy／code hash，且執行期間程式未變。
+- **78／78 unittest** 通過，見 `unit-tests.log`（僅留本機）。首次從專案根目錄執行未設 Python import path 曾得到 4 個載入錯誤；使用 README 指定工作目錄後執行，並以最終程式重新通過，沒有將載入失敗列為功能測試。
+- **142 個既有報告／輸入檔 hash 保持不變**，見 `preserved-files.json`（僅留本機）。各 run 保存來源／route／feature／policy／code hash，且執行期間程式未變。
 
-本輪沒有修改 TS／產品 engine，所以沒有重跑既有前端 UI／build；本輪不引用前次的測試數當成新測試。主程式 history、真麥克風、真音源與 K423 皆未測，詳見 [checks.json](checks.json)。所有新音訊、完整 trace 與本機測試產物在 ignored `experiments/accompaniment-shadow-20261023/artifacts/`，未推送或打包。
+本輪沒有修改 TS／產品 engine，所以沒有重跑既有前端 UI／build；本輪不引用前次的測試數當成新測試。主程式 history、真麥克風、真音源與 K423 皆未測，詳見 `checks.json`（僅留本機）。所有新音訊、完整 trace 與本機測試產物在 ignored `experiments/accompaniment-shadow-20261023/artifacts/`，未推送或打包。
 
 ## 15 案設計的執行狀態
 

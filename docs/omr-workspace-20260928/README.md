@@ -26,10 +26,10 @@
 | Dichterliebe，真實 2 頁 PDF | 逐頁辨識、接譜完成；Voice／Piano 各 27 小節，原始 XML 分別 91／381 個 note 元素，與整本辨識相同。此為結構比較，非逐音正確率。第一頁第 10 小節仍有時值疑點。 |
 | 9 頁 PDF 回歸 | 真實 PDFium 頁面讀取，辨識輸出使用 fixture；9 頁全部執行、快取命中、只重讀第 9 頁、保留原候選與明確排除均通過。不是 9 頁真實 OMR 準確率測試。 |
 | 原生 Electron 操作 | 開啟 PDF、原稿／OSMD 預覽、單頁重讀、停止 Audiveris、回到原候選、候選比較、聲部對應、未確認疑點時阻止匯入、確認後匯入主工作區並渲染。 |
-| Python 與前端 | 相關 OMR／server／schema 測試 116 通過、2 跳過；前端 98 項測試、TypeScript 檢查及 production build 通過。這是針對性驗證，非全專案驗收。詳見 [verification.json](verification.json)。 |
+| Python 與前端 | 相關 OMR／server／schema 測試 116 通過、2 跳過；前端 98 項測試、TypeScript 檢查及 production build 通過。這是針對性驗證，非全專案驗收。詳見 `verification.json`（僅留本機）。 |
 | 打包後端 | PyInstaller 建置成功；frozen server 能列引擎、讀 2 頁 PDF、產生第 2 頁預覽並完成匯入。未產生／散布新版 DMG。 |
 
-原生畫面：[重新開啟與逐頁校對](resumed-review.png)、[候選比較與跨頁對應](compare-and-mapping.png)、[第二頁沿用拍號](page-two-context.png)、[另開分頁匯入](imported-score.png)。打包紀錄：[frozen-smoke.json](frozen-smoke.json)。
+原生畫面：重新開啟與逐頁校對（僅留本機：`resumed-review.png`）、候選比較與跨頁對應（僅留本機：`compare-and-mapping.png`）、第二頁沿用拍號（僅留本機：`page-two-context.png`）、另開分頁匯入（僅留本機：`imported-score.png`）。打包紀錄：`frozen-smoke.json`（僅留本機）。
 
 ## SMT 實跑結果：保留實驗狀態，暫不開放
 

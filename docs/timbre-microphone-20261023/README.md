@@ -54,11 +54,11 @@ QA scripts 使用合成音訊 MediaStream、真正的 MediaRecorder／AudioWorkl
 - Vitest：35 個檔案，349/349 通過；本輪新增 25 個收音 runtime 測試。
 - Biome：通過，保留 `src/main/index.ts:117` 既有 template literal info，無 error。
 - 正式 build：通過；保留既有 Verovio browser externalization、MIDI 靜態／動態 import 與大 bundle 提示。
-- 修正測試腳本後的完整 UI run：10/10 通過，包含明確啟用、拒絕／重試、取消後舊 stream 清理、錄製／分析／保存、無效匯入、取消／離開、裝置中斷、歷史重載、匯出及 A/B。見 [完整結果](runs/2026-10-23T13-42-46.659Z/results.json)。所有測試 AudioContext 關閉、歷史重載 hash 一致，實體權限請求 0。
+- 修正測試腳本後的完整 UI run：10/10 通過，包含明確啟用、拒絕／重試、取消後舊 stream 清理、錄製／分析／保存、無效匯入、取消／離開、裝置中斷、歷史重載、匯出及 A/B。見 完整結果（僅留本機：`runs/2026-10-23T13-42-46.659Z/results.json`）。所有測試 AudioContext 關閉、歷史重載 hash 一致，實體權限請求 0。
 - 合成 740 Hz、峰值 0.25 的單音即時估計為 739.99784 Hz、RMS −15.05743 dBFS；峰值減為 0.125，RMS −21.07803 dBFS，差 6.02060 dB。靜音清除音高，數位滿幅／超滿幅輸入有削波提示；不代表已測過麥克風類比削波。
 - 真 MediaRecorder 以合成 stream 錄得約 1.68 秒、27,225 bytes 的 Opus 檔，保存前後與另存原音的 SHA-256 完全相同。解碼後分析 RMS −15.02783 dBFS；A/B 應用 gain 0.49863315，符合計算值，沒有修改原檔。
-- 正式 dist + 真 preload／CSP 的獨立測試：1/1 流程通過（即時監看→錄製→正式 worker 分析→IDB 保存／重載→返回樂譜），錄製分析 RMS −15.04634 dBFS，所有 tracks 結束、AudioContext 關閉、preload error 0。主程序的外部整合在此測試替換為隔離 IPC 回應；不是完整 Python 引擎測試。見 [正式建置結果](runs/production-2026-10-23T13-41-30.136Z/production-results.json)。
-- 真正桌面 UI 的導航與離開：通過，原有 `mozart/k458/movement1` 譜面仍顯示；最後停於「音色分析」，麥克風關閉，既有歷史未寫入。見 [桌面觀察](desktop-check.json)。
+- 正式 dist + 真 preload／CSP 的獨立測試：1/1 流程通過（即時監看→錄製→正式 worker 分析→IDB 保存／重載→返回樂譜），錄製分析 RMS −15.04634 dBFS，所有 tracks 結束、AudioContext 關閉、preload error 0。主程序的外部整合在此測試替換為隔離 IPC 回應；不是完整 Python 引擎測試。見 正式建置結果（僅留本機：`runs/production-2026-10-23T13-41-30.136Z/production-results.json`）。
+- 真正桌面 UI 的導航與離開：通過，原有 `mozart/k458/movement1` 譜面仍顯示；最後停於「音色分析」，麥克風關閉，既有歷史未寫入。見 桌面觀察（僅留本機：`desktop-check.json`）。
 - 已保留測試過程的失敗：一次 QA entry 語法 setup error（未跑產品）；一次取消後未等待 React 更新的腳本時序失敗（首次 9/10，修正後單案及完整 10/10 通過）；一次建立新 run 目錄時 ENOSPC（未跑案例）。空間恢復後唯一一次重試成功，未清理其他資料。詳見 `qa-results.json`、`qa-findings.md` 與 `runs/`。
 - 本輪未改 Python，未重跑 Python 測試。未進行實體收音、真琴準確度、硬體端到端延遲或真實裝置權限對話驗證；合成通過不能替代這些測試。
 

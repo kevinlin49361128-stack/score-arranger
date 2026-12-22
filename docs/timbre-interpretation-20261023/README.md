@@ -42,7 +42,7 @@ Good-sounds 官方採 CC BY-NC 4.0，不作可自由商用的內建資料。本�
 - 1、2、3 秒位置的 pitchy 抽查：G3 約 195.61–195.64 Hz；A4 約 440.34–441.32 Hz；E5 約 660.59–662.09 Hz，確認音名／八度；不是演奏音準評分。
 - 錄音：Sam Gossner & Simon Dalzell；剪輯：Elan Hickler / Soundemote；發布：Versilian Studios。單筆演奏者、實際物理弦、琴型與收音條件未確認，保留未知，不能由音高推定所用物理弦。
 - 這是經製作的真實小提琴取樣錄音，不是合成 MIDI、名琴或量測基準；不保證原始增益與製作處理。
-- [sources.json](sources.json) 保存精確下載 URL、雜湊、編碼、長度與授權；`src/renderer/timbre/reference-audio/` 含 LICENSE.txt／ATTRIBUTION.md。
+- `sources.json`（僅留本機） 保存精確下載 URL、雜湊、編碼、長度與授權；`src/renderer/timbre/reference-audio/` 含 LICENSE.txt／ATTRIBUTION.md。
 - [Stradivari 研究](https://doi.org/10.1121/10.0009320)／[Good-sounds 官方條件](https://www.upf.edu/web/mtg/good-sounds) 為另列候選，不混成已內建資料。
 
 Python urllib 初次 GitHub metadata 讀取遇本機 certificate verify failed；改用原生 curl 並正常驗證 TLS 成功，沒有關閉憑證驗證。只下載普通 WAV 與授權文字，未執行第三方程式。

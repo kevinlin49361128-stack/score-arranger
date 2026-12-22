@@ -220,6 +220,6 @@ wire schema 必須另有版本、大小限制與 runtime validation；TS 型別�
 
 每次 run 保存 source／audio／config／reference／code hash、模型與套件版本、route／epoch、來源 sample index、處理與排程時刻、狀態轉移原因、預測事件與 ledger。通過／失敗／跳過分別列出，分母與 truth 來源必須明示。
 
-合成測例使用明確音符／時鐘真值；真錄音如只有資料集估計 alignment，只報診斷，不報人工準確率。音高／起音／節奏／漏音指標分開，沒有人工或可靠對應真值的指標標未測。K423 不得用 Bach 或 Canon 3 取代驗收。當前 15 案的執行狀態仍以 [probe 執行表](matchmaker-probe-20261023/test-plan-execution.json) 為準，本設計的完成不改變那些 pending 狀態。
+合成測例使用明確音符／時鐘真值；真錄音如只有資料集估計 alignment，只報診斷，不報人工準確率。音高／起音／節奏／漏音指標分開，沒有人工或可靠對應真值的指標標未測。K423 不得用 Bach 或 Canon 3 取代驗收。當前 15 案的執行狀態仍以 probe 執行表（僅留本機：`matchmaker-probe-20261023/test-plan-execution.json`） 為準，本設計的完成不改變那些 pending 狀態。
 
 設計收斂條件已具備：固定候選、輸入與輸出契約、quarter／source／occurrence、時鐘與背壓、信心與安全狀態、tempo／phase、可撤回邊界、cleanup 與分階段驗收。剩餘項目是實作與資料／硬體驗證，不能列為本輪已可使用的產品功能。

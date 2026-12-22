@@ -13,7 +13,7 @@
 
 來源：[Matchmaker tag LICENSE](https://github.com/pymatchmaker/matchmaker/blob/v0.3.0/LICENSE)、[Partitura tag LICENSE](https://github.com/CPJKU/partitura/blob/v1.9.0/LICENSE)、[Parangonar 發布](https://pypi.org/project/parangonar/3.4.0/)、[ACCompanion 授權分界](https://github.com/CPJKU/accompanion#license)。授權文字與 metadata 快照保存在 `sources/`；本文件不代替未來散布前的完整依賴／assets 核對。
 
-Matchmaker 0.3.0 的**全部直接 runtime 要求**如下。候選 pin 的官方 metadata 已另存 [candidate-pins-license.json](sources/candidate-pins-license.json)，numpy 不能誤用 latest 2.x。
+Matchmaker 0.3.0 的**全部直接 runtime 要求**如下。候選 pin 的官方 metadata 已另存 `sources/candidate-pins-license.json`（僅留本機），numpy 不能誤用 latest 2.x。
 
 | 直接要求 | 候選 pin | 發布 metadata／授權本文 |
 | --- | --- | --- |

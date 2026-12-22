@@ -54,9 +54,9 @@ node_modules/.bin/electron scripts/timbre-mic-qa/handsfree-production.cjs
 
 | 測試 | 結果 | 證據 |
 |---|---|---|
-| 免手流程 | 8/8 pass | [完整 run](runs/2026-10-23T14-05-33.792Z/results.json) |
-| 正式 bundle 免手流程 | 1/1 pass | [production run](runs/production-2026-10-23T14-07-55.153Z/production-results.json) |
-| 既有手動收音／匯入／保存／A/B | 修正腳本後 10/10 pass | [回歸](manual-regression-2/results.json) |
+| 免手流程 | 8/8 pass | 完整 run（僅留本機：`runs/2026-10-23T14-05-33.792Z/results.json`） |
+| 正式 bundle 免手流程 | 1/1 pass | production run（僅留本機：`runs/production-2026-10-23T14-07-55.153Z/production-results.json`） |
+| 既有手動收音／匯入／保存／A/B | 修正腳本後 10/10 pass | 回歸（僅留本機：`manual-regression-2/results.json`） |
 | typecheck / lint / build / diff | pass | lint 僅既有 `src/main/index.ts:117` info；build 提示如上 |
 | 真正桌面 UI | 入口與預設關閉狀態 pass | CUA 觀察：原 K458 保留，新表單頂端顯示「開始免手測量」，麥克風關閉；未點開始 |
 
@@ -64,6 +64,6 @@ node_modules/.bin/electron scripts/timbre-mic-qa/handsfree-production.cjs
 
 其他案例涵蓋：錄到一半改為 880 Hz，捨棄後自動回到 740 Hz 成功（兩次 recorder、一份待確認檔）；錯音／靜音／過滿刻度不啟動；等待授權及倒數時取消；拒絕後重試；模擬 track ended；錄製中離開；區段複核中取消（以 1500 ms test-only worker 延後讓取消可重現）。**持續靜音的 5 秒倒數＋60 秒等待使用實際牆鐘執行約 65.118 秒，沒有建立 recorder，最後關閉收音。**所有測試 contexts／tracks 清理、歷史重載一致、真麥克風權限請求 0。正式測試使用真 renderer/preload/CSP，主程序外部整合使用隔離 IPC 回應，不是 Python 全流程驗證。
 
-保留一份回歸失敗 [manual-regression-1](manual-regression-1/results.json)：9/10 pass，裝置中斷測例原本搜尋整頁「中斷」，被新增教學「若中斷會重試」提前命中，未等待 React 呈現重試按鈕。改為查 `.tone-live-message` 與啟用按鈕後完整重跑 10/10；產品未改。此輪總 UI 案例執行 28 次，27 pass／1 測試腳本 fail；正式 bundle 另 1/1 pass。
+保留一份回歸失敗 manual-regression-1（僅留本機：`manual-regression-1/results.json`）：9/10 pass，裝置中斷測例原本搜尋整頁「中斷」，被新增教學「若中斷會重試」提前命中，未等待 React 呈現重試按鈕。改為查 `.tone-live-message` 與啟用按鈕後完整重跑 10/10；產品未改。此輪總 UI 案例執行 28 次，27 pass／1 測試腳本 fail；正式 bundle 另 1/1 pass。
 
 未驗證：實體麥克風、macOS 授權操作、真琴弓噪／顫音／揉弦、環境聲誤觸發率、不同設備 AGC 行為。低信心單元測試只注入 clarity 值，沒有冒稱測過真實噪音語料。沒有批次換弦／三次重測自動保存；可在放下琴後保存，再啟動下一次。

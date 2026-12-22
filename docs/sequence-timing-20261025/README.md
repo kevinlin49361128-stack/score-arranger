@@ -1,6 +1,6 @@
 # 九音時間根因診斷與現場整合決策
 
-本輪有界診斷完成；不以九音調參，不新增套件、不開實體麥克風、不發出實體聲音。資料來源固定於上一輪 `final-accompaniment-20261025`，原報告保留。可重現明細：[diagnosis.json](diagnosis.json)，腳本 `experiments/sequence-timing-20261025/diagnose.py`。
+本輪有界診斷完成；不以九音調參，不新增套件、不開實體麥克風、不發出實體聲音。資料來源固定於上一輪 `final-accompaniment-20261025`，原報告保留。可重現明細：`diagnosis.json`（僅留本機），腳本 `experiments/sequence-timing-20261025/diagnose.py`。
 
 ## 先更正指標的意義
 

@@ -31,12 +31,12 @@
 
 ## 當次畫面證據
 
-- [修前混淆狀態](01-recovering-before.png)
-- [修後定位未確認](02-recovery-after.png)
-- [重試聚焦起點](03-retry-start.png)
-- [指定起點與分頁](04-start16-pages.png)
-- [檔案模式重試](05-file-retry.png)
-- [最新封裝桌面停止畫面](06-packaged-stopped.png)
+- 修前混淆狀態（僅留本機：`01-recovering-before.png`）
+- 修後定位未確認（僅留本機：`02-recovery-after.png`）
+- 重試聚焦起點（僅留本機：`03-retry-start.png`）
+- 指定起點與分頁（僅留本機：`04-start16-pages.png`）
+- 檔案模式重試（僅留本機：`05-file-retry.png`）
+- 最新封裝桌面停止畫面（僅留本機：`06-packaged-stopped.png`）
 
 以上畫面已實際查看。資料與操作證據：flows.json、seek-before.json、loop.json、file-flow.json。檔案上傳前兩次腳本失敗（stale DOM／設定重建面板後找不到 input）保留於 file-flow-attempt1/2.json；調整腳本操作次序後才通過，未將失敗算通過。
 

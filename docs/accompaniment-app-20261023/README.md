@@ -54,12 +54,12 @@ npm run dev
 驗證分開記錄：
 
 - [qa-findings.md](qa-findings.md)：UI／音訊測試發現與限制。
-- [qa-run-inventory.json](qa-run-inventory.json)：所有執行、失敗與 setup 問題，保留分母。
-- [ui-final-results.json](ui-final-results.json)：最終 16 項 UI 流程；[demo-repeat-results.json](demo-repeat-results.json) 為獨立第二次完整示範，[midi-ui-results.json](midi-ui-results.json) 為追加 MIDI 明確啟用測試。早期 `ui-results.json` 保留。
-- [offline-final-results.json](offline-final-results.json)：真正 OfflineAudioContext 最終輸出驗證，5／5；早期 `offline-results.json` 保留。
-- [production-final-results.json](production-final-results.json)：編譯後流程；[production-comparison.json](production-comparison.json) 保留首輪 MIDI 啟動請求失敗與修正後比較。
-- [replay-comparison.json](replay-comparison.json)：同一 Bach 原始資料與參考、各版本雜湊及前後結果。
-- [workspace-final.png](workspace-final.png)、[workspace-compact-final.png](workspace-compact-final.png)：最終實際介面截圖；早期截圖保留。
+- `qa-run-inventory.json`（僅留本機）：所有執行、失敗與 setup 問題，保留分母。
+- `ui-final-results.json`（僅留本機）：最終 16 項 UI 流程；`demo-repeat-results.json`（僅留本機） 為獨立第二次完整示範，`midi-ui-results.json`（僅留本機） 為追加 MIDI 明確啟用測試。早期 `ui-results.json` 保留。
+- `offline-final-results.json`（僅留本機）：真正 OfflineAudioContext 最終輸出驗證，5／5；早期 `offline-results.json` 保留。
+- `production-final-results.json`（僅留本機）：編譯後流程；`production-comparison.json`（僅留本機） 保留首輪 MIDI 啟動請求失敗與修正後比較。
+- `replay-comparison.json`（僅留本機）：同一 Bach 原始資料與參考、各版本雜湊及前後結果。
+- `workspace-final.png`（僅留本機）、`workspace-compact-final.png`（僅留本機）：最終實際介面截圖；早期截圖保留。
 
 UI 使用獨立 Electron 暫存 profile、拒絕裝置權限、視窗靜音；真 React／WebAudio；麥克風拒絕和晚回應用 mock。早期 worklet 檔案測試與最終因果檔案 adapter 分列，不混為同種通過。沒有讀寫使用者實際歷史。舊播放交接測試的 MIDI 回應是測試 stub，但播放器與 Tone 音訊圖是產品程式。
 
@@ -67,7 +67,7 @@ UI 使用獨立 Electron 暫存 profile、拒絕裝置權限、視窗靜音；�
 
 ### 真錄音：仍未通過
 
-唯一不同錄音為 John Garner 演奏 Bach BWV 1002 第 2 樂章，使用前 60 秒、48 kHz PCM、2048 samples／frame、960 samples／hop，共 2998 幀。錄音 CC BY 3.0，譜為資料集宣告 Public Domain；來源與版本詳見 [原素材清單](../real-classical-20261023/sources.json)。重跑不同版本不算新增素材。
+唯一不同錄音為 John Garner 演奏 Bach BWV 1002 第 2 樂章，使用前 60 秒、48 kHz PCM、2048 samples／frame、960 samples／hop，共 2998 幀。錄音 CC BY 3.0，譜為資料集宣告 Public Domain；來源與版本詳見 原素材清單（僅留本機：`../real-classical-20261023/sources.json`）。重跑不同版本不算新增素材。
 
 這是**離線逐幀因果模擬**；每幀只使用當時已可取得的樣本，完成推論後才讀資料集估計 alignment 作診斷。不是實時麥克風、不是人工核對節拍真值，也不報音樂準確率。若直接從錄音 0 秒對譜首，因起奏前靜音在 0.463 秒安全停止。診斷 harness 以已知首音的連續過去證據啟動於 0.721333 秒，這項自動 arm 不在產品 UI 偷偷啟用。
 

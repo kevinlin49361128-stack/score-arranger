@@ -1,6 +1,6 @@
 # 真實素材問題修正與回歸
 
-2026-10-23；在 `4559b82` 基礎上修改本機開發版。原始 [測試報告](../real-classical-20261023/README.md)、來源檔與結果未覆蓋；基準程式副本與 SHA-256 記在 [baseline.json](baseline.json)。本輪沒有安裝依賴／模型、開麥克風、改使用者歷史、套用改譜、推送、部署或重新打包。
+2026-10-23；在 `4559b82` 基礎上修改本機開發版。原始 [測試報告](../real-classical-20261023/README.md)、來源檔與結果未覆蓋；基準程式副本與 SHA-256 記在 `baseline.json`（僅留本機）。本輪沒有安裝依賴／模型、開麥克風、改使用者歷史、套用改譜、推送、部署或重新打包。
 
 ## 修正內容
 
@@ -32,7 +32,7 @@
 - 真錄音仍有低信心、八度與非八度次諧波。這輪沒有更換 Pitchy 或將估計 alignment 當標準修正 frame；上述不足仍存在。
 - 初次嘗試降低插入／略過代價時，第 2 樂章完整 60 秒平均差曾從 3.353 惡化至 4.882。已保留該次結果，最後回到原代價並加入連續 frame 支持。最終結果未隱藏未展開策略與複雜結尾的限制。
 
-證據：[comparison-initial.json](comparison-initial.json)（凍結 frame 與初次實驗）、[follower-comparison-first-attempt.json](follower-comparison-first-attempt.json)、[follower-comparison.json](follower-comparison.json)（最終，含 trace、控制條件、分母）。
+證據：`comparison-initial.json`（僅留本機）（凍結 frame 與初次實驗）、`follower-comparison-first-attempt.json`（僅留本機）、`follower-comparison.json`（僅留本機）（最終，含 trace、控制條件、分母）。
 
 ## 長音與 OMR 前後
 
@@ -56,7 +56,7 @@
 - **production file://** Worker／AudioWorklet 通過；另真 built preload → IPC → Python 的 MIDI 匯出 smoke 通過（1640 bytes、MThd）；舊音色流程 5 筆合成測量、A/B、拒絕授權、重載等回歸通過。這些合成流程不是真琴／實體收音測試。
 - UI 初試在排隊階段立即取消，原本錯誤期待一定有取消候選而失敗；改成等實際處理階段再取消後重跑通過。另一次 Python 從錯誤 cwd 執行導致子 server 無法匯入；改於 engine 目錄重跑通過。這些工具問題與產品缺陷分開記錄。
 
-UI 結果：[ui-results.json](ui-results.json)、[omr-ui.png](omr-ui.png)；其餘 `.log` 保留測試與建置輸出。沒有重新計算前輪整頁 OMR 準確率，鋼琴仍只核對前兩小節 9 音。
+UI 結果：`ui-results.json`（僅留本機）、`omr-ui.png`（僅留本機）；其餘 `.log` 保留測試與建置輸出。沒有重新計算前輪整頁 OMR 準確率，鋼琴仍只核對前兩小節 9 音。
 
 ## 修改與重現
 

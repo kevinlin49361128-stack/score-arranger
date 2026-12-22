@@ -12,7 +12,7 @@
 - **52 個 runtime wheel**，全部 URL 為 `files.pythonhosted.org`，hash 與 PyPI resolver 相符；先下載、核對內附授權，再用本機 wheelhouse 與 `--require-hashes --no-index` 安裝，`pip check` 通過。無原始碼建置、無 Basic Pitch／Transkun、無音源或大型模型。pip 25.0.1 由原有 Python ensurepip 建立，未升級。
 - 實際下載 wheel **156,024,293 bytes（156.0 MB）**。統計時 venv 約 **657.5 MB**、wheelhouse 156.0 MB、cache 165.1 MB、測試衍生物 23.3 MB，合計約 **1.00 GB**，皆在獨立目錄。cache／venv／wheelhouse／音訊衍生物均已 ignore，原錄音未複寫。
 
-來源：[PyPI 固定發布版](https://pypi.org/project/pymatchmaker/0.3.0/)、[固定 Arzt API 源碼](https://github.com/pymatchmaker/matchmaker/blob/v0.3.0/matchmaker/dp/oltw_arzt.py)。本輪實際版本、授權與完整 wheel 內 notices 分別在 [DEPENDENCIES.md](DEPENDENCIES.md)、[dependencies.json](dependencies.json)、[wheels.json](wheels.json)、`licenses/`；來源／安裝原始資料在 `resolve.json`、`install.json`、`installed.txt`。Matchmaker／Partitura／Parangonar 為 Apache-2.0；NumPy、SciPy 等另有附帶二進位 notices，不能只看頂層授權。
+來源：[PyPI 固定發布版](https://pypi.org/project/pymatchmaker/0.3.0/)、[固定 Arzt API 源碼](https://github.com/pymatchmaker/matchmaker/blob/v0.3.0/matchmaker/dp/oltw_arzt.py)。本輪實際版本、授權與完整 wheel 內 notices 分別在 [DEPENDENCIES.md](DEPENDENCIES.md)、`dependencies.json`（僅留本機）、`wheels.json`（僅留本機）、`licenses/`；來源／安裝原始資料在 `resolve.json`、`install.json`、`installed.txt`。Matchmaker／Partitura／Parangonar 為 Apache-2.0；NumPy、SciPy 等另有附帶二進位 notices，不能只看頂層授權。
 
 **FluidSynth 邊界已實測**：原生 FluidSynth 不可用，Partitura 將其視為 optional；低階 `OnlineTimeWarpingArztFrame` 可正常匯入、建構與逐 frame 更新，不必新裝系統 library。pyfluidsynth wrapper 依套件要求裝在 venv，其實際 LICENSE 為 LGPL v2.1 本文。**官方高階「樂譜轉音訊」流程並未因此驗證**；本輪用自製簡單泛音參考。Partitura 1.9 若偵測到原生 FluidSynth，import 路徑可能下載預設 soundfont；本輪 runtime 在 third-party import 前阻擋網路，沒有該下載。未來不能未經檢查直接打開此路徑。
 
@@ -37,9 +37,9 @@
 | Bach BWV 1002，第 2 樂章 Double | `violin-mov2-first90.wav` 前 60 秒；由原 MP3 未正規化轉存 | John Garner 錄音 CC BY 3.0；對應 dataset MusicXML Public Domain。 |
 | Bach BWV 1002，第 6 樂章 Double | `violin-john-garner_bwv1002_mov6.mp3` 前 60 秒 | 同上。原檔對齊標籤沿用已核對的 +1 秒偏移。 |
 
-固定來源為 [Bach Violin Dataset revision](https://github.com/salu133445/bach-violin-dataset/tree/36d687439af24112722e9f0832dfe2157280883c)，實際下載 URL／作品／演奏者／音訊與譜各別授權見前輪 [sources.json](../real-classical-20261023/sources.json)／[provenance.json](../real-classical-20261023/provenance.json)。沒有新增網路錄音或 YouTube 擷取。MP3 編碼、殘響、演奏／譜版本差異仍影響特徵；不是使用者的琴、琴弦或錄音鏈。
+固定來源為 [Bach Violin Dataset revision](https://github.com/salu133445/bach-violin-dataset/tree/36d687439af24112722e9f0832dfe2157280883c)，實際下載 URL／作品／演奏者／音訊與譜各別授權見前輪 `../real-classical-20261023/sources.json`（僅留本機）／`../real-classical-20261023/provenance.json`（僅留本機）。沒有新增網路錄音或 YouTube 擷取。MP3 編碼、殘響、演奏／譜版本差異仍影響特徵；不是使用者的琴、琴弦或錄音鏈。
 
-瀏覽器與前輪同以 **48 kHz 第一聲道**解碼，輸出唯讀實驗用 float32 PCM。重跑當前已修正的 `OnlineScoreFollower`，使用前輪凍結的 Pitchy frame；每個結果與前輪 final trace 完全一致，micCalls=0。PCM SHA-256 與方案記在 [baseline.json](baseline.json)。兩者來自同來源與相同 60 秒、同評分時間點；feature 視窗與 representation 不同，**不能把結果差異全歸因於單一 DTW 演算法**。
+瀏覽器與前輪同以 **48 kHz 第一聲道**解碼，輸出唯讀實驗用 float32 PCM。重跑當前已修正的 `OnlineScoreFollower`，使用前輪凍結的 Pitchy frame；每個結果與前輪 final trace 完全一致，micCalls=0。PCM SHA-256 與方案記在 `baseline.json`（僅留本機）。兩者來自同來源與相同 60 秒、同評分時間點；feature 視窗與 representation 不同，**不能把結果差異全歸因於單一 DTW 演算法**。
 
 Matchmaker 參考只由已知 **Violin 單一 part** 編譯：第 2 樂章展開單純反覆，760 音；第 6 樂章沿用產品單次 fallback，299 音並明確警告複雜結尾。音高／小節順序與當前 follower 的 plan 逐項相同。四分音符=1，tempo 取原譜 60／90 quarter BPM；以 8 個 `1/h` 泛音及簡單起落包絡生成**合成參考波形**，再用相同 transform 產生特徵。沒有將合成參考冒充真錄音，也沒有取真錄音或 alignment 的時間來製作 reference。此窄版編譯器不是完整 SourceMap／tie／double-stop／任意反覆編譯器。
 
@@ -56,9 +56,9 @@ performance 以一個新 chunk 一個新 chunk 推入，已知完整譜可以預
 | 第 6 樂章首次反覆前（14.6 秒） | 10 | **0.200；10/10** | **0.400；10/10，較差** |
 | 第 6 樂章完整 60 秒，**不支援路線的負例** | 40 | 2.900；16/40 | 1.950；24/40，仍失配 |
 
-第 2 樂章差異很小，不能據此證明廣泛提升。第 6 樂章完整 60 秒的數值雖下降，仍是錯誤反覆路線的診斷，不能拿來通過伴奏驗收。[fast JSON／完整比較](results-mov2-fast.json)、[第 6 樂章](results-mov6-fast.json) 保留每個取樣點。
+第 2 樂章差異很小，不能據此證明廣泛提升。第 6 樂章完整 60 秒的數值雖下降，仍是錯誤反覆路線的診斷，不能拿來通過伴奏驗收。fast JSON／完整比較（僅留本機：`results-mov2-fast.json`）、第 6 樂章（僅留本機：`results-mov6-fast.json`） 保留每個取樣點。
 
-1 倍速執行另以 **實際完成時刻**（source end＋量到的 completion lag）挑選當時已輸出的 estimate，沒有預先使用尚未算完的 frame；此批每秒小節統計與上表相同。見 [wall-clock-emission-comparison.json](wall-clock-emission-comparison.json)。既有 baseline 沒有對稱量測 runtime completion，因此不將它宣稱為兩套端到端延遲比較。
+1 倍速執行另以 **實際完成時刻**（source end＋量到的 completion lag）挑選當時已輸出的 estimate，沒有預先使用尚未算完的 frame；此批每秒小節統計與上表相同。見 `wall-clock-emission-comparison.json`（僅留本機）。既有 baseline 沒有對稱量測 runtime completion，因此不將它宣稱為兩套端到端延遲比較。
 
 ## 處理時間、queue 與失敗片段
 

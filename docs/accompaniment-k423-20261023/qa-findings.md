@@ -4,9 +4,9 @@
 
 | 執行 | 分母／結果 | 原始證據 |
 |---|---:|---|
-| 新增 compiler + UI | 9/9 | [results.json](runs/2026-10-23T13-11-43.250Z/results.json) |
-| 既有示範、無效匯入重試、導航清理 | 3/3 | [ui-results.json](runs/existing-ui-2026-10-23T13-14-regression/ui-results.json) |
-| 真 dist renderer / preload / CSP 的 K423 流程 | 1/1 | [production-results.json](runs/production-2026-10-23T13-13-17.330Z/production-results.json) |
+| 新增 compiler + UI | 9/9 | `runs/2026-10-23T13-11-43.250Z/results.json`（僅留本機） |
+| 既有示範、無效匯入重試、導航清理 | 3/3 | `runs/existing-ui-2026-10-23T13-14-regression/ui-results.json`（僅留本機） |
+| 真 dist renderer / preload / CSP 的 K423 流程 | 1/1 | `runs/production-2026-10-23T13-13-17.330Z/production-results.json`（僅留本機） |
 
 機器為 `KevindeMacBook-Pro.local`、macOS、Electron 42.3.0 / Chromium 148.0.7778.180；所有測試用獨立暫存 profile。產品與素材 SHA-256 前後相同。正式建置的雜湊也相同；所有 AudioContext 關閉，沒有 preload 或 console 錯誤、外網請求或真正權限要求。此輪 mock getUserMedia 呼叫也是 0，並未藉測試開麥克風。測試建立的歷史只在隔離 profile，保存重複操作與重載一致。
 
@@ -30,4 +30,4 @@
 
 沒有實體麥克風、真琴即時跟奏、真錄音新一輪準確率或聲學延遲測試；前輪 Bach follower 的 no-go 結論仍然適用。K423 只有三小節人工核對工程範例，不能代表全曲，裝飾音與顫音沒有做表情演奏展開。K458 全曲仍有不支援結構。正式建置測試使用實際 renderer / preload，但主程序 IPC 為隔離 stub，未驗證 Python 引擎或 OS 整合。主控另有桌面驗證，不與上述分母混算。
 
-重現入口為 `scripts/accompaniment-qa/k423.cjs` 和 `scripts/accompaniment-qa/k423-production.cjs`；前者需要既有 Vite renderer，後者讀取已完成的 dist，兩者都不做安裝、建置、下載或改動使用者 profile。詳細機器可讀總結：[qa-results.json](qa-results.json)。
+重現入口為 `scripts/accompaniment-qa/k423.cjs` 和 `scripts/accompaniment-qa/k423-production.cjs`；前者需要既有 Vite renderer，後者讀取已完成的 dist，兩者都不做安裝、建置、下載或改動使用者 profile。詳細機器可讀總結：`qa-results.json`（僅留本機）。

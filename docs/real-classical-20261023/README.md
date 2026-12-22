@@ -4,7 +4,7 @@
 
 ## 素材、來源與授權
 
-共 **3 段不同真實演奏，368.592 秒（6 分 8.6 秒）**。同一鋼琴演奏的兩種編碼，以及小提琴節錄，不重複算成新演奏。下載檔案 URL、bytes、SHA-256 與資料集固定 revision 見 [sources.json](sources.json)。原檔在專案 `test-data/real-classical-20261023/`，由該目錄的 `.gitignore` 排除，沒有把錄音納入產品或安裝版。
+共 **3 段不同真實演奏，368.592 秒（6 分 8.6 秒）**。同一鋼琴演奏的兩種編碼，以及小提琴節錄，不重複算成新演奏。下載檔案 URL、bytes、SHA-256 與資料集固定 revision 見 `sources.json`（僅留本機）。原檔在專案 `test-data/real-classical-20261023/`，由該目錄的 `.gitignore` 排除，沒有把錄音納入產品或安裝版。
 
 | 素材 | 原始編碼／長度 | 音訊授權 | 樂譜授權、對應性 |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Bach Violin 的 alignment 是**估計對齊**，不是人工核對答案。已�
 | Basic Pitch／Transkun 音訊轉譜 | 未測：環境阻擋 | 對 `piano-var4.flac` 呼叫現有轉譜方法。Basic Pitch 回報未安裝；Transkun 缺 CLI／本機權重設定。失敗訊息可取得，但未執行推論、沒有 MIDI、沒有準確率。未另裝工具或模型。 |
 | 真正即時收音、使用者小提琴弦間平衡 | 未測 | 沒有開麥克風。網路演奏不能代替 Kevin 的 Plaman Edrev 2017、琴弦、運弓、房間與錄音鏈測量。 |
 
-原始數值：[audio-results.json](audio-results.json)、[sustained-probes.json](sustained-probes.json)、[verification.json](verification.json)、[follow-trace.csv](follow-trace.csv)。[audio-ui.png](audio-ui.png) 是隔離測試歷史畫面；錄音不含已知弦別／力度／器材，欄位只用測試佔位並註記未知，不是有效的逐弦特性資料。這也顯示目前小提琴專用資料模型不能完整表達鋼琴與未知弦別。
+原始數值：`audio-results.json`（僅留本機）、`sustained-probes.json`（僅留本機）、`verification.json`（僅留本機）、`follow-trace.csv`（僅留本機）。`audio-ui.png`（僅留本機） 是隔離測試歷史畫面；錄音不含已知弦別／力度／器材，欄位只用測試佔位並註記未知，不是有效的逐弦特性資料。這也顯示目前小提琴專用資料模型不能完整表達鋼琴與未知弦別。
 
 ## PDF → MusicXML → MIDI
 
@@ -53,7 +53,7 @@ Bach Violin 的 alignment 是**估計對齊**，不是人工核對答案。已�
 | 鋼琴全頁 | 轉出 298 個記譜音符；MIDI 297 音、2498 bytes、MThd。記譜與 MIDI 計數不同可能包含連結線合併，未把它直接算成漏音。新工作區為 `partial`，第 23 小節有 `overfull_measure` 提示，需要人工校對；未核對其餘 32 小節。 |
 | 原始 MusicXML → MIDI | 兩小提琴完整 movement 的 380／299 音按譜面一次匯出，音高序列保持，3501／2773 bytes。這是格式轉換測試，與真錄音轉譜完全分開。 |
 
-結果見 [omr-results.json](omr-results.json)、[workflow-results.json](workflow-results.json)、[score-preparation.json](score-preparation.json)、[verification.json](verification.json)。初次 PDF 測試工具因 A4 邊界取整附加了一張空白頁，legacy runner 正確排除後輸出；紀錄保存為 `omr-initial-with-blank.log`。測試工具已改為只列印含樂譜第一頁，最終兩個 fixture 各一頁，再重跑；沒有把測試工具空白頁當成產品缺陷。
+結果見 `omr-results.json`（僅留本機）、`workflow-results.json`（僅留本機）、`score-preparation.json`（僅留本機）、`verification.json`（僅留本機）。初次 PDF 測試工具因 A4 邊界取整附加了一張空白頁，legacy runner 正確排除後輸出；紀錄保存為 `omr-initial-with-blank.log`。測試工具已改為只列印含樂譜第一頁，最終兩個 fixture 各一頁，再重跑；沒有把測試工具空白頁當成產品缺陷。
 
 ## 優先改善建議
 

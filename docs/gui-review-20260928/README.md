@@ -23,31 +23,31 @@
 
 修改前：
 
-![修改前空白工作區](01-before-empty.png)
+修改前空白工作區（截圖僅留本機：`01-before-empty.png`）
 
 修改後：
 
-![修改後深色歡迎畫面](03-after-empty-dark.png)
+修改後深色歡迎畫面（截圖僅留本機：`03-after-empty-dark.png`）
 
-[明亮主題畫面](08-after-empty-light.png)
+明亮主題畫面（僅留本機：`08-after-empty-light.png`）
 
 ### 載入樂譜
 
 修改前：
 
-![修改前已載入樂譜](02-before-loaded.png)
+修改前已載入樂譜（截圖僅留本機：`02-before-loaded.png`）
 
 修改後：
 
-![單一原譜與下一步操作](04-after-loaded.png)
+單一原譜與下一步操作（截圖僅留本機：`04-after-loaded.png`）
 
 ### 分析與改編
 
-![原譜分析](05-after-analysis.png)
+原譜分析（截圖僅留本機：`05-after-analysis.png`）
 
-![雙譜與改編資訊](06-after-arranged.png)
+雙譜與改編資訊（截圖僅留本機：`06-after-arranged.png`）
 
-[窄視窗畫面與捲動限制](07-after-narrow.png)
+窄視窗畫面與捲動限制（僅留本機：`07-after-narrow.png`）
 
 ## 驗證結果
 

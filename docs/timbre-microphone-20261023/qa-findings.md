@@ -4,10 +4,10 @@
 
 | 執行 | 結果 | 原始證據 |
 |---|---:|---|
-| 修正 QA 等待條件後完整回歸 | 10/10 | [results.json](runs/2026-10-23T13-42-46.659Z/results.json) |
-| 正式 dist renderer / preload / CSP | 1/1 | [production-results.json](runs/production-2026-10-23T13-41-30.136Z/production-results.json) |
-| 首輪產品流程 | 9/10；1 個 QA 腳本時序錯誤 | [首輪結果](runs/2026-10-23T13-40-18.991Z/results.json) |
-| 修正等待條件的 focused retry | 1/1 | [單案結果](runs/2026-10-23T13-40-50.492Z/results.json) |
+| 修正 QA 等待條件後完整回歸 | 10/10 | `runs/2026-10-23T13-42-46.659Z/results.json`（僅留本機） |
+| 正式 dist renderer / preload / CSP | 1/1 | `runs/production-2026-10-23T13-41-30.136Z/production-results.json`（僅留本機） |
+| 首輪產品流程 | 9/10；1 個 QA 腳本時序錯誤 | 首輪結果（僅留本機：`runs/2026-10-23T13-40-18.991Z/results.json`） |
+| 修正等待條件的 focused retry | 1/1 | 單案結果（僅留本機：`runs/2026-10-23T13-40-50.492Z/results.json`） |
 
 完整歷史分母：UI 案例執行 **21 次，20 pass／1 fail**；production **1 pass／1 次**；另有 **2 次 setup failure**。沒有將失敗執行刪除或算成產品通過。
 
@@ -51,12 +51,12 @@ A/B 衰減倍率預期 0.498633147，實際 GainNode 為 0.498633146。另存／
 
 ## 失敗與環境紀錄
 
-1. 首次 QA entry 少了一個函式結束括號，Vite 無法載入，未執行產品。只修 test entry，Babel parse 驗證通過。[setup failure](runs/2026-10-23T13-39-25.825Z/failure.json)
+1. 首次 QA entry 少了一個函式結束括號，Vite 無法載入，未執行產品。只修 test entry，Babel parse 驗證通過。setup failure（僅留本機：`runs/2026-10-23T13-39-25.825Z/failure.json`）
 2. 首輪 pending 取消案在同一 JavaScript tick 立即找「啟用麥克風」，React 尚未呈現按鈕，屬腳本等待缺漏。只加等待 render，focused retry 與完整 10 案均過；產品未變。
-3. 一次完整重跑在建立新報告目錄前遭 ENOSPC。只退出自己的失敗 QA Electron，沒有刪除其他資料；一次小量寫入檢查成功後，唯一一次完整重試得到上列 10/10。當時 Data 容量顯示 100%／可用 2.6 GiB。目前不是阻擋，但磁碟狀況可能再次影響測試。[環境事件](runs/setup-enospc-2026-10-23T13-41-53.json)
+3. 一次完整重跑在建立新報告目錄前遭 ENOSPC。只退出自己的失敗 QA Electron，沒有刪除其他資料；一次小量寫入檢查成功後，唯一一次完整重試得到上列 10/10。當時 Data 容量顯示 100%／可用 2.6 GiB。目前不是阻擋，但磁碟狀況可能再次影響測試。環境事件（僅留本機：`runs/setup-enospc-2026-10-23T13-41-53.json`）
 
 ## 界線與重現
 
 這些結果沒有替代實體麥克風／ADC／macOS 授權、真琴與房間、端到端聲學延遲或校準 dB SPL 測試。沒有測完整 179 秒自動停止、100 MB 邊界或真硬體斷線；UI 的中斷以合成 track ended 事件注入。MediaRecorder 為有損 Opus，原始編碼 bytes 保留不等於無損 PCM。RMS 匹配不是完整感知等響度。
 
-在既有 Vite renderer 啟動後執行 `./node_modules/.bin/electron scripts/timbre-mic-qa/ui.cjs`；正式 smoke 執行 `./node_modules/.bin/electron scripts/timbre-mic-qa/production.cjs`（讀既有 dist，不建置、不安裝、不打包）。兩者都使用新的隔離 profile、拒絕真權限、阻擋非本機請求、視窗靜音。機器可讀總結：[qa-results.json](qa-results.json)。
+在既有 Vite renderer 啟動後執行 `./node_modules/.bin/electron scripts/timbre-mic-qa/ui.cjs`；正式 smoke 執行 `./node_modules/.bin/electron scripts/timbre-mic-qa/production.cjs`（讀既有 dist，不建置、不安裝、不打包）。兩者都使用新的隔離 profile、拒絕真權限、阻擋非本機請求、視窗靜音。機器可讀總結：`qa-results.json`（僅留本機）。

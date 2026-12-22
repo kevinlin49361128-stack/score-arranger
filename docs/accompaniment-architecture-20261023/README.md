@@ -8,7 +8,7 @@
 
 首個可替換 `FollowerAdapter` 候選固定為 **pymatchmaker 0.3.0**，Git tag `v0.3.0` 指向 `0d106d07d96f9def77de116b29690c262b51b9ee`；先使用 `OnlineTimeWarpingArztFrame` 作基準。發布源碼的 frame variant 接受 `reference_features`、`score_positions` 及必要的 `ref_frame_to_beat`，逐 frame `step`／取得位置；adapter 必須顯式把映射統一為四分音符單位，不能將套件 frame 索引或含糊的 beat 欄位直接當小節。[固定版本源碼](https://github.com/pymatchmaker/matchmaker/blob/v0.3.0/matchmaker/dp/oltw_arzt.py)
 
-**相容性缺口已確認**：發布套件的 `Requires-Python` 是 `>=3.10,<3.13`，有 cp312 macOS arm64 wheel；目前核心 venv 是 Python 3.14.3，不能直接加進現有 engine。ReadTheDocs latest 列出 Python 3.13，與發布版 metadata 不同，採發布版為準。下一階段應另建 Python 3.12 sidecar，不改現有核心 Python。該 wheel SHA-256 為 `8bfc3ea43d609f415f3ccab36469251697d8c282b44a6b8170ae18edbf0cdd7b`，僅記錄，未下載／安裝 wheel。[PyPI 0.3.0](https://pypi.org/project/pymatchmaker/0.3.0/)、[套件 metadata](sources/pymatchmaker-pypi.json)
+**相容性缺口已確認**：發布套件的 `Requires-Python` 是 `>=3.10,<3.13`，有 cp312 macOS arm64 wheel；目前核心 venv 是 Python 3.14.3，不能直接加進現有 engine。ReadTheDocs latest 列出 Python 3.13，與發布版 metadata 不同，採發布版為準。下一階段應另建 Python 3.12 sidecar，不改現有核心 Python。該 wheel SHA-256 為 `8bfc3ea43d609f415f3ccab36469251697d8c282b44a6b8170ae18edbf0cdd7b`，僅記錄，未下載／安裝 wheel。[PyPI 0.3.0](https://pypi.org/project/pymatchmaker/0.3.0/)、套件 metadata（僅留本機：`sources/pymatchmaker-pypi.json`）
 
 官方一般音訊流程要求 FluidSynth；低階 Arzt class 也經 package eager imports 載入多個模組。**尚未驗證是否能在不載入原生 FluidSynth 的情況下只使用自備特徵**，不能先宣稱可省略該依賴。先查 import smoke／native loader，再選擇獨立 reference renderer 或合法已備妥 soundfont。參考音訊只由小提琴分譜產生，不能使用總譜或中提琴伴奏當跟譜 reference。[官方 setup](https://pymatchmaker.readthedocs.io/en/latest/)
 
@@ -132,7 +132,7 @@ Dedicated sidecar 控制訊息可用既有 JSON-lines 概念；PCM／特徵採�
 
 初始實驗可把 frame hop 10–20 ms、horizon 250–400 ms、提交邊界 50–100 ms、coast 300–600 ms、重捕獲連續 3–5 個觀測當**待測設計範圍**；必須按實測處理耗時／Tone lookAhead／聲卡 jitter 選值，不能視為達標。計畫記錄 p50／p95／最大處理耗時、deadline miss 分母、可評估錨點數、位置誤差、伴奏 onset 誤差、hold／錯誤重捕獲次數。安全不變量（舊 epoch 事件不得發聲、cancel 不多發 NoteOn）與效能目標分開。
 
-可重現的 fixture 路徑／SHA-256、候選版本、固定 seed、15 組待測案例與必要 log 欄位另列於 [test-plan.json](test-plan.json)，全部明確標示未執行。
+可重現的 fixture 路徑／SHA-256、候選版本、固定 seed、15 組待測案例與必要 log 欄位另列於 `test-plan.json`（僅留本機），全部明確標示未執行。
 
 ## 素材與目前阻擋
 
