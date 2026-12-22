@@ -143,7 +143,8 @@ def find_candidate(document_id: str, page: int, candidate_id: str) -> dict[str, 
     document = load_document(document_id)
     if not 1 <= page <= document["page_count"]:
         raise ValueError("頁碼超出範圍")
-    candidate = next((c for c in document["pages"][page - 1]["candidates"] if c["id"] == candidate_id), None)
+    candidate: dict[str, Any] | None = next(
+        (c for c in document["pages"][page - 1]["candidates"] if c["id"] == candidate_id), None)
     if candidate is None:
         raise ValueError("找不到辨識候選")
     return candidate
@@ -235,7 +236,7 @@ def editable_copy(document_id: str, page: int, candidate_id: str) -> dict[str, s
 def assembly_plan(document_id: str) -> dict[str, Any]:
     from .quality import part_identity
     document = load_document(document_id)
-    segments = []
+    segments: list[dict[str, Any]] = []
     targets = []
     identities: dict[tuple[str, ...], list[str]] = {}
     for page in document["pages"]:

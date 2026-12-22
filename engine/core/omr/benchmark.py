@@ -10,8 +10,10 @@ from typing import Any
 
 
 def events(path: str, part_mapping: dict[str, str] | None = None, by_index: bool = False) -> Counter:
-    from music21 import converter
+    from music21 import converter, stream
     score = converter.parse(path, forceSource=True)
+    if not isinstance(score, stream.Score):
+        raise ValueError("比對檔案不是單一樂譜")
     result: Counter = Counter()
     names: set[str] = set()
     for index, part in enumerate(score.parts):

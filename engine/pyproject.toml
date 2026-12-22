@@ -20,7 +20,8 @@ dependencies = [
     "Pillow>=11,<13",
     # MCP server (Claude Desktop / Cursor 等 AI 透過 MCP 呼叫引擎)
     # 1.x 系列, 用到 Server / stdio_server / Tool / TextContent 等基礎 API
-    "mcp>=1.0",
+    # 2.x 移除 Server.list_tools 等裝飾器 API, mcp_server.py 尚未遷移。
+    "mcp>=1.0,<2",
 ]
 
 [project.optional-dependencies]

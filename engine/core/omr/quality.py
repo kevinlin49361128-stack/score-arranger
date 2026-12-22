@@ -39,8 +39,8 @@ def read_score_xml(path: str | Path) -> ET.Element:
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
             container = ET.fromstring(archive.read("META-INF/container.xml"))
-            rootfiles = [e.get("full-path") for e in container.iter()
-                         if e.tag.rsplit("}", 1)[-1] == "rootfile"]
+            rootfiles = [full for e in container.iter()
+                         if e.tag.rsplit("}", 1)[-1] == "rootfile" and (full := e.get("full-path"))]
             if not rootfiles:
                 raise ValueError("MXL 沒有樂譜主檔")
             content = archive.read(rootfiles[0])
@@ -132,8 +132,8 @@ def inspect_score(path: str | Path) -> ScoreQuality:
                     beats = time.findall("beats")
                     types = time.findall("beat-type")
                     if len(beats) == len(types) and beats:
-                        expected = sum((Fraction(sum(int(b) for b in beat.text.split("+")) * 4,
-                                                 int(kind.text))
+                        expected = sum((Fraction(sum(int(b) for b in (beat.text or "").split("+")) * 4,
+                                                 int(kind.text or ""))
                                         for beat, kind in zip(beats, types)), Fraction(0))
                 multirest |= measure.find("attributes/measure-style/multiple-rest") is not None
                 events, extent = _measure_events(measure, divisions)
@@ -156,13 +156,13 @@ def inspect_score(path: str | Path) -> ScoreQuality:
                       "multiple_rest": multirest,
                       "events": events_by_measure})
         total_notes += count
-    for part in parts:
-        missing = all_numbers - set(part["measures"])
-        if missing and not part["multiple_rest"]:
+    for summary in parts:
+        missing = all_numbers - set(summary["measures"])
+        if missing and not summary["multiple_rest"]:
             ordered = sorted(missing, key=lambda n: (int(n) if n.isdigit() else 10**9, n))
             issues.append(OmrIssue("missing_measures",
-                                   f"{part['name']} 缺少其他聲部出現的小節：{', '.join(ordered)}。",
-                                   "error", part["id"], ordered))
+                                   f"{summary['name']} 缺少其他聲部出現的小節：{', '.join(ordered)}。",
+                                   "error", summary["id"], ordered))
     issues.extend(_possible_split_parts(parts, definitions))
     if not parts or not total_notes:
         issues.append(OmrIssue("empty_score", "沒有可辨識的音符，請核對原頁是否為樂譜。", "error"))
@@ -189,8 +189,8 @@ def _possible_split_parts(parts: list[dict], definitions: dict) -> list[OmrIssue
                     or len(numbers) < 4 or len(set(numbers)) != len(numbers)
                     or numbers != second["measures"]):
                 continue
-            programs = [definitions.get(p["id"]).findtext("midi-instrument/midi-program")
-                        if definitions.get(p["id"]) is not None else None for p in (first, second)]
+            programs = [d.findtext("midi-instrument/midi-program") if d is not None else None
+                        for d in (definitions.get(p["id"]) for p in (first, second))]
             if all(programs) and programs[0] != programs[1]:
                 continue
             active = [{n for n in numbers if p["events"].get(n)} for p in (first, second)]

@@ -314,3 +314,16 @@ def test_preview_inherits_previous_meter_without_changing_candidate(tmp_path, mo
     xml = candidate_xml(doc_id, 2, candidate["id"])
     assert ET.fromstring(xml).findtext("part/measure/attributes/time/beats") == "4"
     assert ET.parse(candidate["musicxml_paths"][0]).find("part/measure/attributes/time") is None
+
+
+def test_inspect_score_reports_empty_beat_type_instead_of_crashing(tmp_path):
+    from core.omr.quality import inspect_score
+    path = tmp_path / "empty-beat-type.musicxml"
+    path.write_text(
+        '<score-partwise><part-list><score-part id="P1"><part-name>V</part-name></score-part></part-list>'
+        '<part id="P1"><measure number="1"><attributes><divisions>1</divisions>'
+        '<time><beats>4</beats><beat-type/></time></attributes>'
+        '<note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration></note>'
+        '</measure></part></score-partwise>'
+    )
+    assert "invalid_duration" in [issue.code for issue in inspect_score(path).issues]

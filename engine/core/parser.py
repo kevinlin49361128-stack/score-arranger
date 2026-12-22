@@ -416,7 +416,8 @@ class _Parser:
             score.metadata.setdefault("source_format", "musicxml")
 
         from music21 import repeat as m21_repeat
-        if list(m21_score.recurse().getElementsByClass(spanner.RepeatBracket)) or list(m21_score.recurse().getElementsByClass(m21_repeat.RepeatExpression)):
+        complex_marks = (spanner.RepeatBracket, m21_repeat.RepeatExpression)
+        if any(isinstance(el, complex_marks) for el in m21_score.recurse()):
             score.metadata["complex_repeats"] = "true"
 
         # 預先建立 slur 對應表

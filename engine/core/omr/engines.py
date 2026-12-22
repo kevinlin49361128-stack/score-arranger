@@ -48,10 +48,10 @@ def engine_info(engine: str) -> EngineInfo:
                           "一般印刷樂譜；可保留原生編輯檔。",
                           "；".join(status.install_hints.values()))
     if engine == "homr":
-        status = detect_homr()
-        return EngineInfo(engine, "homr", status.available, status.version,
+        homr_status = detect_homr()
+        return EngineInfo(engine, "homr", homr_status.available, homr_status.version,
                           "逐頁影像辨識；匯入後需校對。",
-                          "；".join(status.install_hints.values()), True)
+                          "；".join(homr_status.install_hints.values()), True)
     if engine not in {"smt", "legato"}:
         raise ValueError(f"不支援的 OMR 引擎：{engine}")
     config = neural_config(engine)
@@ -91,12 +91,12 @@ def transcribe_page(engine: str, pdf: Path, image: Path, output: Path,
         native = [str(p) for p in output.rglob("*.omr")]
     elif engine == "homr":
         import shutil
-        status = detect_homr()
-        if not status.available or not status.homr_path:
+        homr_status = detect_homr()
+        if not homr_status.available or not homr_status.homr_path:
             raise RuntimeError("homr 尚未安裝或無法啟動")
         local_image = output / "input.png"
         shutil.copy2(image, local_image)
-        code = run_process([status.homr_path, str(local_image)], log, cancel, timeout)
+        code = run_process([homr_status.homr_path, str(local_image)], log, cancel, timeout)
     else:
         config = neural_config(engine)
         if not engine_info(engine).available:

@@ -23,7 +23,7 @@ def transcribe(audio_path: str, output_dir: str | None=None) -> str:
     if source.suffix.lower() not in {".wav",".mp3",".m4a",".flac",".ogg",".aac"}:raise ValueError("不支援的錄音格式")
     output=Path(output_dir or tempfile.mkdtemp(prefix="score-transkun-"));output.mkdir(parents=True,exist_ok=True)
     midi=output/"original-transcription.mid"
-    command=[os.environ.get("SCORE_ARRANGER_TRANSKUN") or shutil.which("transkun"),str(source),str(midi),
+    command=[os.environ.get("SCORE_ARRANGER_TRANSKUN") or shutil.which("transkun") or "",str(source),str(midi),
              "--weight",os.environ["SCORE_ARRANGER_TRANSKUN_WEIGHT"],"--conf",os.environ["SCORE_ARRANGER_TRANSKUN_CONF"],"--device","cpu"]
     env={**os.environ,"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1"}
     code=run_process(command,output/"transkun.log",threading.Event(),600,env)

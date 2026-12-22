@@ -12,7 +12,7 @@ from music21 import bar, repeat, spanner, stream
 
 def prepare_midi(score: stream.Score, *, expression: bool = False,
                  expand_repeats: bool = False,
-                 smooth_part_indices: list[int] | None = None) -> stream.Score:
+                 smooth_part_indices: set[int] | None = None) -> stream.Score:
     """Never mutate cached source or notation; fail explicitly on invalid repeats."""
     if type(expression) is not bool or type(expand_repeats) is not bool:
         raise ValueError("表情與反覆展開選項必須是布林值")
@@ -40,7 +40,7 @@ def prepare_midi(score: stream.Score, *, expression: bool = False,
 
 def export_midi(score: stream.Score, path: str, *, expression: bool = False,
                 expand_repeats: bool = False,
-                smooth_part_indices: list[int] | None = None) -> dict[str, Any]:
+                smooth_part_indices: set[int] | None = None) -> dict[str, Any]:
     prepared = prepare_midi(score, expression=expression, expand_repeats=expand_repeats,
                             smooth_part_indices=smooth_part_indices)
     destination = Path(path)

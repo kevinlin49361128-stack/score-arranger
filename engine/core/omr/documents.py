@@ -31,7 +31,8 @@ def document_dir(document_id: str) -> Path:
 
 def load_document(document_id: str) -> dict[str, Any]:
     with _document_lock:
-        return json.loads((document_dir(document_id) / "manifest.json").read_text())
+        manifest: dict[str, Any] = json.loads((document_dir(document_id) / "manifest.json").read_text())
+        return manifest
 
 
 def save_document(document: dict[str, Any]) -> None:

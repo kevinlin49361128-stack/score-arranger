@@ -75,10 +75,10 @@ def stitch_xml_files(chunk_paths: list[str], out_path: str,
                         source_instrument = next((i for i in original_instruments if i.get("id") == reference.get("id")), None)
                         if source_instrument is None:
                             raise OmrMappingRequired("音符的樂器代碼找不到定義，請先校正。")
-                        matches = [i for i in target_instruments if i.findtext("instrument-name") == source_instrument.findtext("instrument-name")]
-                        if len(matches) != 1:
+                        nodes = [i for i in target_instruments if i.findtext("instrument-name") == source_instrument.findtext("instrument-name")]
+                        if len(nodes) != 1:
                             raise OmrMappingRequired("聲部內的樂器切換無法對齊，請先校正。")
-                        reference.set("id", matches[0].get("id", ""))
+                        reference.set("id", nodes[0].get("id", ""))
                 measure.set("number", str(target_number))
                 if not pickup:
                     measure.attrib.pop("implicit", None)

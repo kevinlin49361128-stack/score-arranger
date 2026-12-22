@@ -105,13 +105,13 @@ def _restore_initial_sound_tempo(score: Score, parts_xml: list[ET.Element]) -> N
     if not candidates or any(abs(t - candidates[0]) > 1e-6 for t in candidates):
         return
     # Existing metronome marks must agree; a conflict is not silently resolved.
-    existing = [p.measures[0].tempo_bpm for p in score.parts if p.measures and p.measures[0].tempo_bpm is not None]
+    existing = [sp.measures[0].tempo_bpm for sp in score.parts if sp.measures and sp.measures[0].tempo_bpm is not None]
     if any(abs(t - candidates[0]) > 1e-6 for t in existing):
         return
     score.default_tempo_bpm = candidates[0]
-    for part in score.parts:
-        if part.measures and part.measures[0].tempo_bpm is None:
-            part.measures[0].tempo_bpm = candidates[0]
+    for sp in score.parts:
+        if sp.measures and sp.measures[0].tempo_bpm is None:
+            sp.measures[0].tempo_bpm = candidates[0]
 
 
 # ============================================================================
