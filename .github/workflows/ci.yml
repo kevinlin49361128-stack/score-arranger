@@ -40,3 +40,5 @@ jobs:
         run: npm run lint
       - name: 前端單元測試
         run: npm run test
+      - name: 建置 (main + renderer)
+        run: npm run build
