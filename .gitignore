@@ -73,3 +73,18 @@ engine/build-pyi/
 # 瀏覽器/Electron 測試 profile (使用者資料, 不進版控)
 docs/**/profile/
 experiments/**/profile/
+
+# 驗收紀錄 (log/JSON/截圖/音檔) 只留本機: 公開 repo 只收說明文件
+docs/*-20[0-9][0-9]*/**
+docs/timbre/**
+docs/workbench/**
+!docs/*-20[0-9][0-9]*/**/
+!docs/timbre/**/
+!docs/workbench/**/
+!docs/**/*.md
+!docs/technology-20261022/omr-benchmark.template.json
+# 上面的資料夾反向規則會重新納入這幾類, 需在其後再排除一次
+docs/**/backup/
+docs/**/*-backup/
+docs/**/profile/
+docs/*/isolated-profile/
