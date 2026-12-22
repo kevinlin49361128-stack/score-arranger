@@ -32,7 +32,7 @@ Score Arranger 是一款桌面應用程式，目的是協助音樂人將管弦�
 - 最大迭代次數 10 次，超過交由使用者手動處理
 - 修復策略優先序: 移八度 > 省略次要音 > 重分配聲部 > 改寫演奏法 > 整段重分配
 
-## 現況 (v0.1.119, 2026-10)
+## 現況 (v0.1.120, 2026-12)
 
 Phase 0–2 已超額完成, 目前處於「品質鞏固 + 入口(OMR)與音色打磨」階段。已落地:
 多編制 (弦樂四重奏/小提琴+鋼琴/鋼琴/大鍵琴/木管·銅管五重奏/吉他·魯特·豎琴等)、
@@ -46,12 +46,18 @@ OMR 多引擎工作區 (Audiveris 5.11 預設 + homr/SMT 可選)、AMT (Basic Pi
 Verovio timemap 尚未接 OSMD 游標、複雜結尾/跳躍尚未進目標 IR。
 2026-10-23 (Codex): OMR 疑似拆分聲部警告、跟譜恢復/弱起/單純反覆政策、長音候選穩定性已落地;
 Matchmaker 為 shadow follower 候選 (未接發聲), 小提琴+中提琴自動伴奏僅有架構設計。
+10/23–10/28: 自動伴奏已有固定譜架、段落/速度/A4 設定與暫停恢復; 實驗跟奏預設關閉,
+實體麥克風與有聲閉環未驗收 (`docs/final-20261028/README.md`)。音色工作區有四弦測量與比較。
 文件索引見 `docs/README.md`。
 延後清單見 memory `project_score_arranger_deferred`; 方向決策見 `docs/decision-*.html`。
 
 ## 驗證與回歸
 
-- 前端: `npm run typecheck && npm run lint && npm test`
+- 前端: `npm run typecheck && npm run lint && npm test && npm run build`
+- 型別 (CI 閘門, 基準 0): `bash engine/scripts/check_mypy_baseline.sh`
+- CI 用 Ubuntu + Python 3.12 + Node 22 (npm 10); 本機是 3.14 / npm 11, 本機全綠不代表 CI 綠。
+  改過依賴後用 `npx npm@10 ci --dry-run` 確認 lock 同步; `mcp` 鎖在 <2 (2.x API 不相容)。
+- `docs/` 帶日期資料夾只有 `.md` 進版控 (公開 repo); 證據檔留本機, 文件內用純文字路徑引用。
 - 引擎: `cd engine && .venv/bin/python -m pytest` (完整約 4 分鐘; 日常可加 `-m "not slow"`)
 - 改編品質基準: `engine/tests/test_arrangement_baseline.py` 對 7 曲 × 3 編制比對
   `tests/data/arrangement_baseline.json`; 有意調整演算法後確認品質未退再
