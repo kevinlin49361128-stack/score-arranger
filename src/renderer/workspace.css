@@ -234,3 +234,31 @@ button, input, select, textarea { font-family: inherit; }
     scroll-behavior: auto !important;
   }
 }
+
+/* 播放進度譜 — 樂譜區最上方, 高度隨譜表行數, 太高時在內部上下捲動 */
+.progress-strip {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 96px;
+  background: #11122d;
+  border-bottom: 1px solid var(--border);
+}
+.progress-strip-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 16px;
+  color: #d9d9e6;
+  font-size: var(--fs-base);
+}
+.progress-strip-message button {
+  padding: 6px 12px;
+  color: #11122d;
+  background: #f5f6f1;
+  border: 0;
+  border-radius: 5px;
+}

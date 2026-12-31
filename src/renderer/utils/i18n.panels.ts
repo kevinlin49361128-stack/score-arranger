@@ -905,4 +905,34 @@ export const PANEL_STRINGS: BiDict = {
   "melodyRouting.openButton": {
     "zh-TW": "主旋律路線", en: "Melody routing", ja: "主旋律ルート",
   },
+
+  // ── PlaybackScoreStrip (播放進度譜) ─────────────────────────────────────
+  "progressStrip.toggle": {
+    "zh-TW": "播放進度譜", en: "Progress score", ja: "再生位置の譜面",
+  },
+  "progressStrip.position": {
+    "zh-TW": "樂譜播放位置", en: "Score playback position", ja: "楽譜の再生位置",
+  },
+  "progressStrip.drawing": {
+    "zh-TW": "正在排版播放進度譜…", en: "Laying out the progress score…",
+    ja: "再生位置の譜面を準備しています…",
+  },
+  "progressStrip.large": {
+    "zh-TW": "這份譜較大，排版時畫面會停住一下。",
+    en: "This score is large. The window will pause while it is laid out.",
+    ja: "大きな楽譜のため、準備中は画面が少し止まります。",
+  },
+  "progressStrip.draw": {
+    "zh-TW": "排版播放進度譜", en: "Lay out progress score", ja: "譜面を準備する",
+  },
+  "progressStrip.sliced": {
+    "zh-TW": "原譜目前分頁顯示，播放進度譜無法對應整首位置。",
+    en: "The original is shown in pages, so its playback position cannot be followed here.",
+    ja: "原譜がページ分割表示のため、ここでは再生位置を表示できません。",
+  },
+  "progressStrip.failed": {
+    "zh-TW": "播放進度譜無法排版：{message}",
+    en: "The progress score could not be laid out: {message}",
+    ja: "再生位置の譜面を準備できませんでした: {message}",
+  },
 };

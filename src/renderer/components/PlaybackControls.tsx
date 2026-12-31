@@ -35,6 +35,13 @@ import type { MetronomeVoice } from "../utils/metronomeSounds";
 import { bakeVoiceEnvelope, scheduleMetronomeClicks } from "../audio/playbackClicks";
 import { startAccelLoop } from "../audio/accelLoop";
 import { scheduleTracks } from "../audio/scheduleTracks";
+import {
+  heardTransportSeconds,
+  midiOnsets,
+  quarterAtSourceSeconds,
+  transportSecondsAtQuarter,
+} from "../audio/heardPosition";
+import { usePlaybackClock } from "../stores/playbackClockStore";
 import { useInstrumentEngine } from "../audio/useInstrumentEngine";
 import {
   base64ToUint8Array,
@@ -343,6 +350,26 @@ export function PlaybackControls(
     bpmReached: number;
     passes: number;
   } | null>(null);
+  // 播放進度譜: 把這次播放的時鐘交給 store。seek / 暫停要用到最新的 state,
+  // 所以時鐘只轉呼叫 ref, 不直接抓住 render 當下的 handler。
+  const clockActionsRef = useRef({
+    seek: (_quarter: number) => {},
+    scrub: (_active: boolean) => {},
+  });
+  const publishClock = (midi: Midi) => usePlaybackClock.getState().setClock({
+    side,
+    onsets: midiOnsets(midi),
+    position: () => quarterAtSourceSeconds(
+      midi, sourceSecondsRef.current(heardTransportSeconds()),
+    ),
+    seek: (quarter) => clockActionsRef.current.seek(quarter),
+    scrub: (active) => clockActionsRef.current.scrub(active),
+  });
+  useEffect(() => {
+    const store = usePlaybackClock.getState();
+    store.setRunning(state === "playing");
+    if (state === "idle") store.setClock(null);
+  }, [state]);
   /** 0.1.54 D: 節拍器 — woodblock 風格 synth (高音短 decay) + transport
    * scheduleRepeat 的 id, 停止時 dispose / clear. */
   // 0.1.65 C1: 播放中點擊與獨立節拍器共用 MetronomeVoice (修 #4 分裂)
@@ -361,6 +388,8 @@ export function PlaybackControls(
       disposeInstruments();
       metronomeVoiceRef.current?.dispose();
       metronomeVoiceRef.current = null;
+      usePlaybackClock.getState().setClock(null);
+      usePlaybackClock.getState().setRunning(false);
     };
   }, []);
 
@@ -748,6 +777,7 @@ export function PlaybackControls(
           drillRunRef, sourceSecondsRef,
         });
         startTracking();
+        publishClock(midi);
         setState("playing");
         return;
       }
@@ -783,6 +813,7 @@ export function PlaybackControls(
 
       Tone.Transport.start("+0.1");
       startTracking();
+      publishClock(midi);
       setState("playing");
     } catch (e) {
       if (playbackGeneration !== playbackGenerationRef.current) return;
@@ -828,16 +859,39 @@ export function PlaybackControls(
     return () => window.removeEventListener("sa:stop-score-playback", stop);
   }, []);
 
+  const seekToSeconds = (seconds: number) => {
+    const total = totalDurationRef.current;
+    const target = Math.max(0, Math.min(total, seconds));
+    Tone.Transport.seconds = target;
+    setPlaybackProgress(total > 0 ? target / total : 0);
+    // seek 後立即同步 measure (即使在 paused 狀態, 游標也跟著拖曳走)
+    const newMeasure = findMeasureAt(target);
+    if (Number.isFinite(newMeasure)) setPlaybackMeasure(newMeasure);
+  };
+
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
     if (state === "idle" || state === "loading") return;
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const target = ratio * totalDurationRef.current;
-    Tone.Transport.seconds = target;
-    setPlaybackProgress(ratio);
-    // seek 後立即同步 measure (即使在 paused 狀態, 游標也跟著拖曳走)
-    const newMeasure = findMeasureAt(target);
-    if (Number.isFinite(newMeasure)) setPlaybackMeasure(newMeasure);
+    seekToSeconds(ratio * totalDurationRef.current);
+  };
+
+  const resumeAfterScrubRef = useRef(false);
+  clockActionsRef.current = {
+    seek: (quarter) => {
+      const midi = noteMidiRef.current;
+      if (!midi || state === "idle" || state === "loading") return;
+      seekToSeconds(transportSecondsAtQuarter(midi, quarter, sourceSecondsRef.current));
+    },
+    scrub: (active) => {
+      if (active) {
+        resumeAfterScrubRef.current = state === "playing";
+        handlePause();
+      } else if (resumeAfterScrubRef.current) {
+        resumeAfterScrubRef.current = false;
+        void handlePlay();
+      }
+    },
   };
 
   const btn: React.CSSProperties = {

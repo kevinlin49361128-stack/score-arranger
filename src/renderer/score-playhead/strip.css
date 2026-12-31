@@ -1,0 +1,48 @@
+.sp-strip {
+  --sp-paper: #11122d;
+  --sp-ink: #f5f6f1;
+  --sp-line: #cfb47e;
+  /* The veil lies over everything already played. Tint close to the paper, a touch bluer. */
+  --sp-veil: rgb(18 18 54);
+  --sp-veil-strength: 0.7;
+  position: relative;
+  overflow: hidden;
+  background: var(--sp-paper);
+  color: var(--sp-ink);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.sp-strip[data-paper='light'] {
+  --sp-paper: #fffdf8;
+  --sp-ink: #15151c;
+  --sp-line: #a8741a;
+  --sp-veil: rgb(250 250 255);
+}
+.sp-strip[data-scrubbing] { cursor: grabbing; }
+.sp-strip:focus-visible { outline: 2px solid var(--sp-line); outline-offset: -2px; }
+/* Tall scores scroll vertically inside; the veil, line and labels are as tall as the score. */
+/* A scroll container cuts off the strip's touch-action, so it needs its own: sideways drags are ours, up and down scrolls. */
+.sp-scroll, .sp-body { touch-action: pan-y; }
+.sp-scroll { max-height: inherit; overflow: hidden auto; }
+.sp-body { position: relative; min-height: 100%; }
+.sp-surface { position: relative; width: max-content; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.sp-surface svg { display: block; }
+/* Notation takes the strip's ink. Turn `recolor` off if the score carries colours of its own. */
+.sp-strip[data-recolor] .sp-surface svg { fill: currentColor !important; }
+.sp-strip[data-recolor] .sp-surface svg [fill]:not([fill='none']) { fill: currentColor; }
+.sp-strip[data-recolor] .sp-surface svg [stroke]:not([stroke='none']) { stroke: currentColor; }
+.sp-veil { position: absolute; inset: 0 auto 0 0; background: var(--sp-veil); opacity: var(--sp-veil-strength); pointer-events: none; }
+.sp-line { position: absolute; inset: 0 auto 0 0; width: 1.5px; margin-left: -0.75px; background: var(--sp-line); pointer-events: none; }
+.sp-line::before, .sp-line::after {
+  content: ''; position: absolute; left: 50%; margin-left: -6px;
+  border: 6px solid transparent;
+}
+.sp-line::before { top: 0; border-top: 8px solid var(--sp-line); border-bottom: 0; }
+.sp-line::after { bottom: 0; border-bottom: 8px solid var(--sp-line); border-top: 0; }
+.sp-label {
+  position: absolute; left: 0; transform: translateY(-50%); padding: 1px 7px 1px 8px;
+  font: 500 13px/1.4 system-ui, sans-serif; color: var(--sp-ink); background: var(--sp-paper);
+  border-radius: 0 4px 4px 0; opacity: 0.88; pointer-events: none; white-space: nowrap;
+}
