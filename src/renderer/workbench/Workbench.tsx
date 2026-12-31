@@ -22,6 +22,8 @@ interface WorkspaceOptions {
 	setView: (view: ScoreView) => void;
 	syncScroll: boolean;
 	setSyncScroll: (sync: boolean) => void;
+	/** 下方播放列目前選的是哪一份譜 */
+	playbackSide: "source" | "target";
 }
 const Context = createContext<WorkspaceOptions | null>(null);
 export function useWorkbench() {
@@ -55,8 +57,8 @@ export function Workbench({ children }: { children: ReactNode }) {
 		: "新的改編專案";
 	const playbackSide = target ? side : "source";
 	const context = useMemo(
-		() => ({ view, setView, syncScroll, setSyncScroll }),
-		[view, syncScroll],
+		() => ({ view, setView, syncScroll, setSyncScroll, playbackSide }),
+		[view, syncScroll, playbackSide],
 	);
 	useEffect(() => {
 		const key = (e: KeyboardEvent) => {

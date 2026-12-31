@@ -34,6 +34,7 @@ import { MeasureEditor } from "./components/MeasureEditor";
 import { ModeBar } from "./components/ModeBar";
 import { OnboardingWizard } from "./components/OnboardingWizard";
 import { PanelResizer } from "./components/PanelResizer";
+import { PlaybackScoreStrip, useStripVisible } from "./components/PlaybackScoreStrip";
 import { SetupHint } from "./components/SetupHint";
 import { SourcePanel } from "./components/SourcePanel";
 import { CommandPalette } from "./components/CommandPalette";
@@ -50,7 +51,8 @@ import { diffMeasures } from "./utils/measureDiff";
 export default function App() { return <Workbench><ScoreWorkspace /></Workbench>; }
 
 function ScoreWorkspace() {
-  const { view, setView, syncScroll, setSyncScroll } = useWorkbench();
+  const { view, setView, syncScroll, setSyncScroll, playbackSide } = useWorkbench();
+  const [stripVisible, setStripVisible] = useStripVisible();
   useLocale();
   usePracticeSessionPersistence(); // 0.1.66 C3: 每曲保存/恢復練習設定
   const [compactWorkspace, setCompactWorkspace] = useState(
@@ -363,7 +365,7 @@ function ScoreWorkspace() {
           onComplete={runOnboarding}
         />
       )}
-      <div className="workbench-context-row"><ModeBar />{sourcePath && <div className="workbench-view-controls" role="toolbar" aria-label="樂譜檢視"><button aria-pressed={view==='compare'} disabled={!targetMusicXML} onClick={()=>setView('compare')}>雙譜比較</button><button aria-pressed={view==='target'} disabled={!targetMusicXML} onClick={()=>setView('target')}>只看改編譜</button><button aria-pressed={view==='source'} onClick={()=>setView('source')}>原譜</button><label><input type="checkbox" checked={syncScroll} onChange={e=>setSyncScroll(e.target.checked)}/>同步捲動</label></div>}</div>
+      <div className="workbench-context-row"><ModeBar />{sourcePath && <div className="workbench-view-controls" role="toolbar" aria-label="樂譜檢視"><button aria-pressed={view==='compare'} disabled={!targetMusicXML} onClick={()=>setView('compare')}>雙譜比較</button><button aria-pressed={view==='target'} disabled={!targetMusicXML} onClick={()=>setView('target')}>只看改編譜</button><button aria-pressed={view==='source'} onClick={()=>setView('source')}>原譜</button><label><input type="checkbox" checked={syncScroll} onChange={e=>setSyncScroll(e.target.checked)}/>同步捲動</label><button aria-pressed={stripVisible} onClick={()=>setStripVisible(!stripVisible)}>{tr("progressStrip.toggle")}</button></div>}</div>
 
       {error && (
         <div
@@ -396,6 +398,8 @@ function ScoreWorkspace() {
           {tr("app.drop.hint")}
         </div>
       )}
+
+      {showScorePanels && stripVisible && <PlaybackScoreStrip side={playbackSide} />}
 
       {/* 譜面區 + 資訊欄 — flexDirection 依 infoPanelPos 在欄/列間切換 */}
       <div
